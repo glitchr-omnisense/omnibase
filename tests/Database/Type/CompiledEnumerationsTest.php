@@ -125,7 +125,13 @@ final class CompiledEnumerationsTest extends KernelTestCase
         }
 
         $names = $container->getParameter(EnumerationsPass::PARAMETER);
-        self::assertSame(Types::enumerations(EnumerationsPass::directories($container->getParameter('kernel.project_dir'))), $names);
+        // The core's, the application's, then each registered bundle's (omnibridge/symfony 3.2).
+        $packages = [];
+        foreach ($container->getParameter('kernel.bundles_metadata') as $metadata) {
+            $packages[$metadata['path']] = $metadata['namespace'];
+        }
+        self::assertSame([], array_diff_assoc(Types::enumerations(EnumerationsPass::directories($container->getParameter('kernel.project_dir'))), $names));
+        self::assertSame([], array_diff_assoc($names, Types::enumerations(EnumerationsPass::directories($container->getParameter('kernel.project_dir'), $packages))));
         self::assertNotEmpty($names);
         // In the connection's type provider (omnibridge/doctrine 4.0, omnibridge/symfony 3.1), not DBAL's static registry.
         $types = $container->get('doctrine.orm.entity_manager')->getConnection()->getConfiguration()->getTypeProvider();

@@ -81,7 +81,14 @@ final class EntitiesTest extends TestCase
         self::assertSame('acme_order_status', $description->table('acme_order')->columns['status']->type);
         self::assertArrayHasKey('acme_order_status', EntitySchema::columnTypes($options)->enumerations);
         self::assertSame('App\\Entity\\User', $description->entity('Acme\\Shop\\Entity\\Order')->relation('customer')->target, 'the interface resolved to the class it declares');
-        self::assertSame(['user'], array_values(array_map(static fn ($key) => $key->table, $description->table('acme_order')->foreignKeys)));
+        // The table of the application's user: the core's, or the one its own App\Entity\User names (the harness's demo).
+        $user = 'user';
+        foreach ((new \ReflectionClass('App\\Entity\\User'))->getAttributes() as $attribute) {
+            if (str_ends_with($attribute->getName(), '\\Table')) {
+                $user = $attribute->getArguments()['name'] ?? $user;
+            }
+        }
+        self::assertSame([$user], array_values(array_map(static fn ($key) => $key->table, $description->table('acme_order')->foreignKeys)));
     }
 
     public function testTheApplicationsTargetPrevailsOverThePackagesDefault(): void

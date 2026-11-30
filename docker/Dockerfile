@@ -64,6 +64,9 @@ ARG BUNDLES="doctrine/doctrine-bundle symfony/monolog-bundle florianv/swap:^4.0 
 # Twig site using those templates requires them (lesringostars does): since step F4 of the plan
 # "omnibase agnostic" the core no longer brings them, and an image built afresh had none.
 ARG TWIG_EXTRAS="twig/cache-extra twig/intl-extra twig/inky-extra twig/cssinliner-extra"
+# What the bundles only suggest since their 3.0 and the demo runs with: the forge's repositories, hub and registers,
+# the shop's registers, the pages written in Markdown, the classroom's spreadsheets.
+ARG SUGGESTED="git/git-bundle:^1.0 omnisense/omnihub:^1.0 omnisense/omnistate:^1.0 omnistate/annuaire-entreprises:^1.0 omnistate/vies:^1.0 league/commonmark:^2.6 phpoffice/phpspreadsheet:^5.0"
 # --no-scripts: Flex recipes and cache:clear would compile the container
 # against recipe defaults BEFORE the demo config overlay below exists. The
 # overlay ships every config file the demo needs; the container is compiled
@@ -91,7 +94,7 @@ RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH echo "omni families a
     # 7.1: omnibridge/symfony 3.x and omnibridge/doctrine 4.x; the plugins resolve once
     # their constraints allow omnisense/omnibase ^7.0 and omnibridge/symfony ^3.0.
     && composer require "omnisense/omnibase:7.x-dev" "omnibridge/symfony:3.x-dev" "omnibridge/doctrine:4.x-dev" "omnibridge/eloquent:2.x-dev" $(for p in $PLUGINS; do printf '%s:*@dev ' "$p"; done) \
-        $BUNDLES $TWIG_EXTRAS \
+        $BUNDLES $TWIG_EXTRAS $SUGGESTED \
         "omnisense/omnitrade:1.x-dev" "omnitrade/stripe:1.x-dev" "omnisense/omnibus:2.x-dev" "omnibus/offline:2.x-dev" "omnibus/mondial-relay:2.x-dev" \
         "omnisense/omniauth:1.x-dev" "omniauth/webauthn:1.x-dev" "omniauth/otp:1.x-dev" \
         omnipay/stripe symfony/translation symfony/messenger symfony/lock "glitchr/backup-manager:4.0.*-dev" \

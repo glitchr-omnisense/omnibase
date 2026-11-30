@@ -20,6 +20,13 @@ final class PackageKernelTest extends TestCase
 {
     private const SHOP = __DIR__.'/../Fixtures/Discovery/packages/acme/shop';
 
+    /**
+     * The annotations for PHPUnit 9.6 (the harness), the attributes for 10 and later.
+     *
+     * @runInSeparateProcess
+     *
+     * @preserveGlobalState disabled
+     */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     public function testAPackageRunsOnEloquentWithoutDoctrine(): void
@@ -27,7 +34,9 @@ final class PackageKernelTest extends TestCase
         if (!class_exists(\Base\BaseBundle::class) || !class_exists('Omnibridge\\Eloquent\\Omnibase\\EloquentPersistence') || !\extension_loaded('pdo_sqlite')) {
             self::markTestSkipped('Needs omnibridge/symfony, omnibridge/eloquent and pdo_sqlite.');
         }
-        WithoutPackages::install();
+        // The application's App\ classes as well, where the suite runs inside one (the omnibase harness): a package's
+        // kernel has none, its App\Entity\User is the core's.
+        WithoutPackages::install([...WithoutPackages::DOCTRINE, 'App\\'], ['App\\']);
         self::assertFalse(class_exists(\Doctrine\ORM\EntityManager::class));
         self::assertTrue(interface_exists(\Doctrine\Common\Collections\Collection::class), 'doctrine/collections is no ORM: kept');
         spl_autoload_register(static function (string $class): void {
@@ -38,6 +47,9 @@ final class PackageKernelTest extends TestCase
         $shop = (string) realpath(self::SHOP);
 
         $kernel = new PackageKernel([\Acme\Shop\ShopBundle::class], ['base' => ['entity_folders' => ['exclude' => [$shop.'/src/Entity/Feature']]]], name: 'package-kernel-test');
+        // Its own database, not the one the host application's environment names (the harness's .env.test).
+        putenv('DATABASE_URL');
+        unset($_ENV['DATABASE_URL'], $_SERVER['DATABASE_URL']);
         $kernel->clean();
         $kernel->createSchema();
         $container = $kernel->getContainer();
