@@ -6,6 +6,13 @@ Versions follow the branch-per-major scheme: branch `3.x` → tags `3.0.0`,
 
 ## [Unreleased]
 
+## [6.0.1] - 2026-11-30
+
+### Fixed
+- PHPStan 2.3.7's findings fixed as in 7.0: `cast_datetime()` documented as null for null, the event dispatcher's
+  always-false null checks and the finder parser's always-set operator dropped. The harness on the bundles' last tags
+  for this line, DBAL 4.6's `getMap()` gone from the tests.
+
 ## [6.0.0] — 2026-11-14
 
 The former names and the deprecated entry points of 5.x removed (plan "omnibase agnostic": "former names and old
