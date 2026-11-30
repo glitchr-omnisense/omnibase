@@ -1,6 +1,18 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Call to an undefined method Doctrine\\DBAL\\Types\\TypeRegistry\:\:getMap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: vendor/omnibridge/symfony/src/Omnibase/Console/InstalledEntities.php
+
+		-
+			message: '#^Call to an undefined method Doctrine\\DBAL\\Types\\TypeRegistry\:\:getMap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: vendor/omnibridge/doctrine/src/Omnibase/MetadataSnapshot.php
+
+		-
 			message: '#^Parameter \#3 \$backend of static method Base\\Database\\Attribute\\Backend\\Backends\:\:register\(\) expects class\-string\|\(Closure\(Omnibridge\\Persistence\\UnitOfWork\)\: object\), Closure\(Omnibridge\\Doctrine\\Omnibase\\DoctrineUnitOfWork\)\: Omnibridge\\Doctrine\\Omnibase\\DoctrineRepositories given\.$#'
 			identifier: argument.type
 			count: 1
