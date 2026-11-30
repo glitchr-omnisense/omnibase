@@ -11,7 +11,7 @@ base_controller:
     type: omnibase
     prefix: /
 
-# The back office's CRUDs (omnibase/admin), /admin.
+# The back office's CRUDs (omnipack/admin), /admin.
 base_admin_crud:
     resource: .
     type: base_admin

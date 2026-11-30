@@ -1,6 +1,12 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: vendor/omnibridge/symfony/src/Base/DependencyInjection/HostConfiguration.php
+
+		-
 			message: '#^Method Base\\Database\\Mapping\\ClassMetadataCompletor\:\:__construct\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1

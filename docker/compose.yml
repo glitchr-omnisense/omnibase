@@ -1,4 +1,4 @@
-# omnisense/omnibase with every omnibase/* plugin, runnable:
+# omnisense/omnibase with every omnipack/* plugin, runnable:
 #
 #   docker compose up                 # → http://localhost:8000/ (OMNIBASE_PORT to change)
 #   docker compose run --rm omnibase check          # container and templates linted, routes counted

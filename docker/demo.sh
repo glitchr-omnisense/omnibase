@@ -8,7 +8,7 @@
 # on var/bare/vendor of the core, the core installed alone (composer install
 # --no-dev), made first when missing or when the core's composer.json changed.
 # console ...: bin/console.
-# test <plugin> [args]: the plugin's PHPUnit suite (vendor/omnibase/<plugin>/phpunit.xml.dist),
+# test <plugin> [args]: the plugin's PHPUnit suite (vendor/omnipack/<plugin>/phpunit.xml.dist),
 # or this bundle's with no plugin named, in the test environment (.env.test)
 # on a fresh SQLite database.
 set -e
@@ -43,7 +43,7 @@ case "${1:-serve}" in
             # The core's own: its BareTest measures the Foundation on var/bare/vendor, made here.
             # And on var/bare-alone/vendor, the core's require alone (since 5.0, plan "omnibase agnostic", F6).
             ""|-*) suite=vendor/omnisense/omnibase; php "$suite/docker/bin/bare" --install && php "$suite/docker/bin/bare" --install --alone ;;
-            *) suite="vendor/omnibase/$1"; shift ;;
+            *) suite="vendor/omnipack/$1"; shift ;;
         esac
         # The test environment (.env then .env.test, see tests/harness.php),
         # a fresh container and a fresh SQLite database with the schema of

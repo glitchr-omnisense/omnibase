@@ -8,7 +8,7 @@
 #   an empty project without require-dev and with no Composer plugin allowed
 #   (omnibridge/composer stays optional), and the Foundation loaded there
 #   with the autoloader alone (docker/bin/bare: no framework class loaded).
-# - harness: the harness of docker/ (the core with every omnibase/* plugin
+# - harness: the harness of docker/ (the core with every omnipack/* plugin
 #   as one Symfony application, docker/Dockerfile as it is), each plugin,
 #   omnischolar and omnibridge/react, doctrine, twig, symfony and omnisense/omnibridge
 #   from its repository as compose.checkouts.yml mounts them: the core's suite (its BareTest on the
@@ -53,31 +53,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {path: core}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-admin, path: plugins/admin}
+        with: {repository: glitchr-omnisense/omnipack-admin, path: plugins/admin}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-marketplace, path: plugins/marketplace}
+        with: {repository: glitchr-omnisense/omnipack-marketplace, path: plugins/marketplace}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-forge, path: plugins/forge}
+        with: {repository: glitchr-omnisense/omnipack-forge, path: plugins/forge}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-forum, path: plugins/forum}
+        with: {repository: glitchr-omnisense/omnipack-forum, path: plugins/forum}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-mailbox, path: plugins/mailbox}
+        with: {repository: glitchr-omnisense/omnipack-mailbox, path: plugins/mailbox}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-docs, path: plugins/docs}
+        with: {repository: glitchr-omnisense/omnipack-docs, path: plugins/docs}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-blog, path: plugins/blog}
+        with: {repository: glitchr-omnisense/omnipack-blog, path: plugins/blog}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-classroom, path: plugins/classroom}
+        with: {repository: glitchr-omnisense/omnipack-classroom, path: plugins/classroom}
       # Every folder compose.checkouts.yml mounts: one left out is an empty folder over the image's package, and
       # its suite (or the whole container, for omnibridge/symfony on 5.x) stops at the first class.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-agenda, path: plugins/agenda}
+        with: {repository: glitchr-omnisense/omnipack-agenda, path: plugins/agenda}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-scholar, path: plugins/scholar}
+        with: {repository: glitchr-omnisense/omnipack-scholar, path: plugins/scholar}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-press, path: plugins/press}
+        with: {repository: glitchr-omnisense/omnipack-press, path: plugins/press}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {repository: glitchr-omnisense/omnibase-consulting, path: plugins/consulting}
+        with: {repository: glitchr-omnisense/omnipack-consulting, path: plugins/consulting}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: glitchr-omnisense/omnischolar, path: omnischolar/core}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

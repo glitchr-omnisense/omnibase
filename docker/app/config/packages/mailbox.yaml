@@ -1,4 +1,4 @@
-# The mailbox (omnibase/mailbox) at /messagerie. No wait between two messages: a demo.
+# The mailbox (omnipack/mailbox) at /messagerie. No wait between two messages: a demo.
 mailbox:
     per_page: 20
     inbox_limit: 100

@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * The back office's front door (omnibase/admin): /admin, with every
+ * The back office's front door (omnipack/admin): /admin, with every
  * plugin's screens in the menu. An application writes this class itself,
  * with its own order and words; the CRUDs behind the links are the
  * plugins'.

@@ -49,7 +49,7 @@ class DemoController extends AbstractController
 
         $demo('Seed', 'Two members (Alice, an admin; Carol), the shop\'s store "boutique" with three products, the forge\'s "support" and "logiciels" stores, two payment methods - created once, found again on every reload.', fn () => $this->seed());
 
-        $demo('Plugins', 'Every omnibase/* bundle the kernel runs, from config/bundles.php.', function () {
+        $demo('Plugins', 'Every omnipack/* bundle the kernel runs, from config/bundles.php.', function () {
             $lines = [];
             foreach ($this->kernel->getBundles() as $bundle) {
                 if (str_starts_with($bundle::class, 'Base\\') || str_starts_with($bundle::class, 'Git\\') || str_starts_with($bundle::class, 'Omnistate\\')) {

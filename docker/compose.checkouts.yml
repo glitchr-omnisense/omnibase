@@ -5,23 +5,23 @@ services:
   omnibase:
     volumes:
       - ..:/srv/demo/vendor/omnisense/omnibase
-      - ${OMNIBASE_PLUGINS:-../..}/admin:/srv/demo/vendor/omnibase/admin
-      - ${OMNIBASE_PLUGINS:-../..}/marketplace:/srv/demo/vendor/omnibase/marketplace
-      - ${OMNIBASE_PLUGINS:-../..}/forge:/srv/demo/vendor/omnibase/forge
-      - ${OMNIBASE_PLUGINS:-../..}/forum:/srv/demo/vendor/omnibase/forum
-      - ${OMNIBASE_PLUGINS:-../..}/mailbox:/srv/demo/vendor/omnibase/mailbox
-      - ${OMNIBASE_PLUGINS:-../..}/docs:/srv/demo/vendor/omnibase/docs
+      - ${OMNIBASE_PLUGINS:-../..}/admin:/srv/demo/vendor/omnipack/admin
+      - ${OMNIBASE_PLUGINS:-../..}/marketplace:/srv/demo/vendor/omnipack/marketplace
+      - ${OMNIBASE_PLUGINS:-../..}/forge:/srv/demo/vendor/omnipack/forge
+      - ${OMNIBASE_PLUGINS:-../..}/forum:/srv/demo/vendor/omnipack/forum
+      - ${OMNIBASE_PLUGINS:-../..}/mailbox:/srv/demo/vendor/omnipack/mailbox
+      - ${OMNIBASE_PLUGINS:-../..}/docs:/srv/demo/vendor/omnipack/docs
       # Not installed by the image: their tests' bootstraps register their own
-      # classes (and the omnibase/* bundles they require, read beside them),
+      # classes (and the omnipack/* bundles they require, read beside them),
       # and the demo's bundles.php and routes/plugins.php, mounted as checked
       # out, register their bundles and pages once they are loaded; demo.sh as
       # checked out as well.
-      - ${OMNIBASE_PLUGINS:-../..}/blog:/srv/demo/vendor/omnibase/blog
-      - ${OMNIBASE_PLUGINS:-../..}/classroom:/srv/demo/vendor/omnibase/classroom
-      - ${OMNIBASE_PLUGINS:-../..}/agenda:/srv/demo/vendor/omnibase/agenda
-      - ${OMNIBASE_PLUGINS:-../..}/scholar:/srv/demo/vendor/omnibase/scholar
-      - ${OMNIBASE_PLUGINS:-../..}/press:/srv/demo/vendor/omnibase/press
-      - ${OMNIBASE_PLUGINS:-../..}/consulting:/srv/demo/vendor/omnibase/consulting
+      - ${OMNIBASE_PLUGINS:-../..}/blog:/srv/demo/vendor/omnipack/blog
+      - ${OMNIBASE_PLUGINS:-../..}/classroom:/srv/demo/vendor/omnipack/classroom
+      - ${OMNIBASE_PLUGINS:-../..}/agenda:/srv/demo/vendor/omnipack/agenda
+      - ${OMNIBASE_PLUGINS:-../..}/scholar:/srv/demo/vendor/omnipack/scholar
+      - ${OMNIBASE_PLUGINS:-../..}/press:/srv/demo/vendor/omnipack/press
+      - ${OMNIBASE_PLUGINS:-../..}/consulting:/srv/demo/vendor/omnipack/consulting
       # omnisense/omnischolar, which the image does not install: the scholar's tests' bootstrap
       # registers its classes from here (OMNISCHOLAR: the family's workspace, ../../../omnischolar).
       - ${OMNISCHOLAR:-../../../omnischolar}/core:/srv/demo/vendor/omnisense/omnischolar:ro

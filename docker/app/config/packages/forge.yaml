@@ -1,4 +1,4 @@
-# The forge (omnibase/forge): software and licences, downloads, the Composer
+# The forge (omnipack/forge): software and licences, downloads, the Composer
 # repository, client projects, support hours and quotes - sold through the
 # shop's "support" and "logiciels" stores. Archives stay under var/storage;
 # with no nginx in front, PHP streams the downloads (accel_prefix empty).

@@ -1,6 +1,6 @@
 <?php
 
-// Every omnibase/* plugin, on the bundles a base application runs on.
+// Every omnipack/* plugin, on the bundles a base application runs on.
 return [
     Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
     Symfony\Bundle\TwigBundle\TwigBundle::class => ['all' => true],
@@ -47,7 +47,7 @@ return [
     $bundles = ['blog' => 'Base\Blog\BlogBundle', 'classroom' => 'Base\Classroom\ClassroomBundle', 'agenda' => 'Base\Agenda\AgendaBundle', 'scholar' => 'Base\Scholar\ScholarBundle', 'press' => 'Base\Press\PressBundle', 'consulting' => 'Base\Consulting\ConsultingBundle'];
     $suite = (string) getenv('HARNESS_SUITE_BOOTSTRAP');
     foreach ($bundles as $plugin => $bundle) {
-        if (str_contains($suite, '/omnibase/'.$plugin.'/') && is_file(dirname(__DIR__).'/'.$suite)) {
+        if (str_contains($suite, '/omnipack/'.$plugin.'/') && is_file(dirname(__DIR__).'/'.$suite)) {
             require_once dirname(__DIR__).'/'.$suite;
         }
     }

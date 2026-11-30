@@ -1,4 +1,4 @@
-# The back office (omnibase/admin) at /admin: the demo's member Alice is an
+# The back office (omnipack/admin) at /admin: the demo's member Alice is an
 # admin. Users are addressed by username in admin URLs, as every omnibase
 # application does.
 admin:
