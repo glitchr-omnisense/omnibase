@@ -54,6 +54,15 @@ RUN composer config minimum-stability dev \
 # (.dockerignore keeps .git, node_modules, var and vendor out of the context)
 COPY . /srv/omnibase
 ARG PLUGINS="omnibase/admin omnibase/marketplace omnibase/forge omnibase/forum omnibase/mailbox omnibase/docs"
+# The bundles at their last tags for omnibase 5.1 and 6.0, from their repositories: they are omnipack/* on Packagist
+# since their 2.1 (omnibase 7), and the names they had then, which they require each other by, are gone from it.
+ARG PLUGIN_TAGS="admin:v1.0.3 marketplace:v1.1.2 forge:v1.2.2 forum:v1.0.2 mailbox:v1.0.2 docs:v2.0.2"
+RUN for p in $PLUGIN_TAGS; do \
+        n=${p%%:*}; v=${p##*:}; \
+        git clone -q --depth 1 -c advice.detachedHead=false -b "$v" "https://github.com/glitchr-omnisense/omnipack-$n.git" "/srv/plugins/$n" \
+        && composer config "repositories.$n" "{\"type\": \"path\", \"url\": \"/srv/plugins/$n\", \"options\": {\"symlink\": false, \"versions\": {\"omnibase/$n\": \"${v#v}\"}}}" \
+        || exit 1; \
+    done
 # The bundles the core suggests, all registered by the demo (app/config/bundles.php); scheb/2fa
 # and league/flysystem-bundle are required de facto under Symfony (Base\Entity\User implements
 # scheb's interfaces, Base\Service\Flysystem extends the bundle's LazyFactory). symfony/monolog-bundle, which
@@ -89,17 +98,14 @@ RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH echo "omni families a
     # config/bundles.php registers - here every one the core suggests (app/config/bundles.php).
     && composer require "omnisense/omnibase:5.x-dev as 5.0.x-dev" "omnibridge/symfony:1.x-dev" $(for p in $PLUGINS; do printf '%s:*@dev ' "$p"; done) \
         $BUNDLES $TWIG_EXTRAS \
-        "glitchr/omnitrade:1.x-dev" "omnitrade/stripe:1.x-dev" "glitchr/omnibus:2.x-dev" "omnibus/offline:2.x-dev" "omnibus/mondial-relay:2.x-dev" \
+        "omnisense/omnitrade:1.x-dev" "omnitrade/stripe:1.x-dev" "omnisense/omnibus:2.x-dev" "omnibus/offline:2.x-dev" "omnibus/mondial-relay:2.x-dev" \
         "omnisense/omniauth:1.x-dev" "omniauth/webauthn:1.x-dev" "omniauth/otp:1.x-dev" \
         omnipay/stripe symfony/translation symfony/messenger symfony/lock "glitchr/backup-manager:4.0.*-dev" \
         dompdf/dompdf horstoeko/zugferd --no-interaction --no-progress --no-scripts \
-    # The guard of the forms (Base\Service\FormGuard): omnisense/omnishield and three of its gateways,
-    # from their repositories - not on Packagist yet; cloned over https (no-api: no GitHub token here).
-    && for r in omnishield omnishield-akismet omnishield-altcha omnishield-disposable; do composer config "repositories.$r" "{\"type\": \"vcs\", \"url\": \"https://github.com/glitchr-studio/$r.git\", \"no-api\": true}"; done \
-    && composer require "glitchr/omnishield:1.x-dev" "omnishield/akismet:1.x-dev" "omnishield/altcha:1.x-dev" "omnishield/disposable:1.x-dev" --no-interaction --no-progress --no-scripts \
-    # Documents signed (Base\Service\Signatures): omnisense/omnisign and its DocuSeal gateway, the same way.
-    && for r in omnisign omnisign-docuseal; do composer config "repositories.$r" "{\"type\": \"vcs\", \"url\": \"https://github.com/glitchr-studio/$r.git\", \"no-api\": true}"; done \
-    && composer require "glitchr/omnisign:1.x-dev" "omnisign/docuseal:1.x-dev" --no-interaction --no-progress --no-scripts \
+    # The guard of the forms (Base\Service\FormGuard): omnisense/omnishield and three of its gateways.
+    && composer require "omnisense/omnishield:1.x-dev" "omnishield/akismet:1.x-dev" "omnishield/altcha:1.x-dev" "omnishield/disposable:1.x-dev" --no-interaction --no-progress --no-scripts \
+    # Documents signed (Base\Service\Signatures): omnisense/omnisign and its DocuSeal gateway.
+    && composer require "omnisense/omnisign:1.x-dev" "omnisign/docuseal:1.x-dev" --no-interaction --no-progress --no-scripts \
     # PHPUnit, for `demo test <plugin>`: a plugin's suite run against this
     # very application (its checkout mounted by compose.checkouts.yml).
     && composer require --dev "phpunit/phpunit:^9.6" --no-interaction --no-progress --no-scripts \
