@@ -35,21 +35,17 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $html = (string) $response->getContent();
 
         $this->assertSame(200, $response->getStatusCode());
-        $this->assertStringContainsString('data-demo-accounts', $html);
+        $this->assertStringContainsString('data-demo-notice-sign-in', $html, 'the demonstration\'s carousel');
         $this->assertStringContainsString('Member of the public', $html);
-        $this->assertStringContainsString('Books, pays, reads their own file.', $html);
         $this->assertStringContainsString('Professional', $html);
         $this->assertLessThan(strpos($html, 'Professional'), strpos($html, 'Member of the public'), 'in the declared order');
         $this->assertStringNotContainsString('Staff of the practice', $html, 'the back office is offered to nobody');
         $this->assertStringNotContainsString('demo-staff', $html);
-        // In a narrow sign-in card the sentence goes under its button: the line folds, the sentence asks for 14rem.
-        $this->assertMatchesRegularExpression('/\.base-demo-accounts form \{[^}]*flex-wrap: wrap/', $html);
-        $this->assertMatchesRegularExpression('/\.base-demo-accounts form span \{[^}]*flex: 1 1 14rem/', $html);
         $this->assertStringNotContainsString('demo-root', $html, 'the super-administrator is nobody\'s demonstration account');
-        // What each account types in the form: its identifier and its password, beside its button.
-        $this->assertMatchesRegularExpression('/data-demo-credentials="'.preg_quote(TestDemoAccounts::MEMBER, '/').'">Identifier <code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code> · password <code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code>/', $html);
-        $this->assertStringNotContainsString('data-demo-credentials="demo-staff"', $html, 'nor the back office\'s');
-        $this->assertStringContainsString('password <code>pro-password-example</code>', $html, 'a password of its own, not its identifier');
+        // One slide for each account: what it types in the form, its identifier and its password.
+        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'".*?<code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code>.*?<code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code>/s', $html);
+        $this->assertStringContainsString('<code>pro-password-example</code>', $html, 'a password of its own, not its identifier');
+        $this->assertSame(1, substr_count($html, 'data-demo-notice-sign-in>'), 'once, not twice');
         $this->assertSame('noindex, nofollow', $response->headers->get('X-Robots-Tag'));
 
         $form = $this->demoForm($html, TestDemoAccounts::MEMBER);
@@ -237,7 +233,8 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         // The sign-in page says so.
         $page = (string) $this->browse('/login')->getContent();
         $this->assertStringContainsString('data-demo-notice-sign-in', $page);
-        $this->assertMatchesRegularExpression('/administration comprise|included, is its identifier/', $page);
+        $this->assertStringContainsString('data-demo-sign-in="'.TestDemoAccounts::STAFF.'"', $page, 'the back office\'s account, with what to type');
+        $this->assertStringContainsString('data-demo-sign-in="'.TestDemoAccounts::MEMBER.'"', $page, 'and the public one');
 
         // The member of staff and the super-administrator: their identifier is their password...
         foreach ([TestDemoAccounts::STAFF, self::ROOT] as $identifier) {
@@ -254,13 +251,15 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $this->bootIn(DemoMode::ENVIRONMENT);
         $response = $this->signIn(TestDemoAccounts::STAFF, TestDemoAccounts::STAFF);
         $this->assertStringEndsWith('/login', (string) $response->headers->get('Location'));
+        $this->assertStringNotContainsString('data-demo-sign-in="'.TestDemoAccounts::STAFF.'"', (string) $this->browse('/login')->getContent(), 'an account with a secret is never listed');
     }
 
     public function testTheBackOfficeOpensToItsOwnAccountAlone(): void
     {
         $page = (string) $this->browse('/login')->getContent();
         $this->assertStringContainsString('data-demo-notice-sign-in', $page, 'the sign-in page says it is a demonstration');
-        $this->assertDoesNotMatchRegularExpression('/administration comprise|included, is its identifier/', $page, 'and promises nothing of the back office');
+        $this->assertStringNotContainsString('data-demo-sign-in="'.TestDemoAccounts::STAFF.'"', $page, 'nor lists its accounts');
+        $this->assertStringContainsString('data-demo-sign-in="'.TestDemoAccounts::MEMBER.'"', $page, 'the public ones still');
 
 
         // Signed in at a click: the back office answers 403, page and sub-page.

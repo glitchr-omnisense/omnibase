@@ -14,8 +14,12 @@
 - `Base\Demo\DemoSafeguards`: what a demonstration keeps from its visitors, decided once for every host - `headers()`
   (`X-Robots-Tag: noindex, nofollow` on every response), `refusesMail()` (no e-mail leaves it), `refusesBackOffice($user)`
   (the back office to its own accounts alone). omnibridge/symfony 3.3's subscribers and omnibridge/laravel hook it.
-- The sign-in page says it is a demonstration and what an account signs in with: `@Base/demo/_notice.html.twig`
-  (« Mode démonstration »), included at the top of the form; `demo_identifier_passwords()` in Twig.
+- The sign-in page's demonstration panel is a carousel, « Mode démonstration » (`@Base/demo/_notice.html.twig`;
+  `@Base/demo/_accounts.html.twig`, which the sites include, is it now): one slide for each role - the
+  super-administrator (fixture "superadmin") and the back office's accounts where their password is their identifier,
+  then the accounts offered -, each with its identifier, its password, « Remplir le formulaire » and, for an account
+  offered, its one-click sign-in. A secret is never shown. Twig: `demo_sign_in_accounts()`,
+  `demo_identifier_passwords()`; `View\Demo::signInAccounts()`. Outside the sign-in form (its buttons are forms).
 
 ## 7.2.1
 

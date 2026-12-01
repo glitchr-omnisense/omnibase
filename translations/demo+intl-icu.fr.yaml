@@ -3,8 +3,15 @@ banner:
     text: "données remises à zéro chaque nuit"
 sign_in:
     title: "Mode démonstration"
-    every_account: "Le mot de passe de chaque compte, administration comprise, est son identifiant."
-    public_accounts: "Pour chaque compte de démonstration ci-dessous, le mot de passe est l'identifiant."
+    super_admin: "Super-administrateur"
+    pick: "Connectez-vous avec l'un de ces comptes :"
+    identifier: "Identifiant"
+    password: "Mot de passe"
+    previous: "Compte précédent"
+    next: "Compte suivant"
+    fill: "Remplir le formulaire"
+    go: "Se connecter"
+    none: "Les comptes de démonstration sont remis à zéro chaque nuit."
 accounts:
     title: "Comptes de démonstration"
     intro: "Un clic ouvre le site avec le rôle choisi. Rien n'est réel : aucun e-mail ne part, aucun paiement n'est encaissé."

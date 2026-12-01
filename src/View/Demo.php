@@ -6,6 +6,7 @@ use Base\Demo\DemoAccount;
 use Base\Demo\DemoAccountFactory;
 use Base\Demo\DemoAccountRegistry;
 use Base\Demo\DemoMode;
+use Base\Demo\DemoSecrets;
 
 /**
  * The demonstration in a page (plan "omnibase agnostic", step F4; docs/20-architecture/demo.md):
@@ -20,6 +21,7 @@ final class Demo
         private readonly DemoMode $mode,
         private readonly ?DemoAccountRegistry $registry = null,
         private readonly ?DemoAccountFactory $factory = null,
+        private readonly ?DemoSecrets $secrets = null,
     ) {
     }
 
@@ -57,4 +59,49 @@ final class Demo
 
         return $accounts;
     }
+
+    /**
+     * Every account a visitor may type in the sign-in form, one for each role, highest first, with its password: the
+     * super-administrator (its fixture named after its role, "superadmin") and the declared accounts that open the
+     * back office where their password is their identifier (base.demo.identifier_passwords, their secret not set:
+     * DemoSecrets decides), then the accounts offered (accounts()) with theirs. A secret is never listed: an account
+     * that signs in with one is left out. None outside `demo`.
+     *
+     * @return list<array{identifier: string, password: string, label: string, one_click: bool}> the label a translation
+     *                                                                                          key; one_click: an
+     *                                                                                          account offered, signed
+     *                                                                                          in at a click
+     */
+    public function signInAccounts(): array
+    {
+        if (!$this->mode->isActive() || null === $this->registry || null === $this->factory) {
+            return [];
+        }
+
+        $accounts = [];
+        if (null !== $this->secrets) {
+            $candidates = [self::SUPER_ADMIN => '@demo.sign_in.super_admin'];
+            foreach (array_diff_key($this->registry->all(), $this->registry->offered()) as $identifier => $account) {
+                $candidates[(string) $identifier] = $account->label;
+            }
+            foreach ($candidates as $identifier => $label) {
+                try {
+                    $user = $this->factory->find($identifier);
+                } catch (\Throwable) {
+                    return []; // no database yet: the page still answers
+                }
+                if (null !== $user && $identifier === $this->secrets->for($user)) {
+                    $accounts[] = ['identifier' => $identifier, 'password' => $identifier, 'label' => $label, 'one_click' => false];
+                }
+            }
+        }
+        foreach ($this->accounts() as $account) {
+            $accounts[] = ['identifier' => $account->identifier, 'password' => $account->getPassword(), 'label' => $account->label, 'one_click' => true];
+        }
+
+        return $accounts;
+    }
+
+    /** The super-administrator's identifier in the fixtures: named after its role, as every demonstration account is. */
+    private const SUPER_ADMIN = 'superadmin';
 }

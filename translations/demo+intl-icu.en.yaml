@@ -3,8 +3,15 @@ banner:
     text: "data reset every night"
 sign_in:
     title: "Demonstration mode"
-    every_account: "Every account's password, the back office's included, is its identifier."
-    public_accounts: "Each demonstration account below has its identifier as password."
+    super_admin: "Super-administrator"
+    pick: "Sign in with one of these accounts:"
+    identifier: "Identifier"
+    password: "Password"
+    previous: "Previous account"
+    next: "Next account"
+    fill: "Fill in the form"
+    go: "Sign in"
+    none: "The demonstration accounts are reset every night."
 accounts:
     title: "Demonstration accounts"
     intro: "One click opens the site in the chosen role. Nothing is real: no e-mail is sent, no payment is taken."

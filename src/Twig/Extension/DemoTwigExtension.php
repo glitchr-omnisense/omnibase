@@ -6,6 +6,7 @@ use Base\Demo\DemoAccount;
 use Base\Demo\DemoAccountFactory;
 use Base\Demo\DemoAccountRegistry;
 use Base\Demo\DemoMode;
+use Base\Demo\DemoSecrets;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use Base\View\Demo;
@@ -16,6 +17,7 @@ use Base\View\Demo;
  *     {% if demo_mode() %}...{% endif %}     the `demo` environment, and no other
  *     {% for account in demo_accounts() %}   the declared accounts a visitor may sign in as
  *     {% if demo_identifier_passwords() %}   the back office's accounts too sign in with their identifier
+ *     {% for a in demo_sign_in_accounts() %}   one account per role, what to type: a.identifier, a.password, a.label
  *
  * @Base/demo/_banner.html.twig, @Base/demo/_notice.html.twig and
  * @Base/demo/_accounts.html.twig are what a layout and a sign-in page include; both print nothing outside `demo`. The
@@ -31,8 +33,9 @@ class DemoTwigExtension extends AbstractExtension
         private readonly ?DemoAccountRegistry $registry = null,
         private readonly ?DemoAccountFactory $factory = null,
         private readonly bool|string|null $identifierPasswords = null,
+        ?DemoSecrets $secrets = null,
     ) {
-        $this->demo = new Demo($mode, $registry, $factory);
+        $this->demo = new Demo($mode, $registry, $factory, $secrets);
     }
 
     private readonly Demo $demo;
@@ -43,6 +46,7 @@ class DemoTwigExtension extends AbstractExtension
             new TwigFunction('demo_mode', $this->demo->active(...)),
             new TwigFunction('demo_accounts', $this->accounts(...)),
             new TwigFunction('demo_identifier_passwords', $this->identifierPasswords(...)),
+            new TwigFunction('demo_sign_in_accounts', $this->demo->signInAccounts(...)),
         ];
     }
 
