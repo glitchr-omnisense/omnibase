@@ -9,7 +9,7 @@ sign_in:
     password: "Password"
     previous: "Previous account"
     next: "Next account"
-    fill: "Fill in the form"
+    click: "Click to fill in"
     none: "The demonstration accounts are reset every night."
 accounts:
     title: "Demonstration accounts"

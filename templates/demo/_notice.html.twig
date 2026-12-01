@@ -1,22 +1,27 @@
 {#
-    "Mode démonstration": what a sign-in page says above its form in the `demo` environment - that it is one, and
-    one account per role with what to type (demo_sign_in_accounts(): the back office's too where
-    base.demo.identifier_passwords is on, a secret never). Compact, top to bottom: the player (‹ dots ›), the title,
-    then one row per slide - the identifier, the password and a square button (↓, « Remplir le formulaire ») that fills
-    the sign-in form with them; the visitor sends it (no one-click button: the route security_loginDemo stays for a
-    site's own). The role is the slide's and its dot's name, read aloud, not printed. Nothing elsewhere. A sign-in page
-    includes it once, above or below its form - @Base/demo/_accounts.html.twig is it under its former name:
+    "Mode démonstration": what a sign-in page shows in the `demo` environment - that it is one, and one account per role
+    with what to type (demo_sign_in_accounts(): the back office's too where base.demo.identifier_passwords is on, a
+    secret never). A note pinned beside the sign-in card: the title, the player (‹ dots ›), the current account's
+    identifier and password, « Cliquer pour remplir »; the whole note is the button that fills the sign-in form with them
+    and focuses the password - the visitor sends it (the route security_loginDemo stays for a site's own page). A pen
+    arrow, drawn in the main colour, goes from the note to the form's identifier. The role names the slide and its dot,
+    read aloud, not printed. Nothing elsewhere.
+
+    The note stands beside the nearest card that holds the page's password field (.card, .login-card or an element
+    marked data-demo-anchor), on the side that has room; on a narrow screen (< 56rem) or without room, in the flow,
+    straight, no arrow. A sign-in page includes it once, outside its form - @Base/demo/_accounts.html.twig is it under
+    its former name:
 
         {{ include('@Base/demo/_notice.html.twig') }}
 
-    The slides scroll without a script (scroll-snap); the arrows, the dots and the fill button need the small one below,
-    which also draws Font Awesome's arrow where the site has it (fa-solid fa-arrow-down; ↓ otherwise).
-    Its look hangs on .base-demo-notice, in the site's main colour (--base-demo-color, else --admin-accent, --accent, the text's); to rewrite it,
-    templates/bundles/BaseBundle/demo/_notice.html.twig.
+    The slides scroll without a script (scroll-snap); the placement, the arrows, the dots and the fill need the small
+    one below. Its look hangs on .base-demo-notice, in the site's main colour (--base-demo-color, else --admin-accent,
+    --accent, the text's), the site's fonts; to rewrite it, templates/bundles/BaseBundle/demo/_notice.html.twig.
 #}
 {% if demo_mode() %}
 {% set accounts = demo_sign_in_accounts() %}
-<section class="base-demo-notice" aria-label="{{ '@demo.sign_in.title'|trans }}" data-demo-notice-sign-in>
+<section class="base-demo-notice" aria-label="{{ '@demo.sign_in.title'|trans }}" data-demo-notice-sign-in{% if accounts is not empty %} role="button" tabindex="0" aria-describedby="base-demo-notice-hint"{% endif %}>
+    <strong class="base-demo-notice-title">{{ '@demo.sign_in.title'|trans }}</strong>
     {% if accounts|length > 1 %}
     <div class="base-demo-notice-nav">
         <button type="button" class="base-demo-notice-arrow" data-demo-slide="-1" aria-label="{{ '@demo.sign_in.previous'|trans }}">&#8249;</button>
@@ -26,57 +31,70 @@
         <button type="button" class="base-demo-notice-arrow" data-demo-slide="1" aria-label="{{ '@demo.sign_in.next'|trans }}">&#8250;</button>
     </div>
     {% endif %}
-    <strong class="base-demo-notice-title">{{ '@demo.sign_in.title'|trans }}</strong>
     {% if accounts is not empty %}
     <div class="base-demo-notice-stage">
         <ol class="base-demo-notice-slides" data-demo-slides>
             {% for account in accounts %}
-            <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" aria-label="{{ account.label|trans }} ({{ loop.index }} / {{ accounts|length }})">
+            <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" data-identifier="{{ account.identifier }}" data-password="{{ account.password }}" aria-label="{{ account.label|trans }} ({{ loop.index }} / {{ accounts|length }})" title="{{ account.label|trans }}">
                 <dl class="base-demo-notice-credentials">
                     <div><dt>{{ '@demo.sign_in.identifier'|trans }}</dt><dd><code>{{ account.identifier }}</code></dd></div>
                     <div><dt>{{ '@demo.sign_in.password'|trans }}</dt><dd><code>{{ account.password }}</code></dd></div>
                 </dl>
-                <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}" aria-label="{{ '@demo.sign_in.fill'|trans }}" title="{{ '@demo.sign_in.fill'|trans }}"><span data-demo-arrow aria-hidden="true">&#8595;</span></button>
             </li>
             {% endfor %}
         </ol>
     </div>
+    <small class="base-demo-notice-hint" id="base-demo-notice-hint">{{ '@demo.sign_in.click'|trans }}</small>
+    <svg class="base-demo-notice-pen" data-demo-pen viewBox="0 0 120 80" aria-hidden="true" focusable="false"><path d="M4 22 C 22 8, 50 4, 60 22 C 68 38, 50 50, 42 38 C 34 26, 56 16, 74 30 C 88 41, 100 52, 112 62 M 97 62 L 112 62 L 108 47"/></svg>
     {% else %}
     <p class="base-demo-notice-none">{{ '@demo.sign_in.none'|trans }}</p>
     {% endif %}
 </section>
 <style>
     /* The site's main colour: the back office's accent, the site's, else the text's. A page may set --base-demo-color. */
-    .base-demo-notice { --demo: var(--base-demo-color, var(--admin-accent, var(--accent, currentColor))); --demo-chip: 1.7rem;
-                        display: grid; gap: .45rem; margin: 0 0 1rem; padding: .6rem .6rem .7rem; border-radius: 10px; text-align: center; font-size: .9rem; line-height: 1.35;
-                        background: color-mix(in srgb, var(--demo) 7%, transparent); border: 1px solid color-mix(in srgb, var(--demo) 32%, transparent); }
+    .base-demo-notice { --demo: var(--base-demo-color, var(--admin-accent, var(--accent, currentColor)));
+                        display: grid; gap: .45rem; box-sizing: border-box; max-width: 22rem; margin: 0 auto 1rem; padding: .6rem .7rem .55rem; text-align: center;
+                        font: inherit; font-size: .9rem; line-height: 1.35; color: #26231f; background: #fdfbf5; border: 1px solid rgba(60, 50, 30, .14);
+                        border-radius: 3px; box-shadow: 0 1px 1px rgba(0, 0, 0, .06), 0 5px 12px rgba(0, 0, 0, .09); }
+    .base-demo-notice[role="button"] { cursor: pointer; }
+    .base-demo-notice[role="button"]:focus-visible { outline: 2px solid var(--demo); outline-offset: 3px; }
+    /* Beside the card (the script decides the side and the place): a sheet pinned askew, the pen arrow to the form. */
+    .base-demo-notice[data-demo-floating] { position: absolute; z-index: 2; width: 14rem; margin: 0; transform: rotate(-2deg); }
+    .base-demo-notice[data-demo-floating="right"] { transform: rotate(2deg); }
     .base-demo-notice-title { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--demo); }
     .base-demo-notice-stage { min-width: 0; }
     .base-demo-notice-nav { display: flex; align-items: center; justify-content: center; gap: .6rem; }
-    .base-demo-notice-arrow { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
-                              border: 1px solid color-mix(in srgb, var(--demo) 40%, transparent); background: transparent; color: var(--demo); font: inherit; font-size: 1.1rem; line-height: 1; }
+    .base-demo-notice-arrow { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
+                              border: 1px solid color-mix(in srgb, var(--demo) 40%, transparent); background: transparent; color: var(--demo); font: inherit; font-size: 1.05rem; line-height: 1; }
     .base-demo-notice-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--demo) 12%, transparent); }
     .base-demo-notice-arrow:disabled { opacity: .3; cursor: default; }
     .base-demo-notice-slides { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
-                               overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+                               overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
     .base-demo-notice-slides::-webkit-scrollbar { display: none; }
-    /* One row: the identifier, the password, the button on the chips' line; under ~16rem the button goes under, centred. */
-    .base-demo-notice-slide { scroll-snap-align: center; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: .6rem; min-width: 0; overflow: hidden; padding: 0 .2rem; }
-    .base-demo-notice-credentials { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; min-width: 0; margin: 0; }
+    .base-demo-notice-slide { scroll-snap-align: center; min-width: 0; overflow: hidden; padding: 0 .2rem; }
+    .base-demo-notice-credentials { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; min-width: 0; margin: 0; }
     .base-demo-notice-credentials > div { display: grid; gap: .15rem; justify-items: center; min-width: 0; }
-    .base-demo-notice dt { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
+    .base-demo-notice dt { font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
     .base-demo-notice dd { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
-    .base-demo-notice code { display: inline-flex; align-items: center; min-height: var(--demo-chip); box-sizing: border-box; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-                             font-size: .85rem; font-weight: 600; user-select: all; padding: 0 .45rem; border-radius: 5px; background: color-mix(in srgb, var(--demo) 12%, transparent); }
-    .base-demo-notice-fill { flex: none; width: var(--demo-chip); height: var(--demo-chip); display: grid; place-items: center; padding: 0; border-radius: 5px; cursor: pointer;
-                             font: inherit; font-size: .85rem; line-height: 1; border: 1px solid var(--demo); background: var(--demo); color: inherit; }
-    /* The glyph alone is white: the button keeps the text's colour, so that --demo's last fallback (currentColor) fills it. */
-    .base-demo-notice-fill > * { color: var(--base-demo-on, #fff); }
-    .base-demo-notice-fill:hover { background: color-mix(in srgb, var(--demo) 85%, #000); }
+    .base-demo-notice code { display: inline-block; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; font-weight: 600;
+                             color: inherit; padding: .12rem .4rem; border-radius: 4px; background: color-mix(in srgb, var(--demo) 12%, transparent); }
+    .base-demo-notice-hint { font-size: .72rem; opacity: .65; }
     .base-demo-notice-dots { display: flex; gap: .4rem; }
     .base-demo-notice-dots button { width: .45rem; height: .45rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--demo); opacity: .25; }
     .base-demo-notice-dots button[aria-current="true"] { opacity: 1; }
     .base-demo-notice-none { margin: 0; opacity: .8; }
+    /* The pen arrow: one stroke in the main colour, across the gap to the card; mirrored when the note is on the right. */
+    .base-demo-notice-pen { display: none; position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--demo); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .base-demo-notice[data-demo-floating] .base-demo-notice-pen { display: block; left: 100%; }
+    .base-demo-notice[data-demo-floating="right"] .base-demo-notice-pen { left: auto; right: 100%; transform: scaleX(-1); }
+    @media (prefers-reduced-motion: no-preference) {
+        .base-demo-notice-slides { scroll-behavior: smooth; }
+        .base-demo-notice[role="button"] { transition: box-shadow .15s ease; }
+        .base-demo-notice[data-demo-floating] { transition: transform .15s ease, box-shadow .15s ease; }
+        .base-demo-notice[role="button"]:hover { box-shadow: 0 1px 1px rgba(0, 0, 0, .06), 0 8px 18px rgba(0, 0, 0, .12); }
+        .base-demo-notice[data-demo-floating]:hover { transform: rotate(-2deg) translateY(-2px); }
+        .base-demo-notice[data-demo-floating="right"]:hover { transform: rotate(2deg) translateY(-2px); }
+    }
 </style>
 <script>
     (function () {
@@ -85,7 +103,7 @@
             notice.setAttribute('data-demo-ready', '');
             var track = notice.querySelector('[data-demo-slides]');
             if (!track) { return; }
-            var slides = track.children, arrows = notice.querySelectorAll('[data-demo-slide]'), dots = notice.querySelectorAll('[data-demo-dot]');
+            var slides = track.children, arrows = notice.querySelectorAll('[data-demo-slide]'), dots = notice.querySelectorAll('[data-demo-dot]'), pen = notice.querySelector('[data-demo-pen]');
             function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
             function go(i) { track.scrollTo({ left: Math.min(slides.length - 1, Math.max(0, i)) * track.clientWidth }); }
             function update() {
@@ -97,26 +115,56 @@
             dots.forEach(function (dot) { dot.addEventListener('click', function () { go(Number(dot.getAttribute('data-demo-dot'))); }); });
             track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
             update();
-            // Font Awesome's arrow where the site loads it (its ::before has content), ↓ otherwise.
-            var probe = document.createElement('i');
-            probe.className = 'fa-solid fa-arrow-down';
-            probe.setAttribute('aria-hidden', 'true');
-            notice.appendChild(probe);
-            var content = window.getComputedStyle(probe, '::before').getPropertyValue('content');
-            notice.removeChild(probe);
-            if (content && 'none' !== content && 'normal' !== content && '""' !== content) {
-                notice.querySelectorAll('[data-demo-arrow]').forEach(function (arrow) { arrow.replaceWith(probe.cloneNode()); });
+
+            // The sign-in form: the one around this note, else the page's form with a password field.
+            function password() { return (notice.closest('form') || document).querySelector('input[type="password"]'); }
+            function identifierOf(form) { return form.querySelector('input[type="email"], input[type="text"]:not([readonly])'); }
+
+            // The whole note fills the form with the current slide's account - not its arrows nor its dots; never sends it.
+            function fill() {
+                var field = password(), form = field && field.form, slide = slides[current()];
+                if (!form || !slide) { return; }
+                var identifier = identifierOf(form);
+                if (identifier) { identifier.value = slide.getAttribute('data-identifier'); identifier.dispatchEvent(new Event('input', { bubbles: true })); }
+                field.value = slide.getAttribute('data-password'); field.dispatchEvent(new Event('input', { bubbles: true })); field.focus();
             }
-            // Fills the sign-in form: the one around this notice, else the page's form with a password field.
-            notice.querySelectorAll('[data-demo-fill]').forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var field = (notice.closest('form') || document).querySelector('input[type="password"]'), form = field && field.form;
-                    if (!form) { return; }
-                    var identifier = form.querySelector('input[type="email"], input[type="text"]:not([readonly])');
-                    if (identifier) { identifier.value = button.getAttribute('data-identifier'); identifier.dispatchEvent(new Event('input', { bubbles: true })); }
-                    field.value = button.getAttribute('data-password'); field.dispatchEvent(new Event('input', { bubbles: true })); field.focus();
-                });
+            notice.addEventListener('click', function (event) { if (!event.target.closest('.base-demo-notice-nav')) { fill(); } });
+            notice.addEventListener('keydown', function (event) {
+                if (event.target === notice && ('Enter' === event.key || ' ' === event.key)) { event.preventDefault(); fill(); }
             });
+
+            // Beside the card that holds the password field, on the side with room; in the flow otherwise.
+            function place() {
+                notice.removeAttribute('data-demo-floating');
+                notice.style.left = notice.style.top = '';
+                var field = password();
+                if (!field || window.matchMedia('(max-width: 56rem)').matches) { return; }
+                var common = notice.parentElement;
+                while (common && !common.contains(field)) { common = common.parentElement; }
+                var card = (common || field).closest('[data-demo-anchor], .card, .login-card') || common || field.form || field;
+                var rem = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16, width = 14 * rem, gap = 5 * rem, box = card.getBoundingClientRect();
+                var side = box.left >= width + gap + rem ? 'left' : (window.innerWidth - box.right >= width + gap + rem ? 'right' : null);
+                if (!side) { return; }
+                notice.setAttribute('data-demo-floating', side);
+                var parent = notice.offsetParent || document.body, origin = parent.getBoundingClientRect();
+                var target = identifierOf(field.form || document) || field, aim = target.getBoundingClientRect(), aimY = aim.top + aim.height / 2;
+                var height = notice.offsetHeight, top = Math.max(box.top, Math.min(aimY - height / 2 - 2 * rem, box.bottom - height));
+                notice.style.left = ((side === 'left' ? box.left - gap - width : box.right + gap) - origin.left - parent.clientLeft + parent.scrollLeft) + 'px';
+                notice.style.top = (top - origin.top - parent.clientTop + parent.scrollTop) + 'px';
+                if (pen) {
+                    // Across the gap, its head (62/80 down its box) on the identifier field's middle.
+                    var penWidth = gap - .4 * rem, penHeight = penWidth * 80 / 120;
+                    pen.style.width = penWidth + 'px';
+                    pen.style.height = penHeight + 'px';
+                    pen.style.top = Math.max(-penHeight / 2, Math.min(height, aimY - top - penHeight * 62 / 80)) + 'px';
+                }
+            }
+            var queued = false;
+            function replace() { if (!queued) { queued = true; window.requestAnimationFrame(function () { queued = false; place(); }); } }
+            place();
+            window.addEventListener('resize', replace);
+            window.addEventListener('load', replace);
+            if (document.fonts && document.fonts.ready) { document.fonts.ready.then(replace); }
         });
     })();
 </script>

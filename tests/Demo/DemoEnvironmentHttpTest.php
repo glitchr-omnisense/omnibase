@@ -9,8 +9,8 @@ use Tests\Base\Demo\Fixtures\TestDemoAccounts;
 
 /**
  * The `demo` environment as a visitor meets it: the banner names the
- * demonstration account, the sign-in page lists the declared accounts with
- * « Remplir », the one-click route signs in, the noindex header is there, the account's password and
+ * demonstration account, the sign-in page's note lists the declared accounts
+ * and fills the form, the one-click route signs in, the noindex header is there, the account's password and
  * second factor do not change, the staff's mandatory second factor is lifted
  * for it - and the back office is not public: its account and the
  * super-administrator are neither listed nor signed in without their secret.
@@ -45,18 +45,20 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         // One slide for each account: what it types in the form, its identifier and its password.
         $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'".*?<code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code>.*?<code>'.preg_quote(TestDemoAccounts::MEMBER, '/').'<\/code>/s', $html);
         $this->assertStringContainsString('<code>pro-password-example</code>', $html, 'a password of its own, not its identifier');
-        $this->assertSame(1, substr_count($html, 'data-demo-notice-sign-in>'), 'once, not twice');
+        $this->assertSame(1, substr_count($html, 'data-demo-notice-sign-in role='), 'once, not twice');
         $this->assertSame('noindex, nofollow', $response->headers->get('X-Robots-Tag'));
 
-        // Compact: the player, then the title, then the slides; the role is the slide's and its dot's name, not a line.
-        $this->assertLessThan(strpos($html, 'base-demo-notice-title'), strpos($html, 'data-demo-dot="0"'), 'the player first');
-        $this->assertLessThan(strpos($html, 'data-demo-slides'), strpos($html, 'base-demo-notice-title'), 'then the title');
+        // A note: the title, the player, then the slides; the role is the slide's and its dot's name, not a line.
+        $this->assertLessThan(strpos($html, 'data-demo-dot="0"'), strpos($html, 'base-demo-notice-title'), 'the title first');
+        $this->assertLessThan(strpos($html, 'data-demo-slides'), strpos($html, 'data-demo-dot="0"'), 'then the player');
         $this->assertStringContainsString('aria-label="Member of the public" title="Member of the public"', $html, 'the dot says the role');
-        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'" aria-label="Member of the public \(1 \/ 2\)"/', $html);
+        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'" data-identifier="'.preg_quote(TestDemoAccounts::MEMBER, '/').'" data-password="'.preg_quote(TestDemoAccounts::MEMBER, '/').'" aria-label="Member of the public \(1 \/ 2\)"/', $html);
         $this->assertStringNotContainsString('base-demo-notice-role', $html);
-        // One button on each slide, « Remplir le formulaire », the form then sent by the visitor: no one-click form, no token.
-        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'".*?data-demo-fill data-identifier="'.preg_quote(TestDemoAccounts::MEMBER, '/').'"[^>]*aria-label="(Fill in the form|Remplir le formulaire)"/s', $html);
-        $this->assertSame(substr_count($html, 'data-demo-sign-in='), substr_count($html, '<button type="button" class="base-demo-notice-fill"'), 'one button a slide');
+        // The whole note is the button that fills the form - no button of its own on a slide, no one-click form, no token.
+        $this->assertMatchesRegularExpression('/data-demo-notice-sign-in role="button" tabindex="0"/', $html);
+        $this->assertMatchesRegularExpression('/(Click to fill in|Cliquer pour remplir)<\/small>/', $html);
+        $this->assertStringContainsString('<svg class="base-demo-notice-pen"', $html, 'the pen arrow, drawn inline');
+        $this->assertStringNotContainsString('base-demo-notice-fill', $html);
         $this->assertStringNotContainsString('/login/demo', $html, 'no one-click sign-in in the carousel');
         $this->assertStringNotContainsString('data-demo-submit', $html);
     }

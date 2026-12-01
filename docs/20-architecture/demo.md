@@ -110,17 +110,23 @@ otherwise.
 ## On the sign-in page
 
 `@Base/demo/_notice.html.twig` (`@Base/demo/_accounts.html.twig` is it under
-its former name) prints « Mode démonstration », a compact carousel: the player
-(‹ dots ›), the title, then one row for each role a visitor may type in the
-ordinary form - the super-administrator and the back office's accounts where
-their password is their identifier (`base.demo.identifier_passwords`), then the
-accounts offered -: its identifier, its password and a square button (↓,
-« Remplir le formulaire ») that fills the sign-in form with them; the visitor
-sends it. The role names the slide and its dot, read aloud. A secret is never
-shown. A demonstration's accounts are public, and a visitor shown the site (in a
-frame of Glitch Art's Forge, in a presentation) types them as anyone would.
-omnibase's own sign-in page includes it; an application with its own
-`templates/security/login.html.twig` adds the line next to its form, outside it:
+its former name) prints « Mode démonstration », a note pinned askew beside the
+sign-in card - the nearest `.card`, `.login-card` or `[data-demo-anchor]` that
+holds the page's password field, on the side with room -, with a pen arrow drawn
+in the main colour to the form's identifier; under 56rem, or without room, it
+stands in the flow above the form, straight, without the arrow. On it: the
+title, the player (‹ dots ›), then one slide for each role a visitor may type in
+the ordinary form - the super-administrator and the back office's accounts
+where their password is their identifier (`base.demo.identifier_passwords`),
+then the accounts offered -: its identifier, its password, « Cliquer pour
+remplir ». The whole note is the button (Enter and Space too; its arrows and
+dots aside): it fills the sign-in form with the current account and focuses the
+password; the visitor sends it. The role names the slide and its dot, read
+aloud. A secret is never shown. A demonstration's accounts are public, and a
+visitor shown the site (in a frame of Glitch Art's Forge, in a presentation)
+types them as anyone would. omnibase's own sign-in page includes it; an
+application with its own `templates/security/login.html.twig` adds the line next
+to its form, outside it:
 
 ```twig
 {{ include('@Base/demo/_notice.html.twig') }}

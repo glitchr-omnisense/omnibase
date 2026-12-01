@@ -20,17 +20,19 @@
 - `Base\Demo\DemoSafeguards`: what a demonstration keeps from its visitors, decided once for every host - `headers()`
   (`X-Robots-Tag: noindex, nofollow` on every response), `refusesMail()` (no e-mail leaves it), `refusesBackOffice($user)`
   (the back office to its own accounts alone). omnibridge/symfony 3.3's subscribers and omnibridge/laravel hook it.
-- The sign-in page's demonstration panel is a carousel, « Mode démonstration » (`@Base/demo/_notice.html.twig`;
-  `@Base/demo/_accounts.html.twig`, which the sites include, is it now), compact: the player (‹ dots ›) first, the
-  title, then one row for each role - the super-administrator (fixture "superadmin") and the back office's accounts
-  where their password is their identifier, then the accounts offered -: its identifier, its password and one square
-  button (↓, Font Awesome's `fa-arrow-down` where the site has it), « Remplir le formulaire », which fills the sign-in
-  form; the visitor sends it. The role names the slide and its dot (read aloud, a dot's title), no line of its own. A
-  secret is never shown. No « Se connecter » in it: the one-click form of the accounts offered and the fill-and-send of
-  the back office's are gone (`demo.sign_in.go` removed, `demo.sign_in.fill` reads « Remplir le formulaire »), and
-  `View\Demo::signInAccounts()` gives no `one_click` any more; the route `security_loginDemo` (`DemoSignIn`) stays,
-  for a site's page of its own. Twig: `demo_sign_in_accounts()`, `demo_identifier_passwords()`;
-  `View\Demo::signInAccounts()`. Outside the sign-in form.
+- The sign-in page's demonstration panel is a note, « Mode démonstration » (`@Base/demo/_notice.html.twig`;
+  `@Base/demo/_accounts.html.twig`, which the sites include, is it now): a sheet pinned askew beside the sign-in card
+  (the nearest `.card`, `.login-card` or `[data-demo-anchor]` holding the password field, on the side with room), a pen
+  arrow drawn in the main colour (inline SVG) to the form's identifier; in the flow, straight and without the arrow,
+  under 56rem or without room. On it the title, the player (‹ dots ›), then one slide for each role - the
+  super-administrator (fixture "superadmin") and the back office's accounts where their password is their identifier,
+  then the accounts offered -: its identifier, its password, « Cliquer pour remplir ». The whole note is the button
+  (`role="button"`, Enter, Space; its arrows and dots aside): it fills the sign-in form with the current account and
+  focuses the password, the visitor sends it. The role names the slide and its dot (read aloud, a dot's title), no line
+  of its own. A secret is never shown. No « Se connecter », no button on a slide: `demo.sign_in.go` and
+  `demo.sign_in.fill` removed, `demo.sign_in.click` added; `View\Demo::signInAccounts()` gives no `one_click` any
+  more. The route `security_loginDemo` (`DemoSignIn`) stays, for a site's page of its own. Twig:
+  `demo_sign_in_accounts()`, `demo_identifier_passwords()`; `View\Demo::signInAccounts()`. Outside the sign-in form.
 
 ## 7.2.1
 
