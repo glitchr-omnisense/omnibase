@@ -8,77 +8,85 @@
 
         {{ include('@Base/demo/_notice.html.twig') }}
 
-    The slides scroll without a script (scroll-snap); the arrows, the counter and the button need the small one below.
-    Its look hangs on .base-demo-notice and takes the page's colours (currentColor); to rewrite it,
+    The slides scroll without a script (scroll-snap); the arrows, the dots and the fill button need the small one below.
+    Its look hangs on .base-demo-notice, in the site's main colour (--base-demo-color, else --admin-accent, --accent, the text's); to rewrite it,
     templates/bundles/BaseBundle/demo/_notice.html.twig.
 #}
 {% if demo_mode() %}
 {% set accounts = demo_sign_in_accounts() %}
 <section class="base-demo-notice" aria-label="{{ '@demo.sign_in.title'|trans }}" data-demo-notice-sign-in>
-    <header class="base-demo-notice-head">
-        <strong>{{ '@demo.sign_in.title'|trans }}</strong>
-        {% if accounts|length > 1 %}
-        <span class="base-demo-notice-nav">
-            <button type="button" data-demo-slide="-1" aria-label="{{ '@demo.sign_in.previous'|trans }}">&#8249;</button>
-            <span data-demo-counter>1 / {{ accounts|length }}</span>
-            <button type="button" data-demo-slide="1" aria-label="{{ '@demo.sign_in.next'|trans }}">&#8250;</button>
-        </span>
-        {% endif %}
-    </header>
+    <strong class="base-demo-notice-title">{{ '@demo.sign_in.title'|trans }}</strong>
     {% if accounts is not empty %}
-    <ol class="base-demo-notice-slides" data-demo-slides>
-        {% for account in accounts %}
-        <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" aria-label="{{ loop.index }} / {{ accounts|length }}">
-            <span class="base-demo-notice-role">{{ account.label|trans }}</span>
-            <dl>
-                <dt>{{ '@demo.sign_in.identifier'|trans }}</dt><dd><code>{{ account.identifier }}</code></dd>
-                <dt>{{ '@demo.sign_in.password'|trans }}</dt><dd><code>{{ account.password }}</code></dd>
-            </dl>
-            <div class="base-demo-notice-actions">
-                {% if account.one_click %}
-                <form method="post" action="{{ path('security_loginDemo') }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('demo_login') }}">
-                    <input type="hidden" name="account" value="{{ account.identifier }}">
-                    <button type="submit" class="base-demo-notice-go" data-demo-account="{{ account.identifier }}">{{ '@demo.sign_in.go'|trans }}</button>
-                </form>
-                {% endif %}
-                <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.fill'|trans }}</button>
-            </div>
-        </li>
-        {% endfor %}
-    </ol>
+    <div class="base-demo-notice-stage">
+        <ol class="base-demo-notice-slides" data-demo-slides>
+            {% for account in accounts %}
+            <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" aria-label="{{ loop.index }} / {{ accounts|length }}">
+                <span class="base-demo-notice-role">{{ account.label|trans }}</span>
+                <dl class="base-demo-notice-credentials">
+                    <div><dt>{{ '@demo.sign_in.identifier'|trans }}</dt><dd><code>{{ account.identifier }}</code></dd></div>
+                    <div><dt>{{ '@demo.sign_in.password'|trans }}</dt><dd><code>{{ account.password }}</code></dd></div>
+                </dl>
+                <div class="base-demo-notice-actions">
+                    {% if account.one_click %}
+                    <form method="post" action="{{ path('security_loginDemo') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('demo_login') }}">
+                        <input type="hidden" name="account" value="{{ account.identifier }}">
+                        <button type="submit" class="base-demo-notice-go" data-demo-account="{{ account.identifier }}">{{ '@demo.sign_in.go'|trans }}</button>
+                    </form>
+                    {% endif %}
+                    <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.fill'|trans }}</button>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+    {% if accounts|length > 1 %}
+    <div class="base-demo-notice-nav">
+        <button type="button" class="base-demo-notice-arrow" data-demo-slide="-1" aria-label="{{ '@demo.sign_in.previous'|trans }}">&#8249;</button>
+        <span class="base-demo-notice-dots">
+        {% for account in accounts %}<button type="button" data-demo-dot="{{ loop.index0 }}" aria-label="{{ account.label|trans }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+        </span>
+        <button type="button" class="base-demo-notice-arrow" data-demo-slide="1" aria-label="{{ '@demo.sign_in.next'|trans }}">&#8250;</button>
+    </div>
+    {% endif %}
     {% else %}
     <p class="base-demo-notice-none">{{ '@demo.sign_in.none'|trans }}</p>
     {% endif %}
 </section>
 <style>
-    .base-demo-notice { margin: 0 0 1.25rem; padding: .85rem 1rem 1rem; border-radius: 10px; text-align: left; font-size: .9rem; line-height: 1.4;
-                        background: color-mix(in srgb, currentColor 5%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
-    .base-demo-notice-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
-    .base-demo-notice-head strong { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
-    .base-demo-notice-nav { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-variant-numeric: tabular-nums; opacity: .85; }
-    .base-demo-notice-nav button { width: 1.75rem; height: 1.75rem; display: inline-grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
-                                   border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: transparent; color: inherit; font: inherit; font-size: 1.1rem; line-height: 1; }
-    .base-demo-notice-nav button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 8%, transparent); }
-    .base-demo-notice-nav button:disabled { opacity: .35; cursor: default; }
+    /* The site's main colour: the back office's accent, the site's, else the text's. A page may set --base-demo-color. */
+    .base-demo-notice { --demo: var(--base-demo-color, var(--admin-accent, var(--accent, currentColor)));
+                        display: grid; gap: .7rem; margin: 0 0 1.25rem; padding: .9rem .75rem 1rem; border-radius: 12px; text-align: center; font-size: .9rem; line-height: 1.4;
+                        background: color-mix(in srgb, var(--demo) 7%, transparent); border: 1px solid color-mix(in srgb, var(--demo) 32%, transparent); }
+    .base-demo-notice-title { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--demo); }
+    .base-demo-notice-stage { min-width: 0; }
+    .base-demo-notice-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+    .base-demo-notice-arrow { width: 1.9rem; height: 1.9rem; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
+                              border: 1px solid color-mix(in srgb, var(--demo) 40%, transparent); background: transparent; color: var(--demo); font: inherit; font-size: 1.25rem; line-height: 1; }
+    .base-demo-notice-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--demo) 12%, transparent); }
+    .base-demo-notice-arrow:disabled { opacity: .3; cursor: default; }
     .base-demo-notice-slides { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
                                overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
     .base-demo-notice-slides::-webkit-scrollbar { display: none; }
-    .base-demo-notice-slide { scroll-snap-align: start; display: grid; gap: .55rem; min-width: 0; }
-    .base-demo-notice-role { font-size: 1rem; font-weight: 600; }
-    .base-demo-notice dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .75rem; align-items: baseline; margin: 0; }
-    .base-demo-notice dt { font-size: .8rem; opacity: .65; }
-    .base-demo-notice dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-    .base-demo-notice code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; font-weight: 600; user-select: all;
-                             padding: .1rem .35rem; border-radius: 4px; background: color-mix(in srgb, currentColor 7%, transparent); }
-    .base-demo-notice-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .base-demo-notice-actions form { margin: 0; }
-    .base-demo-notice-go { padding: .35rem .8rem; border-radius: 6px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600;
-                           border: 1px solid transparent; color: inherit; background: color-mix(in srgb, currentColor 16%, transparent); }
-    .base-demo-notice-go:hover { background: color-mix(in srgb, currentColor 24%, transparent); }
-    .base-demo-notice-fill { padding: .35rem .8rem; border-radius: 6px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600;
-                             border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; }
-    .base-demo-notice-fill:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+    .base-demo-notice-slide { scroll-snap-align: center; display: grid; justify-items: center; gap: .65rem; min-width: 0; overflow: hidden; padding: 0 .25rem; }
+    .base-demo-notice-role { font-size: 1.05rem; font-weight: 600; }
+    .base-demo-notice-credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .6rem .75rem; width: 100%; margin: 0; }
+    .base-demo-notice-credentials > div { display: grid; gap: .2rem; justify-items: center; min-width: 0; }
+    .base-demo-notice dt { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
+    .base-demo-notice dd { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .base-demo-notice code { display: inline-block; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; font-weight: 600; user-select: all;
+                             padding: .15rem .45rem; border-radius: 5px; background: color-mix(in srgb, var(--demo) 12%, transparent); }
+    .base-demo-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; }
+    .base-demo-notice-actions form { display: contents; }
+    .base-demo-notice-go, .base-demo-notice-fill { flex: 1 1 7.5rem; min-width: 0; max-width: 11rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: .4rem .7rem;
+                                                   border-radius: 6px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; }
+    .base-demo-notice-go { border: 1px solid var(--demo); background: var(--demo); color: #fff; }
+    .base-demo-notice-go:hover { background: color-mix(in srgb, var(--demo) 85%, #000); }
+    .base-demo-notice-fill { border: 1px solid color-mix(in srgb, var(--demo) 45%, transparent); background: transparent; color: var(--demo); }
+    .base-demo-notice-fill:hover { background: color-mix(in srgb, var(--demo) 10%, transparent); }
+    .base-demo-notice-dots { display: flex; gap: .45rem; }
+    .base-demo-notice-dots button { width: .5rem; height: .5rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--demo); opacity: .25; }
+    .base-demo-notice-dots button[aria-current="true"] { opacity: 1; }
     .base-demo-notice-none { margin: 0; opacity: .8; }
 </style>
 <script>
@@ -88,30 +96,26 @@
             notice.setAttribute('data-demo-ready', '');
             var track = notice.querySelector('[data-demo-slides]');
             if (!track) { return; }
-            var slides = track.children, counter = notice.querySelector('[data-demo-counter]'), arrows = notice.querySelectorAll('[data-demo-slide]');
+            var slides = track.children, arrows = notice.querySelectorAll('[data-demo-slide]'), dots = notice.querySelectorAll('[data-demo-dot]');
             function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+            function go(i) { track.scrollTo({ left: Math.min(slides.length - 1, Math.max(0, i)) * track.clientWidth }); }
             function update() {
                 var i = current();
-                if (counter) { counter.textContent = (i + 1) + ' / ' + slides.length; }
                 if (arrows.length) { arrows[0].disabled = i <= 0; arrows[1].disabled = i >= slides.length - 1; }
+                dots.forEach(function (dot, n) { dot.setAttribute('aria-current', n === i ? 'true' : 'false'); });
             }
-            arrows.forEach(function (arrow) {
-                arrow.addEventListener('click', function () {
-                    var i = Math.min(slides.length - 1, Math.max(0, current() + Number(arrow.getAttribute('data-demo-slide'))));
-                    track.scrollTo({ left: i * track.clientWidth });
-                });
-            });
+            arrows.forEach(function (arrow) { arrow.addEventListener('click', function () { go(current() + Number(arrow.getAttribute('data-demo-slide'))); }); });
+            dots.forEach(function (dot) { dot.addEventListener('click', function () { go(Number(dot.getAttribute('data-demo-dot'))); }); });
             track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
             update();
-            // Fills the sign-in form this notice sits in: its first text or e-mail field, its password field.
+            // Fills the sign-in form: the one around this notice, else the page's form with a password field.
             notice.querySelectorAll('[data-demo-fill]').forEach(function (button) {
                 button.addEventListener('click', function () {
-                    // The sign-in form: the one around this notice, else the page's form with a password field.
                     var field = (notice.closest('form') || document).querySelector('input[type="password"]'), form = field && field.form;
                     if (!form) { return; }
-                    var identifier = form.querySelector('input[type="email"], input[type="text"]:not([readonly])'), password = form.querySelector('input[type="password"]');
+                    var identifier = form.querySelector('input[type="email"], input[type="text"]:not([readonly])');
                     if (identifier) { identifier.value = button.getAttribute('data-identifier'); identifier.dispatchEvent(new Event('input', { bubbles: true })); }
-                    if (password) { password.value = button.getAttribute('data-password'); password.dispatchEvent(new Event('input', { bubbles: true })); password.focus(); }
+                    field.value = button.getAttribute('data-password'); field.dispatchEvent(new Event('input', { bubbles: true })); field.focus();
                 });
             });
         });

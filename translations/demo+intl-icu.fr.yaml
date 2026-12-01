@@ -9,7 +9,7 @@ sign_in:
     password: "Mot de passe"
     previous: "Compte précédent"
     next: "Compte suivant"
-    fill: "Remplir le formulaire"
+    fill: "Remplir"
     go: "Se connecter"
     none: "Les comptes de démonstration sont remis à zéro chaque nuit."
 accounts:
