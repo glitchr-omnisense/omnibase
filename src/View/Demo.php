@@ -71,10 +71,7 @@ final class Demo
      * DemoSecrets decides), then the accounts offered (accounts()) with theirs. A secret is never listed: an account
      * that signs in with one is left out. None outside `demo`.
      *
-     * @return list<array{identifier: string, password: string, label: string, one_click: bool}> the label a translation
-     *                                                                                          key; one_click: an
-     *                                                                                          account offered, signed
-     *                                                                                          in at a click
+     * @return list<array{identifier: string, password: string, label: string}> the label a translation key
      */
     public function signInAccounts(): array
     {
@@ -95,12 +92,12 @@ final class Demo
                     return []; // no database yet: the page still answers
                 }
                 if (null !== $user && $identifier === $this->secrets->for($user)) {
-                    $accounts[] = ['identifier' => $identifier, 'password' => $identifier, 'label' => $label, 'one_click' => false];
+                    $accounts[] = ['identifier' => $identifier, 'password' => $identifier, 'label' => $label];
                 }
             }
         }
         foreach ($this->accounts() as $account) {
-            $accounts[] = ['identifier' => $account->identifier, 'password' => $account->getPassword(), 'label' => $account->label, 'one_click' => true];
+            $accounts[] = ['identifier' => $account->identifier, 'password' => $account->getPassword(), 'label' => $account->label];
         }
 
         return $accounts;

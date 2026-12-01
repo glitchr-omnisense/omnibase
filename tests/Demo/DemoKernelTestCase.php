@@ -3,8 +3,10 @@
 namespace Tests\Base\Demo;
 
 use Base\Demo\DemoAccountFactory;
+use Base\Demo\DemoSignIn;
 use Base\Security\SignInGuard;
 use Doctrine\ORM\EntityManagerInterface;
+use Omnibridge\Contract\Tokens;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,7 +16,7 @@ use Tests\Base\Demo\Fixtures\DemoTestKernel;
 /**
  * The host application booted in `demo` or in `prod` (Fixtures\DemoTestKernel)
  * and asked whole requests, cookies kept from one to the next as a browser
- * keeps them: the sign-in page read, its button clicked, the next page asked.
+ * keeps them: the sign-in page read, the one-click route posted to, the next page asked.
  * The accounts are written and removed through the persistence the host chose
  * (HostPersistence): DemoAccountFactory persists them in its unit of work.
  */
@@ -174,21 +176,30 @@ abstract class DemoKernelTestCase extends KernelTestCase
         return $request->getSession()->getFlashBag()->get('warning');
     }
 
-    /** The hidden fields of the form whose button signs in as $identifier. @return array<string, string> */
-    protected function demoForm(string $html, string $identifier): array
+    /**
+     * What a page of a site's own posts to sign in as $identifier in one click (security_loginDemo): the route's
+     * address, the account and a CSRF token of intent `demo_login` written in this browser's session - the carousel
+     * prints no such form since 7.3 (« Remplir » alone), the route stays. @return array<string, string>
+     */
+    protected function demoForm(string $identifier): array
     {
-        $document = new \DOMDocument();
-        @$document->loadHTML('<?xml encoding="utf-8"?>'.$html);
-        $xpath = new \DOMXPath($document);
-        $form = $xpath->query(sprintf('//form[.//button[@data-demo-account="%s"]]', $identifier))->item(0);
-        self::assertNotNull($form, sprintf('a button for "%s"', $identifier));
-        self::assertSame('post', strtolower($form->getAttribute('method')), 'a form that posts, never a link');
-
-        $fields = ['@action' => $form->getAttribute('action')];
-        foreach ($xpath->query('.//input[@type="hidden"]', $form) as $input) {
-            $fields[$input->getAttribute('name')] = $input->getAttribute('value');
+        $container = static::getContainer();
+        $session = $container->get('session.factory')->createSession();
+        if (isset($this->cookies[$session->getName()])) {
+            $session->setId($this->cookies[$session->getName()]);
         }
+        $request = Request::create('/login');
+        $request->setSession($session);
+        $stack = $container->get('request_stack');
+        $stack->push($request);
+        try {
+            $token = $container->get(Tokens::class)->csrf(DemoSignIn::TOKEN);
+            $session->save();
+        } finally {
+            $stack->pop();
+        }
+        $this->cookies[$session->getName()] = $session->getId();
 
-        return $fields;
+        return ['@action' => $container->get('router')->generate('security_loginDemo'), '_token' => $token, 'account' => $identifier];
     }
 }

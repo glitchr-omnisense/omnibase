@@ -17,16 +17,20 @@
   `base.demo.identifier_passwords` is on; an account of the back office open signs in with its identifier (its secret
   still first), a public one closed is neither offered nor signed in. `DemoSecrets`, `DemoSignIn` and the carousel
   ask it.
-- The carousel's back-office accounts get « Se connecter » too: the form filled, then sent.
 - `Base\Demo\DemoSafeguards`: what a demonstration keeps from its visitors, decided once for every host - `headers()`
   (`X-Robots-Tag: noindex, nofollow` on every response), `refusesMail()` (no e-mail leaves it), `refusesBackOffice($user)`
   (the back office to its own accounts alone). omnibridge/symfony 3.3's subscribers and omnibridge/laravel hook it.
 - The sign-in page's demonstration panel is a carousel, « Mode démonstration » (`@Base/demo/_notice.html.twig`;
-  `@Base/demo/_accounts.html.twig`, which the sites include, is it now): one slide for each role - the
-  super-administrator (fixture "superadmin") and the back office's accounts where their password is their identifier,
-  then the accounts offered -, each with its identifier, its password, « Remplir le formulaire » and, for an account
-  offered, its one-click sign-in. A secret is never shown. Twig: `demo_sign_in_accounts()`,
-  `demo_identifier_passwords()`; `View\Demo::signInAccounts()`. Outside the sign-in form (its buttons are forms).
+  `@Base/demo/_accounts.html.twig`, which the sites include, is it now), compact: the player (‹ dots ›) first, the
+  title, then one row for each role - the super-administrator (fixture "superadmin") and the back office's accounts
+  where their password is their identifier, then the accounts offered -: its identifier, its password and one square
+  button (↓, Font Awesome's `fa-arrow-down` where the site has it), « Remplir le formulaire », which fills the sign-in
+  form; the visitor sends it. The role names the slide and its dot (read aloud, a dot's title), no line of its own. A
+  secret is never shown. No « Se connecter » in it: the one-click form of the accounts offered and the fill-and-send of
+  the back office's are gone (`demo.sign_in.go` removed, `demo.sign_in.fill` reads « Remplir le formulaire »), and
+  `View\Demo::signInAccounts()` gives no `one_click` any more; the route `security_loginDemo` (`DemoSignIn`) stays,
+  for a site's page of its own. Twig: `demo_sign_in_accounts()`, `demo_identifier_passwords()`;
+  `View\Demo::signInAccounts()`. Outside the sign-in form.
 
 ## 7.2.1
 

@@ -9,8 +9,8 @@ use Tests\Base\Demo\Fixtures\TestDemoAccounts;
 
 /**
  * The `demo` environment as a visitor meets it: the banner names the
- * demonstration account, the sign-in page lists the declared accounts, a
- * click signs in, the noindex header is there, the account's password and
+ * demonstration account, the sign-in page lists the declared accounts with
+ * « Remplir », the one-click route signs in, the noindex header is there, the account's password and
  * second factor do not change, the staff's mandatory second factor is lifted
  * for it - and the back office is not public: its account and the
  * super-administrator are neither listed nor signed in without their secret.
@@ -48,14 +48,22 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $this->assertSame(1, substr_count($html, 'data-demo-notice-sign-in>'), 'once, not twice');
         $this->assertSame('noindex, nofollow', $response->headers->get('X-Robots-Tag'));
 
-        $form = $this->demoForm($html, TestDemoAccounts::MEMBER);
-        $this->assertStringEndsWith('/login/demo', $form['@action']);
-        $this->assertNotEmpty($form['_token'], 'protected by a CSRF token');
+        // Compact: the player, then the title, then the slides; the role is the slide's and its dot's name, not a line.
+        $this->assertLessThan(strpos($html, 'base-demo-notice-title'), strpos($html, 'data-demo-dot="0"'), 'the player first');
+        $this->assertLessThan(strpos($html, 'data-demo-slides'), strpos($html, 'base-demo-notice-title'), 'then the title');
+        $this->assertStringContainsString('aria-label="Member of the public" title="Member of the public"', $html, 'the dot says the role');
+        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'" aria-label="Member of the public \(1 \/ 2\)"/', $html);
+        $this->assertStringNotContainsString('base-demo-notice-role', $html);
+        // One button on each slide, « Remplir le formulaire », the form then sent by the visitor: no one-click form, no token.
+        $this->assertMatchesRegularExpression('/data-demo-sign-in="'.preg_quote(TestDemoAccounts::MEMBER, '/').'".*?data-demo-fill data-identifier="'.preg_quote(TestDemoAccounts::MEMBER, '/').'"[^>]*aria-label="(Fill in the form|Remplir le formulaire)"/s', $html);
+        $this->assertSame(substr_count($html, 'data-demo-sign-in='), substr_count($html, '<button type="button" class="base-demo-notice-fill"'), 'one button a slide');
+        $this->assertStringNotContainsString('/login/demo', $html, 'no one-click sign-in in the carousel');
+        $this->assertStringNotContainsString('data-demo-submit', $html);
     }
 
     public function testOneClickSignsIn(): void
     {
-        $form = $this->demoForm((string) $this->browse('/login')->getContent(), TestDemoAccounts::MEMBER);
+        $form = $this->demoForm(TestDemoAccounts::MEMBER);
 
         $response = $this->browse($form['@action'], 'POST', ['_token' => $form['_token'], 'account' => $form['account']]);
         $this->assertSame(302, $response->getStatusCode());
@@ -70,7 +78,7 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
 
     public function testNoLinkSignsInAndNoRequestWithoutItsToken(): void
     {
-        $form = $this->demoForm((string) $this->browse('/login')->getContent(), TestDemoAccounts::MEMBER);
+        $form = $this->demoForm(TestDemoAccounts::MEMBER);
 
         $this->assertContains($this->browse('/login/demo?account='.urlencode(TestDemoAccounts::MEMBER))->getStatusCode(), [404, 405], 'a GET signs nobody in: the route takes a POST only');
 
@@ -90,7 +98,7 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
 
     public function testADemonstrationAccountKeepsItsPasswordItsAddressAndItsSecondFactor(): void
     {
-        $form = $this->demoForm((string) $this->browse('/login')->getContent(), TestDemoAccounts::MEMBER);
+        $form = $this->demoForm(TestDemoAccounts::MEMBER);
         $this->browse($form['@action'], 'POST', ['_token' => $form['_token'], 'account' => $form['account']]);
 
         $em = $this->entityManager();
@@ -290,7 +298,7 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
 
 
         // Signed in at a click: the back office answers 403, page and sub-page.
-        $form = $this->demoForm((string) $this->browse('/login')->getContent(), TestDemoAccounts::MEMBER);
+        $form = $this->demoForm(TestDemoAccounts::MEMBER);
         $this->browse($form['@action'], 'POST', ['_token' => $form['_token'], 'account' => $form['account']]);
         $this->browse('/settings');
         $this->assertSame(TestDemoAccounts::MEMBER, static::getContainer()->get('security.token_storage')->getToken()?->getUser()?->getEmail());
@@ -329,7 +337,7 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $this->assertStringNotContainsString('choisir un autre rôle</a>', $signIn);
 
         // Signed in, nobody is told how to.
-        $form = $this->demoForm($signIn, TestDemoAccounts::MEMBER);
+        $form = $this->demoForm(TestDemoAccounts::MEMBER);
         $this->browse($form['@action'], 'POST', ['_token' => $form['_token'], 'account' => $form['account']]);
         $this->browse('/settings');
         $this->assertNotNull(static::getContainer()->get('security.token_storage')->getToken()?->getUser());

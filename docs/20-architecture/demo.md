@@ -109,34 +109,38 @@ otherwise.
 
 ## On the sign-in page
 
-`@Base/demo/_accounts.html.twig` prints "Comptes de démonstration": one button
-for each account offered that exists, and under it the identifier and the
-password that account types in the ordinary form ("Identifier `client` ·
-password `client`") - a demonstration's accounts are public, and a visitor
-shown the site (in a frame of Glitch Art's Forge, in a presentation) can type
-them as well as click. omnibase's own sign-in page includes
-it; an application with its own `templates/security/login.html.twig` adds the
-line under its form:
+`@Base/demo/_notice.html.twig` (`@Base/demo/_accounts.html.twig` is it under
+its former name) prints « Mode démonstration », a compact carousel: the player
+(‹ dots ›), the title, then one row for each role a visitor may type in the
+ordinary form - the super-administrator and the back office's accounts where
+their password is their identifier (`base.demo.identifier_passwords`), then the
+accounts offered -: its identifier, its password and a square button (↓,
+« Remplir le formulaire ») that fills the sign-in form with them; the visitor
+sends it. The role names the slide and its dot, read aloud. A secret is never
+shown. A demonstration's accounts are public, and a visitor shown the site (in a
+frame of Glitch Art's Forge, in a presentation) types them as anyone would.
+omnibase's own sign-in page includes it; an application with its own
+`templates/security/login.html.twig` adds the line next to its form, outside it:
 
 ```twig
-{{ include('@Base/demo/_accounts.html.twig') }}
+{{ include('@Base/demo/_notice.html.twig') }}
 ```
 
-Each button is a **POST form with a CSRF token** to `security_loginDemo`
+The one-click sign-in stays a route of its own for a site's page that wants it:
+a **POST with a CSRF token** (intent `demo_login`) to `security_loginDemo`
 (`/login/demo`) - never a link: a GET that signs in is followed by a prefetch,
 a crawler, a link preview. The route is declared for the `demo` environment
-only. `Base\Controller\DemoController` signs in an account that is offered
-and nothing else: an identifier nobody declared, an account of the back
-office, or one promoted to it since, is sent back to the sign-in page.
+only. `Base\Demo\DemoSignIn` signs in an account that is offered and nothing
+else: an identifier nobody declared, an account of the back office, or one
+promoted to it since, is sent back to the sign-in page. The carousel has no
+such button since 7.3.
 
 The partial prints nothing outside `demo`. Its look hangs on
-`.base-demo-accounts` (it inherits the page's colours). A button and its
-sentence stand side by side; in a narrow place - a sign-in card of some
-twenty rem - the sentence goes under its button, full width (the flex line
-folds when less than 14rem are left beside the button: no script, no query
-on the window). To rewrite it,
-`templates/bundles/BaseBundle/demo/_accounts.html.twig`. In a template of your
-own: `demo_mode()` (true in `demo`) and `demo_accounts()` (the list).
+`.base-demo-notice`, in the site's main colour (`--base-demo-color`, else
+`--admin-accent`, `--accent`); to rewrite it,
+`templates/bundles/BaseBundle/demo/_notice.html.twig`. In a template of your
+own: `demo_mode()` (true in `demo`), `demo_accounts()` (the accounts offered)
+and `demo_sign_in_accounts()` (one per role, what to type).
 
 ## The banner
 

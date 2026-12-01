@@ -1,93 +1,80 @@
 {#
     "Mode démonstration": what a sign-in page says above its form in the `demo` environment - that it is one, and
     one account per role with what to type (demo_sign_in_accounts(): the back office's too where
-    base.demo.identifier_passwords is on, a secret never), one slide each: the role, the identifier, the password,
-    a button that fills the sign-in form with them and, for an account offered, its one-click sign-in (a POST form of
-    its own: the notice stands outside the sign-in form). Nothing elsewhere. A sign-in page includes it once, above or
-    below its form - @Base/demo/_accounts.html.twig is it under its former name:
+    base.demo.identifier_passwords is on, a secret never). Compact, top to bottom: the player (‹ dots ›), the title,
+    then one row per slide - the identifier, the password and a square button (↓, « Remplir le formulaire ») that fills
+    the sign-in form with them; the visitor sends it (no one-click button: the route security_loginDemo stays for a
+    site's own). The role is the slide's and its dot's name, read aloud, not printed. Nothing elsewhere. A sign-in page
+    includes it once, above or below its form - @Base/demo/_accounts.html.twig is it under its former name:
 
         {{ include('@Base/demo/_notice.html.twig') }}
 
-    The slides scroll without a script (scroll-snap); the arrows, the dots and the fill button need the small one below.
+    The slides scroll without a script (scroll-snap); the arrows, the dots and the fill button need the small one below,
+    which also draws Font Awesome's arrow where the site has it (fa-solid fa-arrow-down; ↓ otherwise).
     Its look hangs on .base-demo-notice, in the site's main colour (--base-demo-color, else --admin-accent, --accent, the text's); to rewrite it,
     templates/bundles/BaseBundle/demo/_notice.html.twig.
 #}
 {% if demo_mode() %}
 {% set accounts = demo_sign_in_accounts() %}
 <section class="base-demo-notice" aria-label="{{ '@demo.sign_in.title'|trans }}" data-demo-notice-sign-in>
+    {% if accounts|length > 1 %}
+    <div class="base-demo-notice-nav">
+        <button type="button" class="base-demo-notice-arrow" data-demo-slide="-1" aria-label="{{ '@demo.sign_in.previous'|trans }}">&#8249;</button>
+        <span class="base-demo-notice-dots">
+        {% for account in accounts %}<button type="button" data-demo-dot="{{ loop.index0 }}" aria-label="{{ account.label|trans }}" title="{{ account.label|trans }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+        </span>
+        <button type="button" class="base-demo-notice-arrow" data-demo-slide="1" aria-label="{{ '@demo.sign_in.next'|trans }}">&#8250;</button>
+    </div>
+    {% endif %}
     <strong class="base-demo-notice-title">{{ '@demo.sign_in.title'|trans }}</strong>
     {% if accounts is not empty %}
     <div class="base-demo-notice-stage">
         <ol class="base-demo-notice-slides" data-demo-slides>
             {% for account in accounts %}
-            <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" aria-label="{{ loop.index }} / {{ accounts|length }}">
-                <span class="base-demo-notice-role">{{ account.label|trans }}</span>
+            <li class="base-demo-notice-slide" data-demo-sign-in="{{ account.identifier }}" aria-label="{{ account.label|trans }} ({{ loop.index }} / {{ accounts|length }})">
                 <dl class="base-demo-notice-credentials">
                     <div><dt>{{ '@demo.sign_in.identifier'|trans }}</dt><dd><code>{{ account.identifier }}</code></dd></div>
                     <div><dt>{{ '@demo.sign_in.password'|trans }}</dt><dd><code>{{ account.password }}</code></dd></div>
                 </dl>
-                <div class="base-demo-notice-actions">
-                    {% if account.one_click %}
-                    <form method="post" action="{{ path('security_loginDemo') }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('demo_login') }}">
-                        <input type="hidden" name="account" value="{{ account.identifier }}">
-                        <button type="submit" class="base-demo-notice-go" data-demo-account="{{ account.identifier }}">{{ '@demo.sign_in.go'|trans }}</button>
-                    </form>
-                    {% else %}
-                    <button type="button" class="base-demo-notice-go" data-demo-fill data-demo-submit data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.go'|trans }}</button>
-                    {% endif %}
-                    <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.fill'|trans }}</button>
-                </div>
+                <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}" aria-label="{{ '@demo.sign_in.fill'|trans }}" title="{{ '@demo.sign_in.fill'|trans }}"><span data-demo-arrow aria-hidden="true">&#8595;</span></button>
             </li>
             {% endfor %}
         </ol>
     </div>
-    {% if accounts|length > 1 %}
-    <div class="base-demo-notice-nav">
-        <button type="button" class="base-demo-notice-arrow" data-demo-slide="-1" aria-label="{{ '@demo.sign_in.previous'|trans }}">&#8249;</button>
-        <span class="base-demo-notice-dots">
-        {% for account in accounts %}<button type="button" data-demo-dot="{{ loop.index0 }}" aria-label="{{ account.label|trans }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
-        </span>
-        <button type="button" class="base-demo-notice-arrow" data-demo-slide="1" aria-label="{{ '@demo.sign_in.next'|trans }}">&#8250;</button>
-    </div>
-    {% endif %}
     {% else %}
     <p class="base-demo-notice-none">{{ '@demo.sign_in.none'|trans }}</p>
     {% endif %}
 </section>
 <style>
     /* The site's main colour: the back office's accent, the site's, else the text's. A page may set --base-demo-color. */
-    .base-demo-notice { --demo: var(--base-demo-color, var(--admin-accent, var(--accent, currentColor)));
-                        display: grid; gap: .7rem; margin: 0 0 1.25rem; padding: .9rem .75rem 1rem; border-radius: 12px; text-align: center; font-size: .9rem; line-height: 1.4;
+    .base-demo-notice { --demo: var(--base-demo-color, var(--admin-accent, var(--accent, currentColor))); --demo-chip: 1.7rem;
+                        display: grid; gap: .45rem; margin: 0 0 1rem; padding: .6rem .6rem .7rem; border-radius: 10px; text-align: center; font-size: .9rem; line-height: 1.35;
                         background: color-mix(in srgb, var(--demo) 7%, transparent); border: 1px solid color-mix(in srgb, var(--demo) 32%, transparent); }
-    .base-demo-notice-title { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--demo); }
+    .base-demo-notice-title { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--demo); }
     .base-demo-notice-stage { min-width: 0; }
-    .base-demo-notice-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; }
-    .base-demo-notice-arrow { width: 1.9rem; height: 1.9rem; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
-                              border: 1px solid color-mix(in srgb, var(--demo) 40%, transparent); background: transparent; color: var(--demo); font: inherit; font-size: 1.25rem; line-height: 1; }
+    .base-demo-notice-nav { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+    .base-demo-notice-arrow { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
+                              border: 1px solid color-mix(in srgb, var(--demo) 40%, transparent); background: transparent; color: var(--demo); font: inherit; font-size: 1.1rem; line-height: 1; }
     .base-demo-notice-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--demo) 12%, transparent); }
     .base-demo-notice-arrow:disabled { opacity: .3; cursor: default; }
     .base-demo-notice-slides { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
                                overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
     .base-demo-notice-slides::-webkit-scrollbar { display: none; }
-    .base-demo-notice-slide { scroll-snap-align: center; display: grid; justify-items: center; gap: .65rem; min-width: 0; overflow: hidden; padding: 0 .25rem; }
-    .base-demo-notice-role { font-size: 1.05rem; font-weight: 600; }
-    .base-demo-notice-credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .6rem .75rem; width: 100%; margin: 0; }
-    .base-demo-notice-credentials > div { display: grid; gap: .2rem; justify-items: center; min-width: 0; }
-    .base-demo-notice dt { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
+    /* One row: the identifier, the password, the button on the chips' line; under ~16rem the button goes under, centred. */
+    .base-demo-notice-slide { scroll-snap-align: center; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: .6rem; min-width: 0; overflow: hidden; padding: 0 .2rem; }
+    .base-demo-notice-credentials { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; min-width: 0; margin: 0; }
+    .base-demo-notice-credentials > div { display: grid; gap: .15rem; justify-items: center; min-width: 0; }
+    .base-demo-notice dt { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
     .base-demo-notice dd { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
-    .base-demo-notice code { display: inline-block; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; font-weight: 600; user-select: all;
-                             padding: .15rem .45rem; border-radius: 5px; background: color-mix(in srgb, var(--demo) 12%, transparent); }
-    .base-demo-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; }
-    .base-demo-notice-actions form { display: contents; }
-    .base-demo-notice-go, .base-demo-notice-fill { flex: 1 1 7.5rem; min-width: 0; max-width: 11rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: .4rem .7rem;
-                                                   border-radius: 6px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; }
-    .base-demo-notice-go { border: 1px solid var(--demo); background: var(--demo); color: #fff; }
-    .base-demo-notice-go:hover { background: color-mix(in srgb, var(--demo) 85%, #000); }
-    .base-demo-notice-fill { border: 1px solid color-mix(in srgb, var(--demo) 45%, transparent); background: transparent; color: var(--demo); }
-    .base-demo-notice-fill:hover { background: color-mix(in srgb, var(--demo) 10%, transparent); }
-    .base-demo-notice-dots { display: flex; gap: .45rem; }
-    .base-demo-notice-dots button { width: .5rem; height: .5rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--demo); opacity: .25; }
+    .base-demo-notice code { display: inline-flex; align-items: center; min-height: var(--demo-chip); box-sizing: border-box; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                             font-size: .85rem; font-weight: 600; user-select: all; padding: 0 .45rem; border-radius: 5px; background: color-mix(in srgb, var(--demo) 12%, transparent); }
+    .base-demo-notice-fill { flex: none; width: var(--demo-chip); height: var(--demo-chip); display: grid; place-items: center; padding: 0; border-radius: 5px; cursor: pointer;
+                             font: inherit; font-size: .85rem; line-height: 1; border: 1px solid var(--demo); background: var(--demo); color: inherit; }
+    /* The glyph alone is white: the button keeps the text's colour, so that --demo's last fallback (currentColor) fills it. */
+    .base-demo-notice-fill > * { color: var(--base-demo-on, #fff); }
+    .base-demo-notice-fill:hover { background: color-mix(in srgb, var(--demo) 85%, #000); }
+    .base-demo-notice-dots { display: flex; gap: .4rem; }
+    .base-demo-notice-dots button { width: .45rem; height: .45rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--demo); opacity: .25; }
     .base-demo-notice-dots button[aria-current="true"] { opacity: 1; }
     .base-demo-notice-none { margin: 0; opacity: .8; }
 </style>
@@ -110,6 +97,16 @@
             dots.forEach(function (dot) { dot.addEventListener('click', function () { go(Number(dot.getAttribute('data-demo-dot'))); }); });
             track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
             update();
+            // Font Awesome's arrow where the site loads it (its ::before has content), ↓ otherwise.
+            var probe = document.createElement('i');
+            probe.className = 'fa-solid fa-arrow-down';
+            probe.setAttribute('aria-hidden', 'true');
+            notice.appendChild(probe);
+            var content = window.getComputedStyle(probe, '::before').getPropertyValue('content');
+            notice.removeChild(probe);
+            if (content && 'none' !== content && 'normal' !== content && '""' !== content) {
+                notice.querySelectorAll('[data-demo-arrow]').forEach(function (arrow) { arrow.replaceWith(probe.cloneNode()); });
+            }
             // Fills the sign-in form: the one around this notice, else the page's form with a password field.
             notice.querySelectorAll('[data-demo-fill]').forEach(function (button) {
                 button.addEventListener('click', function () {
@@ -118,8 +115,6 @@
                     var identifier = form.querySelector('input[type="email"], input[type="text"]:not([readonly])');
                     if (identifier) { identifier.value = button.getAttribute('data-identifier'); identifier.dispatchEvent(new Event('input', { bubbles: true })); }
                     field.value = button.getAttribute('data-password'); field.dispatchEvent(new Event('input', { bubbles: true })); field.focus();
-                    // « Se connecter » of an account signed in by its password: the form filled, then sent as typed.
-                    if (button.hasAttribute('data-demo-submit')) { form.requestSubmit ? form.requestSubmit() : form.submit(); }
                 });
             });
         });
