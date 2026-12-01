@@ -10,6 +10,7 @@
     </div>
     <div class="card-body" >
         {{ form_start(form) }}
+        {{ include('@Base/demo/_notice.html.twig') }}
 
         <input type="hidden" name="_target_path" value="{{ app.referrer }}"/>
 

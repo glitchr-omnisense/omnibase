@@ -505,6 +505,9 @@ base:
         # The password of the back office's accounts in the demo environment: a secret (DEMO_ADMIN_PASSWORD), given to whoever is shown the back office. Unset or empty: no account whose roles reach base.demo.admin_roles can sign in there.
         admin_password:       '%env(default::DEMO_ADMIN_PASSWORD)%'
 
+        # Whether, in the demo environment, the back office's accounts (the super-administrator's too) sign in with their own identifier as password where their secret (base.demo.superadmin_password, base.demo.admin_password) is not set: "superadmin" / "superadmin". DEMO_IDENTIFIER_PASSWORDS=1. Off by default: anyone shown the demonstration then guesses the back office.
+        identifier_passwords: '%env(default::DEMO_IDENTIFIER_PASSWORDS)%'
+
         # Identifiers of declared demonstration accounts this site leaves out.
         exclude:              []
         reset:

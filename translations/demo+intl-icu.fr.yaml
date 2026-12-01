@@ -1,6 +1,10 @@
 banner:
     title: "Démonstration"
     text: "données remises à zéro chaque nuit"
+sign_in:
+    title: "Mode démonstration"
+    every_account: "Le mot de passe de chaque compte, administration comprise, est son identifiant."
+    public_accounts: "Pour chaque compte de démonstration ci-dessous, le mot de passe est l'identifiant."
 accounts:
     title: "Comptes de démonstration"
     intro: "Un clic ouvre le site avec le rôle choisi. Rien n'est réel : aucun e-mail ne part, aucun paiement n'est encaissé."

@@ -228,8 +228,41 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $this->assertNull(static::getContainer()->get('security.token_storage')->getToken()?->getUser());
     }
 
+    public function testWithIdentifierPasswordsTheBackOfficesAccountsSignInWithTheirIdentifier(): void
+    {
+        self::ensureKernelShutdown();
+        $_SERVER['DEMO_IDENTIFIER_PASSWORDS'] = $_ENV['DEMO_IDENTIFIER_PASSWORDS'] = '1';
+        $this->bootIn(DemoMode::ENVIRONMENT);
+
+        // The sign-in page says so.
+        $page = (string) $this->browse('/login')->getContent();
+        $this->assertStringContainsString('data-demo-notice-sign-in', $page);
+        $this->assertMatchesRegularExpression('/administration comprise|included, is its identifier/', $page);
+
+        // The member of staff and the super-administrator: their identifier is their password...
+        foreach ([TestDemoAccounts::STAFF, self::ROOT] as $identifier) {
+            $response = $this->signIn($identifier, $identifier);
+            $this->assertStringNotContainsString('/login', (string) $response->headers->get('Location'), $identifier);
+            $this->browse('/settings');
+            $this->assertSame($identifier, static::getContainer()->get('security.token_storage')->getToken()?->getUser()?->getEmail());
+            $this->browse('/logout');
+        }
+
+        // ...unless their secret is set: the secret then, and the identifier opens nothing.
+        self::ensureKernelShutdown();
+        $_SERVER['DEMO_ADMIN_PASSWORD'] = $_ENV['DEMO_ADMIN_PASSWORD'] = self::BACK_OFFICE_SECRET;
+        $this->bootIn(DemoMode::ENVIRONMENT);
+        $response = $this->signIn(TestDemoAccounts::STAFF, TestDemoAccounts::STAFF);
+        $this->assertStringEndsWith('/login', (string) $response->headers->get('Location'));
+    }
+
     public function testTheBackOfficeOpensToItsOwnAccountAlone(): void
     {
+        $page = (string) $this->browse('/login')->getContent();
+        $this->assertStringContainsString('data-demo-notice-sign-in', $page, 'the sign-in page says it is a demonstration');
+        $this->assertDoesNotMatchRegularExpression('/administration comprise|included, is its identifier/', $page, 'and promises nothing of the back office');
+
+
         // Signed in at a click: the back office answers 403, page and sub-page.
         $form = $this->demoForm((string) $this->browse('/login')->getContent(), TestDemoAccounts::MEMBER);
         $this->browse($form['@action'], 'POST', ['_token' => $form['_token'], 'account' => $form['account']]);

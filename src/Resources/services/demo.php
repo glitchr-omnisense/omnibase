@@ -47,6 +47,7 @@ return [
             '@Base\Demo\DemoAccountRegistry',
             '%base.demo.superadmin_password%',
             '%base.demo.admin_password%',
+            '%base.demo.identifier_passwords%',
         ],
         'decorates' => ['id' => 'Omniauth\Contract\Passwords', 'on_invalid' => 'ignore'],
     ],

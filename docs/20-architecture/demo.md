@@ -298,6 +298,14 @@ environment variable or `.env.demo.local`, never `.env.demo`. Once in, the
 account is a demonstration account like the others: its credentials do not
 change, the staff's second factor is not asked of it.
 
+**`base.demo.identifier_passwords`** (`DEMO_IDENTIFIER_PASSWORDS=1`, off by
+default, 7.3): where a tier's secret is not set, its accounts - the back
+office's and the super-administrator's - sign in with their own identifier as
+password ("gestion" / "gestion"), as the public ones do; a secret set still
+wins. Anyone shown the demonstration then opens the back office: for a
+demonstration kept private. The sign-in page says so
+(`@Base/demo/_notice.html.twig`, « Mode démonstration »).
+
 ```yaml
 when@demo:
     base:
@@ -417,6 +425,7 @@ base:
         superadmin_password: '%env(default::DEMO_SUPERADMIN_PASSWORD)%'
         admin_roles: [ROLE_ADMIN]         # the roles that open the back office: not offered, signed in by the secret
         admin_password: '%env(default::DEMO_ADMIN_PASSWORD)%'
+        identifier_passwords: '%env(default::DEMO_IDENTIFIER_PASSWORDS)%'  # 1: the back office's accounts too sign in with their identifier
         exclude: []                       # declared identifiers this site leaves out
         reset:
             purge: []                     # directories demo:reset empties before the fixtures

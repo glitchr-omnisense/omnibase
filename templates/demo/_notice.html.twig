@@ -1,0 +1,19 @@
+{#
+    "Mode démonstration": what a sign-in page says above its form in the `demo` environment - that it is one,
+    and that an account's password is its identifier (the back office's too where base.demo.identifier_passwords
+    is on). Nothing elsewhere. A sign-in page includes it at the top of its form:
+
+        {{ include('@Base/demo/_notice.html.twig') }}
+
+    Its look hangs on .base-demo-notice; to rewrite it, templates/bundles/BaseBundle/demo/_notice.html.twig.
+#}
+{% if demo_mode() %}
+<div class="base-demo-notice" role="note" data-demo-notice-sign-in>
+    <strong>{{ '@demo.sign_in.title'|trans }}</strong>
+    <span>{{ (demo_identifier_passwords() ? '@demo.sign_in.every_account' : '@demo.sign_in.public_accounts')|trans }}</span>
+</div>
+<style>
+    .base-demo-notice { display: grid; gap: .2rem; margin: 0 0 1rem; padding: .7rem .9rem; border: 1px dashed currentColor; border-radius: 6px; font-size: .92rem; line-height: 1.4; text-align: left; }
+    .base-demo-notice span { opacity: .8; }
+</style>
+{% endif %}
