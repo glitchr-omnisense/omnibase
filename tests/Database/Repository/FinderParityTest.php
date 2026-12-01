@@ -329,6 +329,28 @@ final class FinderParityTest extends KernelTestCase
      *
      * @return array<string, mixed>
      */
+    /**
+     * @param array<mixed> $arguments
+     *
+     * @return array{'@relative': string}|array{'@from_now': int}
+     */
+    private static function fromNow(\DateTimeInterface $value, array $arguments): array
+    {
+        foreach ($arguments as $argument) {
+            if (!\is_string($argument) || 1 !== preg_match('/^([+-])(\d.*)$/', $argument, $m)) {
+                continue;
+            }
+            // The finder counts it back or forward: "-1 month" may be read as a month from now.
+            foreach ([$argument, ('-' === $m[1] ? '+' : '-').$m[2]] as $relative) {
+                if (false !== ($at = strtotime($relative)) && abs($at - $value->getTimestamp()) < 300) {
+                    return ['@relative' => $argument];
+                }
+            }
+        }
+
+        return ['@from_now' => 300 * (int) round(($value->getTimestamp() - time()) / 300)];
+    }
+
     private static function call(ServiceEntityRepository $repository, string $method, array $arguments): array
     {
         try {
@@ -341,10 +363,11 @@ final class FinderParityTest extends KernelTestCase
             $parameters = [];
             foreach ($result->getParameters() as $parameter) {
                 $value = $parameter->getValue();
-                // A bound the finder computes from now (YoungerThan, OlderThan, Within...) is kept as its
+                // A bound the finder computes from now (YoungerThan, OlderThan, Within...) is kept as the
+                // relative date it was given ("-1 month": 30 days back from 1 December, 31 forward), else as its
                 // distance from now, to five minutes: the fixture was recorded at another moment.
                 $parameters[$parameter->getName()] = $value instanceof \DateTimeInterface && $value->format(\DATE_ATOM) !== self::AT
-                    ? ['@from_now' => 300 * (int) round(($value->getTimestamp() - time()) / 300)]
+                    ? self::fromNow($value, $arguments)
                     : self::normalise($value);
             }
             ksort($parameters);

@@ -437,7 +437,7 @@
             "dql": "SELECT e FROM Base\\Entity\\Thread e WHERE e.publishedAt < :publishedAt_0",
             "parameters": {
                 "publishedAt_0": {
-                    "@from_now": 31536000
+                    "@relative": "-1 year"
                 }
             },
             "first": 0,
@@ -469,7 +469,7 @@
             "dql": "SELECT e FROM Base\\Entity\\Thread e WHERE e.publishedAt >= :publishedAt_0",
             "parameters": {
                 "publishedAt_0": {
-                    "@from_now": 86400
+                    "@relative": "-1 day"
                 }
             },
             "first": 0,
@@ -1709,7 +1709,7 @@
             "parameters": {
                 "isRead_0": true,
                 "sentAt_0": {
-                    "@from_now": 2592000
+                    "@relative": "-1 month"
                 }
             },
             "first": 0,
