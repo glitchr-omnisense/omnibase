@@ -3,6 +3,7 @@
 namespace Tests\Base\Demo;
 
 use Base\Demo\DemoAccountRegistry;
+use Base\Demo\DemoSecrets;
 use Base\Subscriber\DemoBackOfficeSubscriber;
 use Base\Subscriber\DemoSubscriber;
 use PHPUnit\Framework\TestCase;
@@ -51,7 +52,7 @@ class DemoSubscriberTest extends TestCase
 
     private function check(?string $secret, Passport $passport, ?string $adminSecret = null): void
     {
-        (new DemoBackOfficeSubscriber(new DemoAccountRegistry(), $secret, $adminSecret))
+        (new DemoBackOfficeSubscriber($registry = new DemoAccountRegistry(), new DemoSecrets($registry, $secret, $adminSecret)))
             ->onCheckPassport(new CheckPassportEvent($this->createMock(AuthenticatorInterface::class), $passport));
     }
 

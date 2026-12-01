@@ -5,8 +5,12 @@
 - `base.demo.identifier_passwords` (`DEMO_IDENTIFIER_PASSWORDS`, off by default): in the demo environment the back
   office's accounts - the super-administrator's too - sign in with their own identifier as password where their
   secret (`base.demo.superadmin_password`, `base.demo.admin_password`) is not set, as the public accounts do
-  (`Auth\DemoPasswords`; omnibridge/symfony's `DemoBackOfficeSubscriber` from 3.3). Anyone shown the demonstration
-  then opens the back office: for demonstrations kept private.
+  (`Base\Demo\DemoSecrets`). Anyone shown the demonstration then opens the back office: for demonstrations kept
+  private.
+- `Base\Demo\DemoSecrets::for($account)`: what an account signs in with in a demonstration - its tier's secret, its
+  identifier, none (`null`), or its own stored password (`false`) -, the one rule `Auth\DemoPasswords` (omniauth) and
+  omnibridge/symfony 3.3's `DemoBackOfficeSubscriber` (Symfony's sign-in form) both ask; `DemoPasswords` takes it in
+  place of the registry and the two secrets.
 - The sign-in page says it is a demonstration and what an account signs in with: `@Base/demo/_notice.html.twig`
   (« Mode démonstration »), included at the top of the form; `demo_identifier_passwords()` in Twig.
 

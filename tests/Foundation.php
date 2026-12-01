@@ -219,6 +219,7 @@
  * 927 after step F7c, second part (2026-11-07, +1): an entity's values on the persistence's shapes, Base\Database\Entity\EntityValues.
  * 922 at 6.0 (2026-11-14, -5): what only the deprecated paths used, removed with them - Base\Http\RequestsOf,
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
+ * +1 at 7.3 (2026-12-01): Base\Demo\DemoSecrets, what a back office account signs in with in a demonstration, for every host.
  */
 
 return [
@@ -466,6 +467,7 @@ return [
     Base\Demo\DemoAccountRegistry::class,
     Base\Demo\DemoGuard::class,
     Base\Demo\DemoMode::class,
+    Base\Demo\DemoSecrets::class,
     Base\Demo\DemoSignIn::class,
     Base\Discovery::class,
     Base\EntityDispatcher\AbstractEvent::class,

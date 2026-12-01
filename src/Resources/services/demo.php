@@ -36,6 +36,17 @@ return [
         'symfony' => ['arguments' => ['$doctrine' => '@?doctrine']],
     ],
     [
+        'class' => 'Base\Demo\DemoSecrets',
+        'public' => true,
+        'autowire' => true,
+        'arguments' => [
+            '@Base\Demo\DemoAccountRegistry',
+            '%base.demo.superadmin_password%',
+            '%base.demo.admin_password%',
+            '%base.demo.identifier_passwords%',
+        ],
+    ],
+    [
         'class' => 'Base\Auth\DemoPasswords',
         'requires' => ['Omniauth\Contract\Passwords'],
         'environment' => 'demo',
@@ -44,10 +55,7 @@ return [
         'autoconfigure' => true,
         'arguments' => [
             '@.inner',
-            '@Base\Demo\DemoAccountRegistry',
-            '%base.demo.superadmin_password%',
-            '%base.demo.admin_password%',
-            '%base.demo.identifier_passwords%',
+            '@Base\Demo\DemoSecrets',
         ],
         'decorates' => ['id' => 'Omniauth\Contract\Passwords', 'on_invalid' => 'ignore'],
     ],
