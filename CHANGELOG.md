@@ -21,8 +21,6 @@ or not. Without it the core has nothing of a demonstration - no `demo` behaviour
   `@Base/demo/_accounts.html.twig` included by the sign-in page with `ignore_missing`, and the core's side of a
   demonstration account: `SecurityPolicy::isDemoAccount()` - its arguments `$demoMode` and `$demoAccounts` keep the
   package's types, null without it, so false - and what the core's pages refuse such an account.
-- New with the package, `base.demo.enabled` (on by default; *a name proposed, to be approved before release*): the
-  demonstration switched off without removing the package.
 - `composer.json` suggests omnibridge/demo; `symfony/lock` and `doctrine/doctrine-fixtures-bundle`, which only
   demo:reset used, are its suggestions now.
 - Tests: tests/Foundation.php -17 classes, tests/Agnostic.php -16 (moved); the framework-less scripts lose

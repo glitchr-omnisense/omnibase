@@ -6,7 +6,7 @@ order: 45
 # The `demo` environment
 
 Since omnibase 8.0 the demonstration is a package of its own, **omnibridge/demo**: a site that is shown to the
-public as a demonstration installs it, the others have nothing of it - no `demo` behaviour, no sign-in note, no
+public as a demonstration installs it (and only such a site), the others have nothing of it - no `demo` behaviour, no sign-in note, no
 `security_loginDemo` route, no `demo:reset`, no `base.demo` option.
 
 ```sh
@@ -21,8 +21,9 @@ the guard, the secrets, the switches, the safeguards, the one-click sign-in's ru
 (`base.demo.*`, read by the core's schema where the package is installed). omnibridge/symfony and
 omnibridge/laravel hook it where it is: what each framework answers stays the bridge's.
 
-`base.demo.enabled` (on by default) switches it off without removing it: the site then behaves as if the package
-were absent.
+The package is the switch, as a debug bundle is: the demonstration is on where omnibridge/demo is installed and the
+site runs `APP_ENV=demo`, and nowhere else; `composer remove omnibridge/demo` turns it off - in `demo` too, the site
+then behaves as any other. Install it only where a demonstration is wanted.
 
 What remains here is the core's side of a demonstration account: `SecurityPolicy::isDemoAccount()` (false without
 the package), and what the core's own pages refuse it - its password, its address, its second factor, closing it
