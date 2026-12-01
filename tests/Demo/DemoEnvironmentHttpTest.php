@@ -254,6 +254,33 @@ class DemoEnvironmentHttpTest extends DemoKernelTestCase
         $this->assertStringNotContainsString('data-demo-sign-in="'.TestDemoAccounts::STAFF.'"', (string) $this->browse('/login')->getContent(), 'an account with a secret is never listed');
     }
 
+    public function testTheSwitchesOpenTheBackOfficeAndCloseAPublicAccount(): void
+    {
+        $switches = static::getContainer()->get(\Base\Demo\DemoSwitches::class);
+        $file = static::getContainer()->getParameter('base.demo.switches_file');
+        try {
+            $this->assertFalse($switches->isOpen(TestDemoAccounts::STAFF), 'the back office closed by default');
+            $this->assertTrue($switches->isOpen(TestDemoAccounts::MEMBER), 'a public account open by default');
+            $switches->open(TestDemoAccounts::STAFF, true);
+            $switches->open(TestDemoAccounts::MEMBER, false);
+            $this->assertFileExists($file, 'kept outside the database');
+
+            self::ensureKernelShutdown();
+            $this->bootIn(DemoMode::ENVIRONMENT);
+            $page = (string) $this->browse('/login')->getContent();
+            $this->assertStringContainsString('data-demo-sign-in="'.TestDemoAccounts::STAFF.'"', $page, 'open: listed with its identifier');
+            $this->assertStringNotContainsString('data-demo-sign-in="'.TestDemoAccounts::MEMBER.'"', $page, 'closed: not offered');
+
+            $response = $this->signIn(TestDemoAccounts::STAFF, TestDemoAccounts::STAFF);
+            $this->assertStringNotContainsString('/login', (string) $response->headers->get('Location'), 'open: signs in with its identifier');
+            $this->browse('/logout');
+            $response = $this->signIn(TestDemoAccounts::MEMBER, TestDemoAccounts::MEMBER);
+            $this->assertStringEndsWith('/login', (string) $response->headers->get('Location'), 'closed: not even with its password');
+        } finally {
+            @unlink($file);
+        }
+    }
+
     public function testTheBackOfficeOpensToItsOwnAccountAlone(): void
     {
         $page = (string) $this->browse('/login')->getContent();

@@ -45,7 +45,14 @@ return [
             '%base.demo.superadmin_password%',
             '%base.demo.admin_password%',
             '%base.demo.identifier_passwords%',
+            '@Base\Demo\DemoSwitches',
         ],
+    ],
+    [
+        'class' => 'Base\Demo\DemoSwitches',
+        'public' => true,
+        'autowire' => true,
+        'arguments' => ['@Base\Demo\DemoAccountRegistry', '%base.demo.switches_file%', '%base.demo.identifier_passwords%'],
     ],
     [
         'class' => 'Base\Auth\DemoPasswords',

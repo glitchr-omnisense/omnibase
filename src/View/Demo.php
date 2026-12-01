@@ -51,6 +51,10 @@ final class Demo
                 return []; // no database yet: the page still answers
             }
 
+            // Closed in the back office's « Démonstration » screen (DemoSwitches): not offered.
+            if (null !== $user && null !== $this->secrets && null === $this->secrets->for($user)) {
+                continue;
+            }
             // Declared as a plain account, promoted since (in the back office): not offered either.
             if ($user && !$this->registry->isSuperAdmin($user) && !$this->registry->isAdministrator($user)) {
                 $accounts[] = $account;

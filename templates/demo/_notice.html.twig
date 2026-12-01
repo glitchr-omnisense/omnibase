@@ -33,6 +33,8 @@
                         <input type="hidden" name="account" value="{{ account.identifier }}">
                         <button type="submit" class="base-demo-notice-go" data-demo-account="{{ account.identifier }}">{{ '@demo.sign_in.go'|trans }}</button>
                     </form>
+                    {% else %}
+                    <button type="button" class="base-demo-notice-go" data-demo-fill data-demo-submit data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.go'|trans }}</button>
                     {% endif %}
                     <button type="button" class="base-demo-notice-fill" data-demo-fill data-identifier="{{ account.identifier }}" data-password="{{ account.password }}">{{ '@demo.sign_in.fill'|trans }}</button>
                 </div>
@@ -116,6 +118,8 @@
                     var identifier = form.querySelector('input[type="email"], input[type="text"]:not([readonly])');
                     if (identifier) { identifier.value = button.getAttribute('data-identifier'); identifier.dispatchEvent(new Event('input', { bubbles: true })); }
                     field.value = button.getAttribute('data-password'); field.dispatchEvent(new Event('input', { bubbles: true })); field.focus();
+                    // « Se connecter » of an account signed in by its password: the form filled, then sent as typed.
+                    if (button.hasAttribute('data-demo-submit')) { form.requestSubmit ? form.requestSubmit() : form.submit(); }
                 });
             });
         });

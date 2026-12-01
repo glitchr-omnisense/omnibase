@@ -22,6 +22,7 @@ final class DemoSignIn
         private readonly DemoMode $demo,
         private readonly DemoAccountRegistry $accounts,
         private readonly Tokens $tokens,
+        private readonly ?DemoSwitches $switches = null,
     ) {
     }
 
@@ -49,7 +50,8 @@ final class DemoSignIn
         if (null === $declared || null === $user) {
             return self::refuse('@notifications.demo.unknown');
         }
-        if ($this->accounts->isSuperAdmin($user) || $this->accounts->isAdministrator($user) || $this->accounts->reachesAdministration($declared->getAllRoles())) {
+        if ($this->accounts->isSuperAdmin($user) || $this->accounts->isAdministrator($user) || $this->accounts->reachesAdministration($declared->getAllRoles())
+            || (null !== $this->switches && !$this->switches->isOpen($declared->identifier))) {
             return self::refuse('@notifications.demo.unknown');
         }
 

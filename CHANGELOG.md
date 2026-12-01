@@ -11,6 +11,13 @@
   identifier, none (`null`), or its own stored password (`false`) -, the one rule `Auth\DemoPasswords` (omniauth) and
   omnibridge/symfony 3.3's `DemoBackOfficeSubscriber` (Symfony's sign-in form) both ask; `DemoPasswords` takes it in
   place of the registry and the two secrets.
+- `Base\Demo\DemoSwitches` (`isOpen()`, `open()`, `all()`): which demonstration accounts may sign in, switched in
+  omnipack/admin's « Démonstration » screen and kept in `base.demo.switches_file` (`var/demo/switches.json`), outside
+  the database that demo:reset reloads. The public accounts open by default, the back office's closed unless
+  `base.demo.identifier_passwords` is on; an account of the back office open signs in with its identifier (its secret
+  still first), a public one closed is neither offered nor signed in. `DemoSecrets`, `DemoSignIn` and the carousel
+  ask it.
+- The carousel's back-office accounts get « Se connecter » too: the form filled, then sent.
 - `Base\Demo\DemoSafeguards`: what a demonstration keeps from its visitors, decided once for every host - `headers()`
   (`X-Robots-Tag: noindex, nofollow` on every response), `refusesMail()` (no e-mail leaves it), `refusesBackOffice($user)`
   (the back office to its own accounts alone). omnibridge/symfony 3.3's subscribers and omnibridge/laravel hook it.

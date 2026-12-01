@@ -345,6 +345,7 @@ return [
     Base\Demo\DemoSafeguards::class,
     Base\Demo\DemoSecrets::class,
     Base\Demo\DemoSignIn::class,
+    Base\Demo\DemoSwitches::class,
     Base\Discovery::class,
     Base\EntityDispatcher\AbstractEvent::class,
     Base\EntityDispatcher\AbstractEventDispatcher::class,
