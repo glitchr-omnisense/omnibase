@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+omnibase without persistence (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
+omnibridge/eloquent installed, an application boots and serves its pages, no database (what omnisense/skeleton needs to
+run bare). A persistence installed later brings everything back, nothing else to change.
+
+- **`Base\Database\NullUnitOfWork` and `Base\Database\Repository\NullFinders`**, bound to
+  `Omnibridge\Persistence\UnitOfWork` and `Base\Database\Repository\Finders` by `Base\Discovery`'s `fallbacks` where no
+  persistence binds them (as `NullTrading` for the rates): every service taking a unit of work or a repository is built,
+  so `lint:container` no longer stops at `CollabRoomResolver` ("non-existent service
+  Omnibridge\Persistence\UnitOfWork") - nor at omnibridge/symfony's own `AutocompleteController`, `RecordArguments`,
+  `UserChecker`. Closed (`isOpen()` false), nothing contained, nothing to flush; a row read or written is refused aloud,
+  `Omnibridge\Exception\PersistenceException` saying what to install, never dropped. The entities are described all
+  the same (`UnitOfWorks::shapes()`: the description of step F7a over `Discovery::entities()`).
+- **What runs on every page does nothing without persistence**: `Analytics::track()` (kernel.terminate's page views,
+  which wrote `analytics_page_view`) records nothing - `Analytics` takes the unit of work, an optional fifth argument -;
+  `SettingBag` reads no setting stored, the defaults and the configuration answering; the notifier's administrators are
+  none, its configured recipients only.
+- **cache:clear on a database whose schema is not created yet** (a persistence installed, `omnibridge:schema:create` not
+  run): the technical recipient's check skips the accounts' table (`TableNotFound`, the neutral exception, caught beside
+  DBAL's), and any failure of that check is a warning, never the clear's end.
+
 ## 7.2.1
 
 - `LocaleSwitch::remember()`: the notice is written in the language chosen, with that language's own name ("Il sito è

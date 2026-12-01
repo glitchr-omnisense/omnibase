@@ -4,6 +4,7 @@ namespace Base\Service;
 
 use Base\Database\Attribute\Backend\Backends;
 use Base\Database\Backend\EntityCache;
+use Base\Database\NullUnitOfWork;
 use Base\Entity\Layout\Setting;
 use Base\Entity\Layout\SettingIntl;
 use Base\Repository\Layout\Settings;
@@ -185,7 +186,8 @@ class SettingBag implements SettingBagInterface
     private function compileSnapshot(): array
     {
         $useSettingBag = $this->parameterBag->get("base.parameter_bag.use_setting_bag") ?? false;
-        if (!$useSettingBag) {
+        // No persistence installed (NullUnitOfWork): no setting is stored, the defaults and the configuration answer.
+        if (!$useSettingBag || $this->unitOfWork instanceof NullUnitOfWork) {
             return ["tree" => [], "bags" => []];
         }
 
@@ -436,6 +438,11 @@ class SettingBag implements SettingBagInterface
 
         if (!$this->settingRepository) {
             throw new InvalidArgumentException("Setting repository not found. No doctrine connection established ?");
+        }
+
+        // No persistence installed: no setting is stored.
+        if ($this->unitOfWork instanceof NullUnitOfWork) {
+            return $this->read($path, $this->normalize($path, []));
         }
 
         try {

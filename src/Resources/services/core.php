@@ -33,6 +33,7 @@ return [
                 '@Base\Repository\Analytics\Visits',
                 '@Base\Service\Analytics\UserAgentClassifier',
                 '@Base\Repository\Analytics\PageVisits',
+                '@Omnibridge\Persistence\UnitOfWork',
             ],
         ],
     ],

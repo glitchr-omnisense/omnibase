@@ -21,6 +21,9 @@ The bundle is organised around a few long-lived pieces:
   types), wired by `Base\Bridge\Doctrine` under Symfony and on an entity
   manager built by hand, on doctrine/orm as published:
   [The Doctrine mapping](doctrine.md).
+- **Without persistence** — neither omnibridge/doctrine nor
+  omnibridge/eloquent installed, the pages are served without a database:
+  [Without persistence](without-persistence.md).
 - **Settings** — a compiled snapshot of configuration, read through
   `SettingBag`.
 - **Admin** — the back office is a package of its own, `omnibase/admin`
