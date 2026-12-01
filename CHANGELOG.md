@@ -11,6 +11,9 @@
   identifier, none (`null`), or its own stored password (`false`) -, the one rule `Auth\DemoPasswords` (omniauth) and
   omnibridge/symfony 3.3's `DemoBackOfficeSubscriber` (Symfony's sign-in form) both ask; `DemoPasswords` takes it in
   place of the registry and the two secrets.
+- `Base\Demo\DemoSafeguards`: what a demonstration keeps from its visitors, decided once for every host - `headers()`
+  (`X-Robots-Tag: noindex, nofollow` on every response), `refusesMail()` (no e-mail leaves it), `refusesBackOffice($user)`
+  (the back office to its own accounts alone). omnibridge/symfony 3.3's subscribers and omnibridge/laravel hook it.
 - The sign-in page says it is a demonstration and what an account signs in with: `@Base/demo/_notice.html.twig`
   (« Mode démonstration »), included at the top of the form; `demo_identifier_passwords()` in Twig.
 

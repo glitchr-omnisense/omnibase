@@ -342,6 +342,7 @@ return [
     Base\Demo\DemoAccountRegistry::class,
     Base\Demo\DemoGuard::class,
     Base\Demo\DemoMode::class,
+    Base\Demo\DemoSafeguards::class,
     Base\Demo\DemoSecrets::class,
     Base\Demo\DemoSignIn::class,
     Base\Discovery::class,

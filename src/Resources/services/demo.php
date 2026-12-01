@@ -35,6 +35,7 @@ return [
         'autoconfigure' => true,
         'symfony' => ['arguments' => ['$doctrine' => '@?doctrine']],
     ],
+    ['class' => 'Base\Demo\DemoSafeguards', 'public' => true, 'autowire' => true],
     [
         'class' => 'Base\Demo\DemoSecrets',
         'public' => true,
