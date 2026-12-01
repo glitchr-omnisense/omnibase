@@ -264,21 +264,9 @@ return [
             ]),
         ]),
 
-        // The `demo` environment (docs/20-architecture/demo.md). Read in every environment, acted on in `demo` only.
-        'demo' => $section([
-            'production_database' => $scalar(null, 'The DSN of the production database ("mysql://host:3306/name"; user and password are not compared). The demo environment refuses to start on it - and refuses to start while this is unset.'),
-            'superadmin_password' => $scalar('%env(default::DEMO_SUPERADMIN_PASSWORD)%', 'The super-administrator\'s password in the demo environment: a secret (DEMO_SUPERADMIN_PASSWORD). Unset or empty: no account whose roles reach ROLE_SUPERADMIN can sign in there.'),
-            'admin_roles' => $strings(['ROLE_ADMIN'], 'The roles that open the back office. In the demo environment an account whose roles reach one of them is not offered to visitors - neither in the banner nor on the sign-in page - and signs in with base.demo.admin_password or not at all. Empty: the back office is as public as the rest of the demonstration. A real business lists its own management roles here too (a shop\'s ROLE_STAFF): one account per role is then asked of the public roles alone.'),
-            'admin_password' => $scalar('%env(default::DEMO_ADMIN_PASSWORD)%', 'The password of the back office\'s accounts in the demo environment: a secret (DEMO_ADMIN_PASSWORD), given to whoever is shown the back office. Unset or empty: no account whose roles reach base.demo.admin_roles can sign in there.'),
-            'identifier_passwords' => $scalar('%env(default::DEMO_IDENTIFIER_PASSWORDS)%', 'Whether, in the demo environment, the back office\'s accounts (the super-administrator\'s too) sign in with their own identifier as password where their secret (base.demo.superadmin_password, base.demo.admin_password) is not set: "superadmin" / "superadmin". DEMO_IDENTIFIER_PASSWORDS=1. Off by default: anyone shown the demonstration then guesses the back office.'),
-            'switches_file' => $scalar('%kernel.project_dir%/var/demo/switches.json', 'Where the back office\'s « Démonstration » screen keeps which demonstration accounts may sign in (Base\\Demo\\DemoSwitches): a file outside the database, which demo:reset leaves as it is.'),
-            'exclude' => $strings([], 'Identifiers of declared demonstration accounts this site leaves out.'),
-            'reset' => $section([
-                'purge' => $strings([], 'Directories demo:reset empties before it reloads the fixtures: the files visitors sent to a storage of the application\'s own.'),
-                'groups' => $strings([], 'The fixture groups demo:reset loads (doctrine:fixtures:load --group). Empty: every fixture.'),
-                'orphans' => $bool(true, 'Whether demo:reset deletes the uploaded files no row names any more (uploader:entities --delete-orphans).'),
-            ]),
-        ]),
+        // The `demo` environment: omnibridge/demo's options since 8.0 (its src/Resources/options.php, beside
+        // Base\Demo\DemoMode), where it is installed; without it `base.demo` is no option.
+        ...(class_exists('Base\Demo\DemoMode') ? ['demo' => require \dirname((string) (new ReflectionClass('Base\Demo\DemoMode'))->getFileName(), 2).'/Resources/options.php'] : []),
 
         // The shared bricks (docs/40-commons): opening hours, comments, signed downloads.
         'opening_hours' => $section([

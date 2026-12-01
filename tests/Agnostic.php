@@ -106,6 +106,9 @@
  * 864 after step F7c, second part (2026-11-07, +1): an entity's values on the persistence's shapes, Base\Database\Entity\EntityValues.
  * 859 at 6.0 (2026-11-14, -5): what only the deprecated paths used, removed with them - Base\Http\RequestsOf,
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
+ * -16 at 8.0 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
+ * omnibridge/demo under their names - Base\Demo\* (11), Base\Auth\DemoPasswords, Base\Console\Task\{DemoReset,
+ * DemoResetInput}, Base\Exception\DemoRefusedException, Base\View\Demo.
  */
 
 return [
@@ -129,7 +132,6 @@ return [
     Base\Auth\Account\SignOutPage::class,
     Base\Auth\Account\Verification::class,
     Base\Auth\Account\WaitingPages::class,
-    Base\Auth\DemoPasswords::class,
     Base\Auth\EnrolmentPrompt::class,
     Base\Auth\Listener\GuardSignIn::class,
     Base\Auth\Listener\TrackConnections::class,
@@ -176,8 +178,6 @@ return [
     Base\Console\Task\CacheClearSessions::class,
     Base\Console\Task\CacheClearSessionsInput::class,
     Base\Console\Task\CacheClears::class,
-    Base\Console\Task\DemoReset::class,
-    Base\Console\Task\DemoResetInput::class,
     Base\Console\Task\EntitiesInput::class,
     Base\Console\Task\EntitiesTask::class,
     Base\Console\Task\EntityDiscriminator::class,
@@ -335,17 +335,6 @@ return [
     Base\Database\Type\SetType::class,
     Base\Database\Type\Utc::class,
     Base\Database\UnitOfWorks::class,
-    Base\Demo\DemoAccount::class,
-    Base\Demo\DemoAccountFactory::class,
-    Base\Demo\DemoAccountLock::class,
-    Base\Demo\DemoAccountProviderInterface::class,
-    Base\Demo\DemoAccountRegistry::class,
-    Base\Demo\DemoGuard::class,
-    Base\Demo\DemoMode::class,
-    Base\Demo\DemoSafeguards::class,
-    Base\Demo\DemoSecrets::class,
-    Base\Demo\DemoSignIn::class,
-    Base\Demo\DemoSwitches::class,
     Base\Discovery::class,
     Base\EntityDispatcher\AbstractEvent::class,
     Base\EntityDispatcher\AbstractEventDispatcher::class,
@@ -486,7 +475,6 @@ return [
     Base\Enum\WorkflowState::class,
     Base\Event\SignatureEvent::class,
     Base\Event\SitemapEvent::class,
-    Base\Exception\DemoRefusedException::class,
     Base\Exception\InvalidMimeTypeException::class,
     Base\Exception\InvalidPageException::class,
     Base\Exception\InvalidSizeException::class,
@@ -958,7 +946,6 @@ return [
     Base\View\Captions::class,
     Base\View\Commons::class,
     Base\View\Dates::class,
-    Base\View\Demo::class,
     Base\View\DeployVersion::class,
     Base\View\Enums::class,
     Base\View\Formats::class,

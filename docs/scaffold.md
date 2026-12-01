@@ -251,7 +251,8 @@ the back office - and without it they are refused, not stored in clear: see
 environment](20-architecture/demo.md)): production's behaviour, a database of
 its own (`<database>_demo`), the demonstration account named in the banner of
 every page, one button for each role on the sign-in page, a back office that
-opens with a secret, a reset every night. Everything is in omnisense/omnibase; a site adds these lines.
+opens with a secret, a reset every night. Everything is in omnibridge/demo (out of omnisense/omnibase since 8.0:
+`composer require omnibridge/demo`); a site adds these lines.
 
 **`.env.demo`** (committed: defaults only, as `.env.prod`; no secret):
 

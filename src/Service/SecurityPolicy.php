@@ -42,10 +42,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * (omnibridge/symfony's HierarchyRoles), Laravel's role_hierarchy
  * (omnibridge/laravel's Auth\Roles); without one, the account's own roles.
  *
- * In the `demo` environment a demonstration account (Base\Demo) is shared by
- * every visitor: nothing is required of it - not the second factor of its
- * role, not the administrator's "mandatory" - and it may change none of its
- * credentials (isDemoAccount(), canChangeCredentials()).
+ * In the `demo` environment a demonstration account (Base\Demo, omnibridge/demo's
+ * since omnibase 8.0) is shared by every visitor: nothing is required of it - not
+ * the second factor of its role, not the administrator's "mandatory" - and it may
+ * change none of its credentials (isDemoAccount(), canChangeCredentials()).
+ * Without omnibridge/demo, or with base.demo.enabled off, nobody's: $demoMode and
+ * $demoAccounts name its classes, absent then - their default, null, is all the
+ * host gives (no class is loaded for a null).
  */
 class SecurityPolicy
 {
@@ -90,8 +93,8 @@ class SecurityPolicy
 
     /**
      * Is this one of the declared demonstration accounts, in the `demo`
-     * environment? Never true anywhere else: in dev and test the same
-     * accounts are ordinary ones.
+     * environment (omnibridge/demo installed and on)? Never true anywhere
+     * else: in dev and test the same accounts are ordinary ones.
      */
     public function isDemoAccount(?object $user): bool
     {

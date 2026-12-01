@@ -370,14 +370,6 @@ return [
         'tags' => ['twig.extension'],
     ],
     [
-        'class' => 'Base\Twig\Extension\DemoTwigExtension',
-        'requires' => ['Twig\Environment', 'Twig\Extension\AbstractExtension'],
-        'public' => true,
-        'autowire' => true,
-        'arguments' => ['$identifierPasswords' => '%base.demo.identifier_passwords%'],
-        'tags' => ['twig.extension'],
-    ],
-    [
         'class' => 'Base\Twig\Extension\LocalBusinessTwigExtension',
         'requires' => ['Twig\Environment', 'Twig\Extension\AbstractExtension'],
         'public' => true,

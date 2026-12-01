@@ -1,7 +1,7 @@
 <?php
 
 /*
- * omnibase's account pages (plan "omnibase agnostic", step F5e, slice 5a: Base\Auth\Account\*, Base\Demo\DemoSignIn,
+ * omnibase's account pages (plan "omnibase agnostic", step F5e, slice 5a: Base\Auth\Account\*,
  * Base\Request\LocaleSwitch) where there is no framework: run by tests/BareTest.php through docker/bin/bare --strict,
  * with Composer's autoloader of var/bare/vendor alone. What it returns is compared with
  * account-without-framework.expected.php; omnibridge/symfony's controllers and omnibridge/laravel's pages ask the
@@ -18,7 +18,6 @@ use Base\Auth\Account\SignIn;
 use Base\Auth\Account\SignOutPage;
 use Base\Auth\Account\Verification;
 use Base\Auth\Account\WaitingPages;
-use Base\Demo\DemoSignIn;
 use Base\Entity\User;
 use Base\Entity\User\Notification;
 use Base\Entity\User\Token;
@@ -249,23 +248,6 @@ $result['rescue'] = [
         (new RescuePage($access(null), $referrer('https://site.test/')))->target('/admin'),
         (new RescuePage($access(null), $referrer(null)))->target('/'),
     ],
-];
-
-// The demonstration's sign-in in one click.
-$registry = new Base\Demo\DemoAccountRegistry([new class implements Base\Demo\DemoAccountProviderInterface {
-    public function getDemoAccounts(): iterable
-    {
-        return [new Base\Demo\DemoAccount('reader@demo.test', 'Reader'), new Base\Demo\DemoAccount('editor@demo.test', 'Editor', roles: ['ROLE_ADMIN'])];
-    }
-}]);
-$load = static fn (string $identifier) => ['reader@demo.test' => $account(['name' => 'reader']), 'editor@demo.test' => $account(['name' => 'editor'])][$identifier] ?? null;
-$demo = static fn (bool $on) => new DemoSignIn(new Base\Demo\DemoMode($on ? 'demo' : 'test'), $registry, $tokens);
-$result['demo'] = [
-    'off' => $run(static fn () => $demo(false)->decide('token-demo_login', 'reader@demo.test', $load)),
-    'no token' => $run(static fn () => $demo(true)->decide(null, 'reader@demo.test', $load)),
-    'undeclared' => $run(static fn () => $demo(true)->decide('token-demo_login', 'nobody', $load)),
-    'the back office' => $run(static fn () => $demo(true)->decide('token-demo_login', 'editor@demo.test', $load)),
-    'a reader' => $run(static fn () => $demo(true)->decide('token-demo_login', 'reader@demo.test', $load)),
 ];
 
 // The language menu.

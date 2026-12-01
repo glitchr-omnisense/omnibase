@@ -9,8 +9,8 @@
         <h3 class="text-center">{{'@forms.login.title'|trans}}</h3>
     </div>
     <div class="card-body" >
-        {# The `demo` environment: the demonstration's accounts, one slide each (nothing elsewhere). #}
-        {{ include('@Base/demo/_accounts.html.twig') }}
+        {# The `demo` environment: the demonstration's note (omnibridge/demo; nothing without it, nothing elsewhere). #}
+        {{ include('@Base/demo/_accounts.html.twig', ignore_missing = true) }}
         {{ form_start(form) }}
 
         <input type="hidden" name="_target_path" value="{{ app.referrer }}"/>

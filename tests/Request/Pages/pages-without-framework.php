@@ -114,13 +114,10 @@ $run = static function (Closure $call) use (&$sent, &$flushes, &$flashes) {
 
 $result = [];
 // The authenticator application (SecondFactor).
-$registry = new Base\Demo\DemoAccountRegistry([new class implements Base\Demo\DemoAccountProviderInterface {
-    public function getDemoAccounts(): iterable
-    {
-        return [new Base\Demo\DemoAccount('demo@site.test', 'Demo')];
-    }
-}]);
-$policy = static fn (array $values = [], bool $demo = false) => new SecurityPolicy($settings($values), demoMode: new Base\Demo\DemoMode($demo ? 'demo' : 'test'), demoAccounts: $registry);
+// A demonstration account (omnibridge/demo's, not installed here): SecurityPolicy's isDemoAccount() answering it, as
+// the package's registry does in `demo` - what the core refuses it is the core's.
+eval('final class BareDemoPolicy extends \\Base\\Service\\SecurityPolicy { public function isDemoAccount(?object $user): bool { return null !== $user && "demo@site.test" === $user->getEmail(); } }');
+$policy = static fn (array $values = [], bool $demo = false) => $demo ? new BareDemoPolicy($settings($values)) : new SecurityPolicy($settings($values));
 // Untyped where the interface types Security's user: in bare, omnibase's account is no PasswordAuthenticatedUserInterface.
 $hasher = new class implements Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface {
     public function hashPassword($user, string $plainPassword): string { return 'hash'; }

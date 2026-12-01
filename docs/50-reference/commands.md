@@ -18,7 +18,7 @@ options (`-h`, `-q`, `-v`, `-e`, `--no-debug`...) left out.
 ## Tasks and hosts (5.0)
 
 Since 5.0 (plan "omnibase agnostic", step F5e, slice 3) the logic of `translation:*`, `cache:clear`,
-`cache:clear:sessions`, `demo:reset` and `uploader:*` is a task of the core, `Base\Console\Task\*`: its
+`cache:clear:sessions`, `demo:reset` (omnibridge/demo's since 8.0) and `uploader:*` is a task of the core, `Base\Console\Task\*`: its
 options as a readonly input, what it says in a `Base\Console\Report` (a PSR-3 logger plus text, a success block,
 a table). omnibridge/symfony's command prints the Report on Symfony's console; omnibridge/laravel registers the same
 tasks as artisan commands (`php artisan translation:entities`; `cache:clear` is `omnibase:cache:clear` there, Laravel
@@ -39,7 +39,7 @@ ones (`doctrine:database:import`, `doctrine:schema:charset`, `doctrine:array:upg
 closure: the confirmations of `timemachine:snapshot:backup` and `:restore`, the file, the sheets and the confirmation
 of `doctrine:database:import` (and its progress bar), the transport `base:mailer:trap release` sends through.
 
-Under Laravel, artisan has `translation:*`, `omnibase:cache:clear`, `cache:clear:sessions`, `demo:reset`,
+Under Laravel, artisan has `translation:*`, `omnibase:cache:clear`, `cache:clear:sessions`, `demo:reset` (with omnibridge/demo),
 `uploader:*`, `base:mapping`, `icon:enums`, `icon:entities`, `autocomplete:entities`, `entity:discriminator`,
 `app:notifier`, `notifier:mail:test`, `user:notifications`, `thread:publishable`, `trash:purge` and `user:create`.
 These stay Symfony's: `base:mailer:trap` (the trap holds Symfony Mailer's messages at send time and releases them on

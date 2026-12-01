@@ -43,8 +43,8 @@ final class OptionsTest extends TestCase
         $parameters = Options::parameters();
 
         self::assertSame(3, $parameters['base.guard.min_delay']);
-        self::assertSame(['ROLE_ADMIN'], $parameters['base.demo.admin_roles']);
-        self::assertSame('ROLE_ADMIN', $parameters['base.demo.admin_roles.0']);
+        self::assertSame(['/^(?:locale_|ux_|user_|security_)/'], $parameters['base.access_restriction.route_exceptions']);
+        self::assertSame('/^(?:locale_|ux_|user_|security_)/', $parameters['base.access_restriction.route_exceptions.0']);
         self::assertSame(Options::defaults()['user'], $parameters['base.user']);
         self::assertSame('%kernel.project_dir%/public/maintenance.lock', $parameters['base.site.maintenance.lockpath'], 'the placeholders are the host\'s');
         self::assertSame(\dirname(__DIR__, 2).'/templates', $parameters['base.twig.default_path']);

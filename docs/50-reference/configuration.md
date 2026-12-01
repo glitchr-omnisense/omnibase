@@ -488,38 +488,6 @@ base:
 
             # Whether the enrolment prompt offers a "not now" (kept for the session). False: an account a second factor is required of is sent back to the prompt on every page until it has one.
             postpone:             true
-    demo:
-
-        # The DSN of the production database ("mysql://host:3306/name"; user and password are not compared). The demo environment refuses to start on it - and refuses to start while this is unset.
-        production_database:  null
-
-        # The super-administrator's password in the demo environment: a secret (DEMO_SUPERADMIN_PASSWORD). Unset or empty: no account whose roles reach ROLE_SUPERADMIN can sign in there.
-        superadmin_password:  '%env(default::DEMO_SUPERADMIN_PASSWORD)%'
-
-        # The roles that open the back office. In the demo environment an account whose roles reach one of them is not offered to visitors - neither in the banner nor on the sign-in page - and signs in with base.demo.admin_password or not at all. Empty: the back office is as public as the rest of the demonstration.
-        admin_roles:
-
-            # Default:
-            - ROLE_ADMIN
-
-        # The password of the back office's accounts in the demo environment: a secret (DEMO_ADMIN_PASSWORD), given to whoever is shown the back office. Unset or empty: no account whose roles reach base.demo.admin_roles can sign in there.
-        admin_password:       '%env(default::DEMO_ADMIN_PASSWORD)%'
-
-        # Whether, in the demo environment, the back office's accounts (the super-administrator's too) sign in with their own identifier as password where their secret (base.demo.superadmin_password, base.demo.admin_password) is not set: "superadmin" / "superadmin". DEMO_IDENTIFIER_PASSWORDS=1. Off by default: anyone shown the demonstration then guesses the back office.
-        identifier_passwords: '%env(default::DEMO_IDENTIFIER_PASSWORDS)%'
-
-        # Identifiers of declared demonstration accounts this site leaves out.
-        exclude:              []
-        reset:
-
-            # Directories demo:reset empties before it reloads the fixtures: the files visitors sent to a storage of the application's own.
-            purge:                []
-
-            # The fixture groups demo:reset loads (doctrine:fixtures:load --group). Empty: every fixture.
-            groups:               []
-
-            # Whether demo:reset deletes the uploaded files no row names any more (uploader:entities --delete-orphans).
-            orphans:              true
     opening_hours:
 
         # The timezone the hours are given in.
@@ -838,7 +806,7 @@ Read by `Base\Service\MediaService`.
 ## `demo`, `opening_hours`, `local_business`, `guard`, `signatures`, `comments`, `vault`, `download_links`
 
 Each has its page, which describes its options:
-[The demo environment](../20-architecture/demo.md),
+[The demo environment](../20-architecture/demo.md) (omnibridge/demo's options since 8.0: no `demo` section without it),
 [Opening hours](../40-commons/opening-hours.md),
 [LocalBusiness JSON-LD](../40-commons/local-business.md),
 [The forms' guard](../20-architecture/guard.md),

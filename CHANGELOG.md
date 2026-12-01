@@ -1,5 +1,35 @@
 # Changelog
 
+## 8.0.0
+
+The demonstration out of the core (breaking; a decision of Marco's): **omnibridge/demo**, a package a site installs
+or not. Without it the core has nothing of a demonstration - no `demo` behaviour, no sign-in note, no
+`security_loginDemo` route, no `demo:reset`, no `base.demo` option.
+
+- **Moved to omnibridge/demo 1.0, under the same names** (`Base\` + `App\`, autoloaded from the package):
+  `Base\Demo\*` (`DemoMode`, `DemoAccount`, `DemoAccountProviderInterface`, `DemoAccountRegistry`,
+  `DemoAccountFactory`, `DemoAccountLock`, `DemoGuard`, `DemoSecrets`, `DemoSwitches`, `DemoSafeguards`,
+  `DemoSignIn`), `Base\Auth\DemoPasswords`, `Base\View\Demo`, `Base\Twig\Extension\DemoTwigExtension`,
+  `Base\Console\Task\{DemoReset, DemoResetInput}`, `Base\Exception\DemoRefusedException`; the templates
+  `@Base/demo/*` (still under `@Base`, which omnibridge/symfony 3.4 and omnibridge/laravel give the package's folder), the
+  `demo` catalogue, the `demo` section of the options, the definitions of the group "demo" and the Twig extension's,
+  `tests/Demo` and `docs/20-architecture/demo.md` (a page here says where it went). A site that runs a demonstration
+  adds `composer require omnibridge/demo`; nothing else changes for it.
+- What stays, read by name where the package is installed: the group "demo" of `Base\Services` (its
+  `src/Resources/services/demo.php` returns the package's list, none without it), the `demo` section of the schema
+  (`src/Resources/options.php`, likewise), the autoconfiguration of `DemoAccountProviderInterface` (`requires` it),
+  `@Base/demo/_accounts.html.twig` included by the sign-in page with `ignore_missing`, and the core's side of a
+  demonstration account: `SecurityPolicy::isDemoAccount()` - its arguments `$demoMode` and `$demoAccounts` keep the
+  package's types, null without it, so false - and what the core's pages refuse such an account.
+- New with the package, `base.demo.enabled` (on by default; *a name proposed, to be approved before release*): the
+  demonstration switched off without removing the package.
+- `composer.json` suggests omnibridge/demo; `symfony/lock` and `doctrine/doctrine-fixtures-bundle`, which only
+  demo:reset used, are its suggestions now.
+- Tests: tests/Foundation.php -17 classes, tests/Agnostic.php -16 (moved); the framework-less scripts lose
+  demo:reset's refusals and the one-click sign-in (omnibridge/demo's `DemoSwitchTest` and kernel tests now), and
+  `pages-without-framework.php` asks the core's refusals of a demonstration account through `SecurityPolicy` alone;
+  `ContractAdaptersTest` and the options' cases use the core's own catalogues and options instead of the `demo` ones.
+
 ## 7.3.0
 
 - `base.demo.identifier_passwords` (`DEMO_IDENTIFIER_PASSWORDS`, off by default): in the demo environment the back

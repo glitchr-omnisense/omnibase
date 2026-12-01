@@ -148,25 +148,25 @@ final class ContractAdaptersTest extends KernelTestCase
         $translations = Runtime::translations();
 
         $cases = [
-            ['notice.account', ['label' => 'Rédaction', 'identifier' => 'demo@example.test', 'password' => 'x'], 'demo', 'fr'],
-            ['notice.account', ['label' => 'Editor', 'identifier' => 'demo@example.test', 'password' => 'x'], 'demo', 'en'],
-            ['notice.sign_in', ['count' => 1], 'demo', 'fr'],
-            ['notice.sign_in', ['count' => 3], 'demo', 'fr'],
+            ['password.strength.label', ['label' => 'Rédaction', 'force' => 3], 'fields', 'fr'],
+            ['password.strength.label', ['label' => 'Editor', 'force' => 3], 'fields', 'en'],
+            ['settings.backupCodesRemaining', ['count' => 1], 'forms', 'fr'],
+            ['settings.backupCodesRemaining', ['count' => 3], 'forms', 'fr'],
             ['@emails.fake_test.notice', [], null, 'fr'],
             ['@emails.admin_forwarding.notice', ['Alice', 'Hello'], null, 'en'],
-            ['nothing.of.the.kind', [], 'demo', 'fr'],
+            ['nothing.of.the.kind', [], 'forms', 'fr'],
         ];
         foreach ($cases as [$id, $parameters, $domain, $locale]) {
             $expected = $translator->trans($id, $parameters, $domain, $locale);
             self::assertSame($expected, $translations->trans($id, $parameters, $domain, $locale), $id.' ('.$locale.')');
             self::assertSame($expected, BaseService::getTranslator()->trans($id, $parameters, $domain, $locale), $id.', through BaseTrait');
         }
-        self::assertStringContainsString('Rédaction', $translations->trans('notice.account', $cases[0][1], 'demo', 'fr'), 'an ICU message, its placeholders replaced');
-        self::assertSame('Se connecter ou choisir un autre rôle', $translations->trans('notice.sign_in', ['count' => 3], 'demo', 'fr'), 'an ICU plural');
+        self::assertStringContainsString('Rédaction', $translations->trans('password.strength.label', $cases[0][1], 'fields', 'fr'), 'an ICU message, its placeholders replaced');
+        self::assertSame('3 codes de secours restants', $translations->trans('settings.backupCodesRemaining', ['count' => 3], 'forms', 'fr'), 'an ICU plural');
 
         self::assertSame(
-            htmlspecialchars($translations->trans('notice.sign_in', ['count' => 1], 'demo', 'fr'), \ENT_QUOTES),
-            $this->render("{{ 'notice.sign_in'|trans({count: 1}, 'demo', 'fr') }}"),
+            htmlspecialchars($translations->trans('settings.backupCodesRemaining', ['count' => 1], 'forms', 'fr'), \ENT_QUOTES),
+            $this->render("{{ 'settings.backupCodesRemaining'|trans({count: 1}, 'forms', 'fr') }}"),
             'Twig\'s |trans'
         );
     }

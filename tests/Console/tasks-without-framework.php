@@ -38,8 +38,6 @@ use Base\Console\Task\CacheClearInput;
 use Base\Console\Task\CacheClears;
 use Base\Console\Task\CacheClearSessions;
 use Base\Console\Task\CacheClearSessionsInput;
-use Base\Console\Task\DemoReset;
-use Base\Console\Task\DemoResetInput;
 use Base\Console\Task\TranslationControllers;
 use Base\Console\Task\TranslationControllersInput;
 use Base\Console\Task\TranslationCrud;
@@ -56,9 +54,6 @@ use Base\Console\Task\UploaderImages;
 use Base\Console\Task\UploaderImagesCrop;
 use Base\Console\Task\UploaderImagesInput;
 use Base\Database\Repository\Repositories;
-use Base\Demo\DemoAccountFactory;
-use Base\Demo\DemoGuard;
-use Base\Demo\DemoMode;
 use Base\Service\LocalizerInterface;
 use Base\Service\MediaServiceInterface;
 use Base\Service\ParameterBagInterface;
@@ -228,27 +223,6 @@ $result['cache:clear'] = [
     'first' => $first->text(), 'second, the lock held' => $second->text(), 'second status' => $second->status(),
     'host steps' => $cleared, 'clears' => $clears->count(), 'first clear' => $clears->isFirst(), 'failing host status' => $failed->status(),
     'lock left' => file_exists($cacheDir.'/.lock'),
-];
-
-// demo:reset's refusals: outside demo, in debug, without symfony/lock (the reset itself runs the host's commands).
-$commands = new class implements Commands {
-    public array $ran = [];
-
-    public function run(string $name, array $arguments = []): ?int
-    {
-        $this->ran[] = $name;
-
-        return 0;
-    }
-};
-$accounts = (new ReflectionClass(DemoAccountFactory::class))->newInstanceWithoutConstructor();
-$demo = new DemoMode(DemoMode::ENVIRONMENT);
-$reset = static fn (DemoMode $mode, DemoGuard $guard) => (new DemoReset($mode, $guard, $accounts))->run(new DemoResetInput(), $commands);
-$result['demo:reset'] = [
-    'outside demo' => [$reset(new DemoMode('prod'), new DemoGuard(new DemoMode('prod'), false))->text(), $reset(new DemoMode('prod'), new DemoGuard(new DemoMode('prod'), false))->status()],
-    'in debug' => $reset($demo, new DemoGuard($demo, true))->text(),
-    'without a lock' => $reset($demo, new DemoGuard($demo, false, 'mysql://database:3306/site'))->text(),
-    'commands run' => $commands->ran,
 ];
 
 // The uploads: an entity that has none, on both sides; uploader:images:crop on a class that is no image.

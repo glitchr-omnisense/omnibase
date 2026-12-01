@@ -36,7 +36,9 @@ final class DiscoveryTest extends KernelTestCase
         }
         foreach (Discovery::registry('autoconfigure') as $entry) {
             $known = class_exists($entry['instanceof']) || interface_exists($entry['instanceof']);
-            self::assertTrue($known || !str_starts_with($entry['instanceof'], 'Base\\'), $entry['instanceof'].': the core\'s classes exist');
+            // An entry that requires its own class is another package's (omnibridge/demo's DemoAccountProviderInterface, 8.0).
+            $optional = \in_array($entry['instanceof'], (array) ($entry['requires'] ?? []), true);
+            self::assertTrue($known || $optional || !str_starts_with($entry['instanceof'], 'Base\\'), $entry['instanceof'].': the core\'s classes exist');
             self::assertNotSame([], $entry['tags']);
         }
         foreach (Discovery::registry('fallbacks') as $id => $fallback) {

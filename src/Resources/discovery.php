@@ -28,8 +28,8 @@ return [
         // declaration of services): kept as it was registered, an application may read it.
         ['instanceof' => 'Base\Service\Model\Obfuscator\CompressionInterface', 'tags' => ['obfuscator.compressor']],
         ['instanceof' => 'Symfony\Component\Workflow\WorkflowInterface', 'tags' => ['workflow']],
-        // The demonstration accounts a bundle or the application declares (docs/20-architecture/demo.md).
-        ['instanceof' => 'Base\Demo\DemoAccountProviderInterface', 'tags' => ['base.demo_account_provider']],
+        // The demonstration accounts a bundle or the application declares, where omnibridge/demo is installed (its docs/demo.md).
+        ['instanceof' => 'Base\Demo\DemoAccountProviderInterface', 'tags' => ['base.demo_account_provider'], 'requires' => ['Base\Demo\DemoAccountProviderInterface']],
         // The repositories of the application and of the bundles (every class over the agnostic parent): tagged, so that
         // Repositories::of() hands out the service the container built (EntityRepositories' locator: tagged_locator base.repository).
         ['instanceof' => 'Base\Database\Repository\ServiceEntityRepository', 'tags' => ['base.repository']],

@@ -515,62 +515,6 @@ return [
             '/',
         ],
     ],
-    'demo' => [
-        'off' => [
-            [
-                'kind' => 'missing',
-            ],
-            [],
-            0,
-        ],
-        'no token' => [
-            [
-                'kind' => 'route',
-                'route' => 'security_login',
-            ],
-            [
-                [
-                    '@notifications.demo.expired',
-                    'warning',
-                ],
-            ],
-            0,
-        ],
-        'undeclared' => [
-            [
-                'kind' => 'route',
-                'route' => 'security_login',
-            ],
-            [
-                [
-                    '@notifications.demo.unknown',
-                    'warning',
-                ],
-            ],
-            0,
-        ],
-        'the back office' => [
-            [
-                'kind' => 'route',
-                'route' => 'security_login',
-            ],
-            [
-                [
-                    '@notifications.demo.unknown',
-                    'warning',
-                ],
-            ],
-            0,
-        ],
-        'a reader' => [
-            [
-                'kind' => 'signed-in',
-                'signIn' => 'reader',
-            ],
-            [],
-            0,
-        ],
-    ],
     'locale' => [
         'chosen' => [
             'en-GB',

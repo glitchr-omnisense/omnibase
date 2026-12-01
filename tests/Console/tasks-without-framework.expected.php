@@ -130,19 +130,6 @@ Cache clear aborted: another process is already clearing the cache.
     'failing host status' => 3,
     'lock left' => false,
   ],
-  'demo:reset' => [
-    'outside demo' => [
-      0 => 'demo:reset runs in the "demo" environment only: it empties the database it is given.
-',
-      1 => 1,
-    ],
-    'in debug' => 'The demo environment does not start in debug: set APP_DEBUG=0 (bin/console --env=demo --no-debug).
-',
-    'without a lock' => 'demo:reset needs symfony/lock (composer require symfony/lock): two resets must never run at once.
-',
-    'commands run' => [
-    ],
-  ],
   'uploader:entities' => '
  Looking for "Base\\Database\\Attribute\\Uploader" attributes..
 	Uploader attribute not found for "App\\Entity\\Nowhere"

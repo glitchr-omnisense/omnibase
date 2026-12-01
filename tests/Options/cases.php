@@ -389,7 +389,7 @@ return [
     'scalar as array' => [['site' => ['index' => ['a']]]],
     'array as string' => [['database' => 'x']],
     'array as false' => [['database' => false]],
-    'list as string' => [['demo' => ['admin_roles' => 'ROLE_ADMIN']]],
+    'list as string' => [['access_restriction' => ['route_exceptions' => '/^x/']]],
     'too small' => [['guard' => ['min_delay' => -1]]],
     'too small ttl' => [['download_links' => ['ttl' => 0]]],
     'enum refused' => [['translator' => ['politeness' => 'rude']]],
@@ -398,5 +398,5 @@ return [
     'key missing' => [['twig' => ['themes' => ['modes' => [['class' => 'c']]]]]],
     'duplicate key' => [['twig' => ['themes' => ['modes' => [['name' => 'a'], 'a' => ['class' => 'x']]]]]],
     'refused in second config' => [['autoclear' => true], ['spam' => ['akismet' => ['k']]]],
-    'scalar in prototype' => [['demo' => ['exclude' => [['x']]]]],
+    'scalar in prototype' => [['local_business' => ['same_as' => [['x']]]]],
 ];

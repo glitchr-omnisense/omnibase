@@ -221,6 +221,9 @@
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
  * +1 at 7.3 (2026-12-01): Base\Demo\DemoSecrets, what a back office account signs in with in a demonstration, for every host;
  * +1, Base\Demo\DemoSafeguards, what a demonstration keeps from its visitors (indexing, e-mails, the back office).
+ * -17 at 8.0 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
+ * omnibridge/demo under their names - Base\Demo\* (11), Base\Auth\DemoPasswords, Base\Console\Task\{DemoReset,
+ * DemoResetInput}, Base\Exception\DemoRefusedException, Base\Twig\Extension\DemoTwigExtension, Base\View\Demo.
  */
 
 return [
@@ -244,7 +247,6 @@ return [
     Base\Auth\Account\SignOutPage::class,
     Base\Auth\Account\Verification::class,
     Base\Auth\Account\WaitingPages::class,
-    Base\Auth\DemoPasswords::class,
     Base\Auth\EnrolmentPrompt::class,
     Base\Auth\Listener\GuardSignIn::class,
     Base\Auth\Listener\TrackConnections::class,
@@ -293,8 +295,6 @@ return [
     Base\Console\Task\CacheClearSessions::class,
     Base\Console\Task\CacheClearSessionsInput::class,
     Base\Console\Task\CacheClears::class,
-    Base\Console\Task\DemoReset::class,
-    Base\Console\Task\DemoResetInput::class,
     Base\Console\Task\EntitiesInput::class,
     Base\Console\Task\EntitiesTask::class,
     Base\Console\Task\EntityDiscriminator::class,
@@ -461,17 +461,6 @@ return [
     Base\Database\Type\SetType::class,
     Base\Database\Type\Utc::class,
     Base\Database\UnitOfWorks::class,
-    Base\Demo\DemoAccount::class,
-    Base\Demo\DemoAccountFactory::class,
-    Base\Demo\DemoAccountLock::class,
-    Base\Demo\DemoAccountProviderInterface::class,
-    Base\Demo\DemoAccountRegistry::class,
-    Base\Demo\DemoGuard::class,
-    Base\Demo\DemoMode::class,
-    Base\Demo\DemoSafeguards::class,
-    Base\Demo\DemoSecrets::class,
-    Base\Demo\DemoSignIn::class,
-    Base\Demo\DemoSwitches::class,
     Base\Discovery::class,
     Base\EntityDispatcher\AbstractEvent::class,
     Base\EntityDispatcher\AbstractEventDispatcher::class,
@@ -615,7 +604,6 @@ return [
     Base\Enum\WorkflowState::class,
     Base\Event\SignatureEvent::class,
     Base\Event\SitemapEvent::class,
-    Base\Exception\DemoRefusedException::class,
     Base\Exception\InvalidMimeTypeException::class,
     Base\Exception\InvalidPageException::class,
     Base\Exception\InvalidSizeException::class,
@@ -1126,7 +1114,6 @@ return [
     Base\Twig\Extension\ClassTwigExtension::class,
     Base\Twig\Extension\ClipboardTwigExtension::class,
     Base\Twig\Extension\CommonsTwigExtension::class,
-    Base\Twig\Extension\DemoTwigExtension::class,
     Base\Twig\Extension\DeployVersionExtension::class,
     Base\Twig\Extension\EnumTwigExtension::class,
     Base\Twig\Extension\FormTwigExtension::class,
@@ -1189,7 +1176,6 @@ return [
     Base\View\Captions::class,
     Base\View\Commons::class,
     Base\View\Dates::class,
-    Base\View\Demo::class,
     Base\View\DeployVersion::class,
     Base\View\Enums::class,
     Base\View\Formats::class,
