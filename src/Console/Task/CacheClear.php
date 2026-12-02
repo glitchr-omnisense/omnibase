@@ -272,7 +272,15 @@ final class CacheClear
 
     private function technicalSupportCheck(Report $report): void
     {
-        $technicalRecipient = $this->notifier?->getTechnicalRecipient();
+        // Read from the settings and the accounts where a database is there: one not reachable, or whose schema is not
+        // created yet, never stops a clear (the recipient is told, not needed).
+        try {
+            $technicalRecipient = $this->notifier?->getTechnicalRecipient();
+        } catch (\Throwable $e) {
+            $report->warning('Technical recipient not read: '.$e->getMessage());
+
+            return;
+        }
         if (is_stringeable($technicalRecipient)) {
             $report->notice('Technical recipient configured: '.$technicalRecipient);
         }

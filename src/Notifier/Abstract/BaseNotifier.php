@@ -2,6 +2,8 @@
 
 namespace Base\Notifier\Abstract;
 
+use Base\Database\Exception\TableNotFound;
+use Base\Database\Nullable;
 use Base\Entity\User;
 use Base\Repository\Users;
 use BadMethodCallException;
@@ -304,9 +306,15 @@ abstract class BaseNotifier implements BaseNotifierInterface, LoggerAwareInterfa
      */
     protected function getAdminUsers()
     {
+        // No persistence installed: no account, the configured recipients only.
+        if ($this->unitOfWork instanceof Nullable\UnitOfWork) {
+            return [];
+        }
+
+        // TableNotFound: a database whose schema is not created yet (cache:clear before omnibridge:schema:create).
         try {
             $adminUsers = $this->users?->byRoles($this->adminRole) ?? [];
-        } catch (MappingException|NonCacheableEntity|BadMethodCallException|DoctrineException|DriverException|InvalidFieldNameException|TableNotFoundException $e) {
+        } catch (MappingException|NonCacheableEntity|BadMethodCallException|DoctrineException|DriverException|InvalidFieldNameException|TableNotFoundException|TableNotFound $e) {
             $adminUsers = [];
         }
 

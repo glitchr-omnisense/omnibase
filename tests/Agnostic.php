@@ -109,6 +109,8 @@
  * -16 at 8.0 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
  * omnibridge/demo under their names - Base\Demo\* (11), Base\Auth\DemoPasswords, Base\Console\Task\{DemoReset,
  * DemoResetInput}, Base\Exception\DemoRefusedException, Base\View\Demo.
+ * +2 at 8.0, without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
+ * binds them (Base\Discovery's fallbacks), Base\Database\Nullable\UnitOfWork and Base\Database\Nullable\Repository\Finders.
  */
 
 return [
@@ -311,6 +313,8 @@ return [
     Base\Database\Mapping\EntityFields::class,
     Base\Database\Mapping\EntityShape::class,
     Base\Database\Mapping\EntityShapes::class,
+    Base\Database\Nullable\Repository\Finders::class,
+    Base\Database\Nullable\UnitOfWork::class,
     Base\Database\Repository\Entities::class,
     Base\Database\Repository\Finder\Criterion::class,
     Base\Database\Repository\Finder\Group::class,

@@ -71,6 +71,12 @@ return [
         // `trading_market`, are still built. The service id first, the contract then aliased to it.
         'trading_market' => ['candidates' => ['Base\Service\Trading'], 'default' => 'Base\Service\NullTrading'],
         'Base\Service\TradingInterface' => ['candidates' => ['trading_market'], 'default' => 'Base\Service\NullTrading'],
+        // No persistence installed (neither omnibridge/doctrine nor omnibridge/eloquent bound them): the unit of work and
+        // the repositories' Finders are the nullable ones (Base\Database\Nullable), closed, which refuse a read or a write aloud - so that every
+        // service is built and the pages are served without a database (docs/20-architecture/without-persistence.md).
+        // A persistence installed binds its own, and these are never registered.
+        'Omnibridge\Persistence\UnitOfWork' => ['default' => 'Base\Database\Nullable\UnitOfWork'],
+        'Base\Database\Repository\Finders' => ['default' => 'Base\Database\Nullable\Repository\Finders'],
     ],
 
     // An alias moved to a better service where the application defines it: the rewritten texts
