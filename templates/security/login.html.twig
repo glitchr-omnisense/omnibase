@@ -29,7 +29,7 @@
             <div class="input-group-prepend">
                 <span class="input-group-text"><i class="fa-fw fa-solid fa-key"></i></span>
             </div>
-            {{ form_widget(form.password, {attr: {placeholder:'@forms.login.password'|trans, oninput:"this.value.trim() === '' ? document.getElementById('btn-link-token').classList.remove('disabled') : document.getElementById('btn-link-token').classList.add('disabled');"}}) }}
+            {{ form_widget(form.password, {attr: {placeholder:'@forms.login.password'|trans, oninput:"document.getElementById('btn-link-token')?.classList.toggle('disabled', this.value.trim() !== '');"}}) }}
 
         </div>
         </div>
