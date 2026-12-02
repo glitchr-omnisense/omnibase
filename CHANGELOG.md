@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.3.1
+
+- The release of 7.3.0's changes below: the tag v7.3.0 was checked against omnibridge/symfony 3.2 before 3.3 was out, and
+  stopped there. Also: FinderParityTest's helper typed for PHPStan.
+
 ## 7.3.0
 
 - The sign-in form's password field no longer throws as it is typed in where sign-in by link is off (no `#btn-link-token`).
