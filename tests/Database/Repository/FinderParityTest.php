@@ -351,6 +351,11 @@ final class FinderParityTest extends KernelTestCase
         return ['@from_now' => 300 * (int) round(($value->getTimestamp() - time()) / 300)];
     }
 
+    /**
+     * @param list<mixed> $arguments
+     *
+     * @return array<string, mixed>
+     */
     private static function call(ServiceEntityRepository $repository, string $method, array $arguments): array
     {
         try {
