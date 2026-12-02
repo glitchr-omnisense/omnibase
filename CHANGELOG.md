@@ -48,6 +48,11 @@ run bare). A persistence installed later brings everything back, nothing else to
   run): the technical recipient's check skips the accounts' table (`TableNotFound`, the neutral exception, caught beside
   DBAL's), and any failure of that check is a warning, never the clear's end.
 
+## 7.3.1
+
+- The release of 7.3.0's changes below: the tag v7.3.0 was checked against omnibridge/symfony 3.2 before 3.3 was out, and
+  stopped there. Also: FinderParityTest's helper typed for PHPStan.
+
 ## 7.3.0
 
 - The sign-in form's password field no longer throws as it is typed in where sign-in by link is off (no `#btn-link-token`).
