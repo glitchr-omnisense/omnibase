@@ -3,7 +3,7 @@
 namespace Base\Notifier\Abstract;
 
 use Base\Database\Exception\TableNotFound;
-use Base\Database\NullUnitOfWork;
+use Base\Database\Nullable;
 use Base\Entity\User;
 use Base\Repository\Users;
 use BadMethodCallException;
@@ -307,7 +307,7 @@ abstract class BaseNotifier implements BaseNotifierInterface, LoggerAwareInterfa
     protected function getAdminUsers()
     {
         // No persistence installed: no account, the configured recipients only.
-        if ($this->unitOfWork instanceof NullUnitOfWork) {
+        if ($this->unitOfWork instanceof Nullable\UnitOfWork) {
             return [];
         }
 

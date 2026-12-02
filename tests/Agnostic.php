@@ -107,7 +107,7 @@
  * 859 at 6.0 (2026-11-14, -5): what only the deprecated paths used, removed with them - Base\Http\RequestsOf,
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
  * +2 without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
- * binds them (Base\Discovery's fallbacks), Base\Database\NullUnitOfWork and Base\Database\Repository\NullFinders.
+ * binds them (Base\Discovery's fallbacks), Base\Database\Nullable\UnitOfWork and Base\Database\Nullable\Repository\Finders.
  */
 
 return [
@@ -313,7 +313,8 @@ return [
     Base\Database\Mapping\EntityFields::class,
     Base\Database\Mapping\EntityShape::class,
     Base\Database\Mapping\EntityShapes::class,
-    Base\Database\NullUnitOfWork::class,
+    Base\Database\Nullable\Repository\Finders::class,
+    Base\Database\Nullable\UnitOfWork::class,
     Base\Database\Repository\Entities::class,
     Base\Database\Repository\Finder\Criterion::class,
     Base\Database\Repository\Finder\Group::class,
@@ -321,7 +322,6 @@ return [
     Base\Database\Repository\Finder\Parser::class,
     Base\Database\Repository\Finder\Query::class,
     Base\Database\Repository\Finder\Subject::class,
-    Base\Database\Repository\NullFinders::class,
     Base\Database\Repository\Repositories::class,
     Base\Database\Repository\UnsupportedQueryException::class,
     Base\Database\Schema\Attributes::class,

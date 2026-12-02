@@ -2,7 +2,7 @@
 
 namespace Base\Service;
 
-use Base\Database\NullUnitOfWork;
+use Base\Database\Nullable;
 use Base\Repository\Analytics\PageViews;
 use Base\Repository\Analytics\Visits;
 use Base\Repository\Analytics\PageVisits;
@@ -32,7 +32,7 @@ class Analytics
         // Nullable so a caller wiring the first three by hand keeps working;
         // without it unique views are simply not recorded.
         private readonly ?PageVisits $pageVisits = null,
-        // The repositories' unit of work: with no persistence installed (NullUnitOfWork) nothing is recorded.
+        // The repositories' unit of work: with no persistence installed (Base\Database\Nullable\UnitOfWork) nothing is recorded.
         private readonly ?UnitOfWork $unitOfWork = null,
     ) {
     }
@@ -61,7 +61,7 @@ class Analytics
     public function track(string $path, ?string $visitorId = null, ?string $userId = null, ?string $userAgent = null): void
     {
         // No persistence installed: no table to count in, the page is served all the same.
-        if ($this->unitOfWork instanceof NullUnitOfWork) {
+        if ($this->unitOfWork instanceof Nullable\UnitOfWork) {
             return;
         }
 

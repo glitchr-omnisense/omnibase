@@ -4,7 +4,7 @@ namespace Base\Service;
 
 use Base\Database\Attribute\Backend\Backends;
 use Base\Database\Backend\EntityCache;
-use Base\Database\NullUnitOfWork;
+use Base\Database\Nullable;
 use Base\Entity\Layout\Setting;
 use Base\Entity\Layout\SettingIntl;
 use Base\Repository\Layout\Settings;
@@ -186,8 +186,8 @@ class SettingBag implements SettingBagInterface
     private function compileSnapshot(): array
     {
         $useSettingBag = $this->parameterBag->get("base.parameter_bag.use_setting_bag") ?? false;
-        // No persistence installed (NullUnitOfWork): no setting is stored, the defaults and the configuration answer.
-        if (!$useSettingBag || $this->unitOfWork instanceof NullUnitOfWork) {
+        // No persistence installed (Base\Database\Nullable\UnitOfWork): no setting is stored, the defaults and the configuration answer.
+        if (!$useSettingBag || $this->unitOfWork instanceof Nullable\UnitOfWork) {
             return ["tree" => [], "bags" => []];
         }
 
@@ -441,7 +441,7 @@ class SettingBag implements SettingBagInterface
         }
 
         // No persistence installed: no setting is stored.
-        if ($this->unitOfWork instanceof NullUnitOfWork) {
+        if ($this->unitOfWork instanceof Nullable\UnitOfWork) {
             return $this->read($path, $this->normalize($path, []));
         }
 

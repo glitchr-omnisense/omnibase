@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Database;
+namespace Base\Database\Nullable;
 
 use Base\Database\Attribute\Backend\Backends;
 use Base\Database\Mapping\DescriptionShapes;
@@ -9,7 +9,7 @@ use Base\Database\Schema\EntitySchema;
 use Base\Discovery;
 use Base\Service\Locator;
 use Omnibridge\Exception\PersistenceException;
-use Omnibridge\Persistence\UnitOfWork;
+use Omnibridge\Persistence\UnitOfWork as PersistenceUnitOfWork;
 
 /**
  * The unit of work of an application with no persistence installed - neither omnibridge/doctrine nor
@@ -21,12 +21,12 @@ use Omnibridge\Persistence\UnitOfWork;
  *
  * It keeps nothing and manages nothing: closed (isOpen() false), no entity contained, nothing to flush; a service that
  * reads or writes on its own on every page (the settings, the page views) asks whether its unit of work is this one and
- * does nothing. What would keep or read a row is
- * refused aloud with what to install (a PersistenceException), never dropped: a form saved without a database says so.
- * The entities are described all the same (UnitOfWorks::shapes(): the core's description of step F7a, the entities'
+ * does nothing. What would keep or read a row is refused aloud with what to install (a PersistenceException), never
+ * dropped: a form saved without a database says so.
+ * The entities are described all the same (Base\Database\UnitOfWorks::shapes(): the core's description of step F7a, the entities'
  * folders of Base\Discovery - the core's, the packages', the application's -, no ORM asked).
  */
-final class NullUnitOfWork implements UnitOfWork
+final class UnitOfWork implements PersistenceUnitOfWork
 {
     /** What a refusal says: the persistences to choose from. */
     public const INSTALL = 'composer require omnibridge/doctrine (Doctrine: SQLite, MySQL/MariaDB, PostgreSQL) or omnibridge/eloquent (Eloquent)';

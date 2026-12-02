@@ -2,9 +2,8 @@
 
 namespace Tests\Base\Database;
 
-use Base\Database\NullUnitOfWork;
+use Base\Database\Nullable;
 use Base\Database\Repository\Finders;
-use Base\Database\Repository\NullFinders;
 use Base\Repository\Users;
 use Base\Service\SettingBagInterface;
 use Base\Testing\PackageKernel;
@@ -23,7 +22,7 @@ use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 /**
  * No persistence installed (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
  * omnibridge/eloquent loadable in the process (WithoutPackages), omnibase on Symfony boots - its container valid
- * (lint:container), its unit of work and Finders the null ones (Base\Discovery's fallbacks) -, serves a page and its
+ * (lint:container), its unit of work and Finders the nullable ones (Base\Discovery's fallbacks) -, serves a page and its
  * 404, records no page view on kernel.terminate, reads no setting stored, refuses a read or a write aloud. (cache:clear: its
  * command is omnibridge/symfony's, which reads Doctrine's entity manager unguarded until its next release.)
  */
@@ -78,12 +77,12 @@ final class NoPersistenceTest extends TestCase
         $missing = $kernel->handle(Request::create('/missing'));
         self::assertSame(404, $missing->getStatusCode());
 
-        // The services of a test container (public or not): the null ones bound, the repositories built on them.
+        // The services of a test container (public or not): the nullable ones bound, the repositories built on them.
         $services = $container->has('test.service_container') ? $container->get('test.service_container') : $container;
         $unitOfWork = $services->get(UnitOfWork::class);
-        self::assertInstanceOf(NullUnitOfWork::class, $unitOfWork);
+        self::assertInstanceOf(Nullable\UnitOfWork::class, $unitOfWork);
         self::assertFalse($unitOfWork->isOpen());
-        self::assertInstanceOf(NullFinders::class, $services->get(Finders::class));
+        self::assertInstanceOf(Nullable\Repository\Finders::class, $services->get(Finders::class));
         self::assertNull($services->get(SettingBagInterface::class)->getScalar('base.settings.title'));
         try {
             $unitOfWork->persist(new \Base\Entity\Layout\Setting('base.settings.title', 'A title'));

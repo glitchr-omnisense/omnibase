@@ -17,14 +17,14 @@ for the currency rates without florianv/swap), on every host - Symfony's contain
 
 | Contract | Without persistence |
 |---|---|
-| `Omnibridge\Persistence\UnitOfWork` | `Base\Database\NullUnitOfWork`: closed (`isOpen()` false), contains nothing, nothing to flush |
-| `Base\Database\Repository\Finders` | `Base\Database\Repository\NullFinders`: the repositories are built, a row asked of one is refused |
+| `Omnibridge\Persistence\UnitOfWork` | `Base\Database\Nullable\UnitOfWork`: closed (`isOpen()` false), contains nothing, nothing to flush |
+| `Base\Database\Repository\Finders` | `Base\Database\Nullable\Repository\Finders`: the repositories are built, a row asked of one is refused |
 
 The entities are described all the same, without an ORM (`UnitOfWorks::shapes()`: the description of step F7a over
 `Discovery::entities()`, the core's, the installed packages' and the application's folders); a package whose association
 targets an interface nothing resolves without a persistence's configuration leaves the core's and the application's
 alone. Every service taking a unit of work or a repository is therefore built (`lint:container` passes), and nothing of
-Doctrine or of a driver is assumed. A persistence installed later binds its own: the null ones are never registered,
+Doctrine or of a driver is assumed. A persistence installed later binds its own: the nullable ones are never registered,
 and everything comes back without another change. Under Laravel, omnibridge/laravel (2.x) binds the fallbacks after the
 list (`Definitions::discover()` after `bind()`): a service of the list that takes a unit of work is left unbound there,
 until the bridge binds the fallbacks first.
@@ -41,7 +41,7 @@ until the bridge binds the fallbacks first.
   dropped silently.
 
 A service of an application that reads or writes on its own, on every page, does as the core's: it looks at its unit
-of work (`$unitOfWork instanceof NullUnitOfWork`) and does nothing.
+of work (`$unitOfWork instanceof Base\Database\Nullable\UnitOfWork`) and does nothing.
 
 ## Adding a database
 

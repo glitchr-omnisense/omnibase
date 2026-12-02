@@ -6,7 +6,7 @@ omnibase without persistence (docs/20-architecture/without-persistence.md): neit
 omnibridge/eloquent installed, an application boots and serves its pages, no database (what omnisense/skeleton needs to
 run bare). A persistence installed later brings everything back, nothing else to change.
 
-- **`Base\Database\NullUnitOfWork` and `Base\Database\Repository\NullFinders`**, bound to
+- **`Base\Database\Nullable\UnitOfWork` and `Base\Database\Nullable\Repository\Finders`**, bound to
   `Omnibridge\Persistence\UnitOfWork` and `Base\Database\Repository\Finders` by `Base\Discovery`'s `fallbacks` where no
   persistence binds them (as `NullTrading` for the rates): every service taking a unit of work or a repository is built,
   so `lint:container` no longer stops at `CollabRoomResolver` ("non-existent service
