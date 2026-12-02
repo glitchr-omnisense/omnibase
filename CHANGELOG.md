@@ -2,8 +2,33 @@
 
 ## 7.4.0
 
+The database becomes optional: omnisense/omnibase is the one package an application needs; Doctrine or Eloquent, and
+the database under them (SQLite, MariaDB/MySQL, PostgreSQL...), are added when it stores something. omnisense/skeleton
+is the example of the smallest application, without one. The demonstration, a particular case for the sites shown to
+visitors, becomes a package of its own, omnibridge/demo.
+
 Needs omnibridge/symfony 3.4 / omnibridge/laravel 2.2 (a conflict with the earlier ones, which named the demonstration's
 classes unguarded). A site that shows a demonstration adds omnibridge/demo as it moves to 7.4.
+
+omnibase without persistence (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
+omnibridge/eloquent installed, an application boots and serves its pages, no database (what omnisense/skeleton needs to
+run bare). A persistence installed later brings everything back, nothing else to change.
+
+- **`Base\Database\Nullable\UnitOfWork` and `Base\Database\Nullable\Repository\Finders`**, bound to
+  `Omnibridge\Persistence\UnitOfWork` and `Base\Database\Repository\Finders` by `Base\Discovery`'s `fallbacks` where no
+  persistence binds them (as `NullTrading` for the rates): every service taking a unit of work or a repository is built,
+  so `lint:container` no longer stops at `CollabRoomResolver` ("non-existent service
+  Omnibridge\Persistence\UnitOfWork") - nor at omnibridge/symfony's own `AutocompleteController`, `RecordArguments`,
+  `UserChecker`. Closed (`isOpen()` false), nothing contained, nothing to flush; a row read or written is refused aloud,
+  `Omnibridge\Exception\PersistenceException` saying what to install, never dropped. The entities are described all
+  the same (`UnitOfWorks::shapes()`: the description of step F7a over `Discovery::entities()`).
+- **What runs on every page does nothing without persistence**: `Analytics::track()` (kernel.terminate's page views,
+  which wrote `analytics_page_view`) records nothing - `Analytics` takes the unit of work, an optional fifth argument -;
+  `SettingBag` reads no setting stored, the defaults and the configuration answering; the notifier's administrators are
+  none, its configured recipients only.
+- **cache:clear on a database whose schema is not created yet** (a persistence installed, `omnibridge:schema:create` not
+  run): the technical recipient's check skips the accounts' table (`TableNotFound`, the neutral exception, caught beside
+  DBAL's), and any failure of that check is a warning, never the clear's end.
 
 The demonstration out of the core (breaking; a decision of Marco's): **omnibridge/demo**, a package a site installs
 or not. Without it the core has nothing of a demonstration - no `demo` behaviour, no sign-in note, no
@@ -30,26 +55,6 @@ or not. Without it the core has nothing of a demonstration - no `demo` behaviour
   demo:reset's refusals and the one-click sign-in (omnibridge/demo's `DemoSwitchTest` and kernel tests now), and
   `pages-without-framework.php` asks the core's refusals of a demonstration account through `SecurityPolicy` alone;
   `ContractAdaptersTest` and the options' cases use the core's own catalogues and options instead of the `demo` ones.
-
-Also in 7.4, omnibase without persistence (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
-omnibridge/eloquent installed, an application boots and serves its pages, no database (what omnisense/skeleton needs to
-run bare). A persistence installed later brings everything back, nothing else to change.
-
-- **`Base\Database\Nullable\UnitOfWork` and `Base\Database\Nullable\Repository\Finders`**, bound to
-  `Omnibridge\Persistence\UnitOfWork` and `Base\Database\Repository\Finders` by `Base\Discovery`'s `fallbacks` where no
-  persistence binds them (as `NullTrading` for the rates): every service taking a unit of work or a repository is built,
-  so `lint:container` no longer stops at `CollabRoomResolver` ("non-existent service
-  Omnibridge\Persistence\UnitOfWork") - nor at omnibridge/symfony's own `AutocompleteController`, `RecordArguments`,
-  `UserChecker`. Closed (`isOpen()` false), nothing contained, nothing to flush; a row read or written is refused aloud,
-  `Omnibridge\Exception\PersistenceException` saying what to install, never dropped. The entities are described all
-  the same (`UnitOfWorks::shapes()`: the description of step F7a over `Discovery::entities()`).
-- **What runs on every page does nothing without persistence**: `Analytics::track()` (kernel.terminate's page views,
-  which wrote `analytics_page_view`) records nothing - `Analytics` takes the unit of work, an optional fifth argument -;
-  `SettingBag` reads no setting stored, the defaults and the configuration answering; the notifier's administrators are
-  none, its configured recipients only.
-- **cache:clear on a database whose schema is not created yet** (a persistence installed, `omnibridge:schema:create` not
-  run): the technical recipient's check skips the accounts' table (`TableNotFound`, the neutral exception, caught beside
-  DBAL's), and any failure of that check is a warning, never the clear's end.
 
 ## 7.3.1
 
