@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.4.1
+
+- The release of 7.4.0's changes below: the tag v7.4.0 stopped at PHPStan, which analyses the core without
+  omnibridge/demo (its classes, named where the core reads the demonstration, ignored as omnibridge/eloquent's are; the
+  framework-less scripts' baseline entries follow their lines).
+
 ## 7.4.0
 
 The database becomes optional: omnisense/omnibase is the one package an application needs; Doctrine or Eloquent, and

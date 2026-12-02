@@ -22495,43 +22495,43 @@ parameters:
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method Base\\Service\\TrashManager@anonymous/tests/Console/tasks\-without\-framework\.php\:305\:\:__construct\(\) has parameter \$entries with no value type specified in iterable type array\.$#'
+			message: '#^Method Base\\Service\\TrashManager@anonymous/tests/Console/tasks\-without\-framework\.php\:279\:\:__construct\(\) has parameter \$entries with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:158\:\:__construct\(\) has parameter \$labels with no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:153\:\:__construct\(\) has parameter \$labels with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:158\:\:__construct\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:153\:\:__construct\(\) has parameter \$values with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:165\:\:__construct\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:160\:\:__construct\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:165\:\:getKeys\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:160\:\:getKeys\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:179\:\:getHelp\(\) never returns string so it can be removed from the return type\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:174\:\:getHelp\(\) never returns string so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
 			path: tests/Console/tasks-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:325\:\:getEntityData\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Console/tasks\-without\-framework\.php\:299\:\:getEntityData\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Console/tasks-without-framework.php
@@ -24241,43 +24241,43 @@ parameters:
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method Base\\Entity\\Layout\\ShortLink@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:325\:\:getUrl\(\) never returns null so it can be removed from the return type\.$#'
+			message: '#^Method Base\\Entity\\Layout\\ShortLink@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:322\:\:getUrl\(\) never returns null so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method Base\\Entity\\Layout\\Widget\\Attachment@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:342\:\:getPublic\(\) never returns null so it can be removed from the return type\.$#'
+			message: '#^Method Base\\Entity\\Layout\\Widget\\Attachment@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:339\:\:getPublic\(\) never returns null so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:125\:\:hashPassword\(\) has parameter \$user with no type specified\.$#'
+			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:122\:\:hashPassword\(\) has parameter \$user with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:125\:\:isPasswordValid\(\) has parameter \$user with no type specified\.$#'
+			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:122\:\:isPasswordValid\(\) has parameter \$user with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:125\:\:needsRehash\(\) has parameter \$user with no type specified\.$#'
+			message: '#^Method Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:122\:\:needsRehash\(\) has parameter \$user with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:280\:\:__call\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
+			message: '#^Method class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:277\:\:__call\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Method class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:280\:\:__construct\(\) has parameter \$mails with generic class ArrayObject but does not specify its types\: TKey, TValue$#'
+			message: '#^Method class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:277\:\:__construct\(\) has parameter \$mails with generic class ArrayObject but does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php
@@ -24295,7 +24295,7 @@ parameters:
 			path: tests/Request/Pages/pages-without-framework.php
 
 		-
-			message: '#^Parameter \#1 \$notifier of class Base\\Notifier\\ContactMessage constructor expects Base\\Notifier\\Notifier, class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:280 given\.$#'
+			message: '#^Parameter \#1 \$notifier of class Base\\Notifier\\ContactMessage constructor expects Base\\Notifier\\Notifier, class@anonymous/tests/Request/Pages/pages\-without\-framework\.php\:277 given\.$#'
 			identifier: argument.type
 			count: 1
 			path: tests/Request/Pages/pages-without-framework.php

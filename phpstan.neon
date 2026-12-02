@@ -38,6 +38,12 @@ parameters:
       identifier: class.notFound
       path: src/Testing/Engines.php
       message: '#Omnibridge\\Eloquent\\#'
+    # omnibridge/demo (out of the core at 7.4) is a site's to install, as omnibridge/eloquent: the core names its classes
+    # where it reads the demonstration when it is there (SecurityPolicy, the account lock's listener, the framework-less
+    # scripts' demo cases), and the job installs the core without it.
+    -
+      message: '#Base\\Demo\\|Base\\Console\\Task\\DemoReset|BareDemoPolicy#'
+      reportUnmatched: false
   excludePaths:
     - tests/Fixtures/Warmup/OptionalExtension.php
     - tests/Fixtures/Warmup/OptionalImplementation.php
