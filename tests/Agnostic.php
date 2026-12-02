@@ -106,10 +106,10 @@
  * 864 after step F7c, second part (2026-11-07, +1): an entity's values on the persistence's shapes, Base\Database\Entity\EntityValues.
  * 859 at 6.0 (2026-11-14, -5): what only the deprecated paths used, removed with them - Base\Http\RequestsOf,
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
- * -16 at 8.0 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
+ * -16 at 7.4 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
  * omnibridge/demo under their names - Base\Demo\* (11), Base\Auth\DemoPasswords, Base\Console\Task\{DemoReset,
  * DemoResetInput}, Base\Exception\DemoRefusedException, Base\View\Demo.
- * +2 at 8.0, without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
+ * +2 at 7.4, without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
  * binds them (Base\Discovery's fallbacks), Base\Database\Nullable\UnitOfWork and Base\Database\Nullable\Repository\Finders.
  */
 

@@ -5,7 +5,7 @@ order: 45
 
 # The `demo` environment
 
-Since omnibase 8.0 the demonstration is a package of its own, **omnibridge/demo**: a site that is shown to the
+Since omnibase 7.4 the demonstration is a package of its own, **omnibridge/demo**: a site that is shown to the
 public as a demonstration installs it (and only such a site), the others have nothing of it - no `demo` behaviour, no sign-in note, no
 `security_loginDemo` route, no `demo:reset`, no `base.demo` option.
 

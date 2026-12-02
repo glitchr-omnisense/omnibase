@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Tests\Base\WithoutDemo\Fixtures\DemoEnvironmentKernel;
 
 /**
- * The `demo` environment without omnibridge/demo (omnibase 8.0): the package is the switch, as a debug bundle is. The
+ * The `demo` environment without omnibridge/demo (omnibase 7.4): the package is the switch, as a debug bundle is. The
  * host boots and answers in `demo` as in any other environment, with nothing of a demonstration - no note on the
  * sign-in page, no banner, no noindex header, no one-click route, no subscriber (its e-mails leave, its back office
  * opens as usual), no demo:reset, no « Démonstration » screen nor menu entry (omnipack/admin), no `base.demo` option.

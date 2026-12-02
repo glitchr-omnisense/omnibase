@@ -101,7 +101,7 @@
         "nelmio/cors-bundle": "CORS headers (^2.2)",
         "nelmio/security-bundle": "Security headers: CSP, clickjacking, external redirects (^3.0)",
         "dompdf/dompdf": "Base\\Response\\PdfResponse: an HTML page answered as a PDF (^3.0)",
-        "omnibridge/demo": "The `demo` environment, moved out of the core at 8.0 under its Base\\ names (Base\\Demo\\*, demo:reset, the sign-in page's demonstration note, base.demo.*): a site shown to the public with declared accounts, reset every night; nothing of a demonstration without it (^1.0)",
+        "omnibridge/demo": "The `demo` environment, moved out of the core at 7.4 under its Base\\ names (Base\\Demo\\*, demo:reset, the sign-in page's demonstration note, base.demo.*): a site shown to the public with declared accounts, reset every night; nothing of a demonstration without it (^1.0)",
         "omnisense/omnishield": "Base\\Service\\FormGuard's captcha, address lists and content classifier (the option `guard` of a form, Akismet behind SpamChecker): register Omnishield\\Bridge\\Symfony\\OmnishieldBundle",
         "omnishield/altcha": "ALTCHA, the default captcha of FormGuard: a proof of work served and checked by the site, no third party, no cookie, no consent",
         "omnishield/akismet": "Akismet behind Base\\Service\\SpamChecker (base.guard.classifier)",

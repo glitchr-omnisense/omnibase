@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.0.0
+## 7.4.0
 
 The demonstration out of the core (breaking; a decision of Marco's): **omnibridge/demo**, a package a site installs
 or not. Without it the core has nothing of a demonstration - no `demo` behaviour, no sign-in note, no
@@ -28,7 +28,7 @@ or not. Without it the core has nothing of a demonstration - no `demo` behaviour
   `pages-without-framework.php` asks the core's refusals of a demonstration account through `SecurityPolicy` alone;
   `ContractAdaptersTest` and the options' cases use the core's own catalogues and options instead of the `demo` ones.
 
-Also in 8.0, omnibase without persistence (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
+Also in 7.4, omnibase without persistence (docs/20-architecture/without-persistence.md): neither omnibridge/doctrine nor
 omnibridge/eloquent installed, an application boots and serves its pages, no database (what omnisense/skeleton needs to
 run bare). A persistence installed later brings everything back, nothing else to change.
 

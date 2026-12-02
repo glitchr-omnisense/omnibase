@@ -43,7 +43,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * (omnibridge/laravel's Auth\Roles); without one, the account's own roles.
  *
  * In the `demo` environment a demonstration account (Base\Demo, omnibridge/demo's
- * since omnibase 8.0) is shared by every visitor: nothing is required of it - not
+ * since omnibase 7.4) is shared by every visitor: nothing is required of it - not
  * the second factor of its role, not the administrator's "mandatory" - and it may
  * change none of its credentials (isDemoAccount(), canChangeCredentials()).
  * Without omnibridge/demo, nobody's: $demoMode and

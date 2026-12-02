@@ -221,10 +221,10 @@
  * Base\View\ViewsAdapter, Base\Request\EventDecisions, Base\Traits\{FrameworkAccessorsTrait, CacheClearTrait}.
  * +1 at 7.3 (2026-12-01): Base\Demo\DemoSecrets, what a back office account signs in with in a demonstration, for every host;
  * +1, Base\Demo\DemoSafeguards, what a demonstration keeps from its visitors (indexing, e-mails, the back office).
- * -17 at 8.0 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
+ * -17 at 7.4 (2026-12-01, a decision of Marco's: the demonstration is a package a site installs or not), moved to
  * omnibridge/demo under their names - Base\Demo\* (11), Base\Auth\DemoPasswords, Base\Console\Task\{DemoReset,
  * DemoResetInput}, Base\Exception\DemoRefusedException, Base\Twig\Extension\DemoTwigExtension, Base\View\Demo.
- * +2 at 8.0, without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
+ * +2 at 7.4, without persistence (2026-12-01): the unit of work and the repositories' Finders bound where no persistence
  * binds them (Base\Discovery's fallbacks), Base\Database\Nullable\UnitOfWork and Base\Database\Nullable\Repository\Finders.
  */
 
