@@ -2,6 +2,9 @@
 
 ## 7.4.0
 
+Needs omnibridge/symfony 3.4 / omnibridge/laravel 2.2 (a conflict with the earlier ones, which named the demonstration's
+classes unguarded). A site that shows a demonstration adds omnibridge/demo as it moves to 7.4.
+
 The demonstration out of the core (breaking; a decision of Marco's): **omnibridge/demo**, a package a site installs
 or not. Without it the core has nothing of a demonstration - no `demo` behaviour, no sign-in note, no
 `security_loginDemo` route, no `demo:reset`, no `base.demo` option.
