@@ -2,6 +2,7 @@
 
 ## 7.3.0
 
+- The sign-in form's password field no longer throws as it is typed in where sign-in by link is off (no `#btn-link-token`).
 - `base.demo.identifier_passwords` (`DEMO_IDENTIFIER_PASSWORDS`, off by default): in the demo environment the back
   office's accounts - the super-administrator's too - sign in with their own identifier as password where their
   secret (`base.demo.superadmin_password`, `base.demo.admin_password`) is not set, as the public accounts do
