@@ -6,6 +6,9 @@
   `#[ApiResource]` without API Platform): `EntityFields::aliases()` looks at each attribute on its own. PHP's
   `IS_INSTANCEOF` filter loaded every attribute's class, and Symfony's `cache:warmup` stopped there ("Class
   "ApiPlatform\Metadata\ApiResource" not found", through the Doctrine metadata warmer).
+- The CI harness (docker/Dockerfile) is held on Symfony 8.1 for now: its skeleton is `symfony/skeleton:8.1.*`, whose
+  Flex restriction keeps every symfony/* package on 8.1.*. A temporary hold until the family runs on Symfony 8.2; the
+  core's own constraints are unchanged.
 
 ## 7.4.1
 

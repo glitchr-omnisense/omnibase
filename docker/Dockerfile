@@ -37,7 +37,11 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 WORKDIR /srv/demo
 # --mount: Composer's GitHub token when the build is given one (the CI passes its own with
 # --secret id=composer_auth,env=COMPOSER_AUTH), for the API's dist archives; no layer keeps it.
-RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH composer create-project symfony/skeleton . --no-interaction --no-progress
+# TEMPORARY HOLD (7.4.2): the skeleton 8.1.*, whose extra.symfony.require (Flex) keeps every symfony/*
+# package on 8.1.*, until the family runs on Symfony 8.2 (the harness went red when skeleton 8.2.99 came
+# out; DoctrineBundle was 3.4 before and after). Only this application is held: the core's own
+# composer.json still allows Symfony 8.2.
+RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH composer create-project "symfony/skeleton:8.1.*" . --no-interaction --no-progress
 
 # The glitchr packages are branch releases (N.x-dev); omnibridge/composer, the
 # one Composer plugin the core requires, applies the patches and writes the stubs
