@@ -10,7 +10,8 @@
 # console ...: bin/console.
 # test <plugin> [args]: the plugin's PHPUnit suite (vendor/omnipack/<plugin>/phpunit.xml.dist),
 # or this bundle's with no plugin named, in the test environment (.env.test)
-# on a fresh SQLite database.
+# on a fresh SQLite database; the packs' WithoutDoctrineTest left out unless
+# [args] has a --filter.
 set -e
 cd /srv/demo
 case "${1:-serve}" in
@@ -66,6 +67,17 @@ case "${1:-serve}" in
         php bin/console assets:install public --symlink --env=test --no-interaction --quiet
         rm -rf var/cache/test
         php bin/console doctrine:schema:create --env=test --no-interaction --quiet
+        # The packs' PackageKernel tests (their WithoutDoctrineTest) left out, unless the
+        # caller gives a --filter of its own: a PackageKernel proves a pack runs without an
+        # application and without Doctrine, and this demonstration application has both (its
+        # App\Entity\User and App\Repository\UserRepository come into that kernel). Each
+        # pack's own CI runs them. The class of that name only (the namespace's \ before it),
+        # not one whose name merely contains it.
+        filtered=
+        for arg in "$@"; do
+            case "$arg" in --filter|--filter=*) filtered=1 ;; esac
+        done
+        [ -n "$filtered" ] || set -- --filter '/^(?!.*\\WithoutDoctrineTest::)/' "$@"
         # A gigabyte: PHPUnit keeps every test case to the end of the run, and the core's
         # suite (its kernels, its entity managers) came to the image's 512M with step AU4's.
         exec php -d memory_limit=1G vendor/bin/phpunit -c "$suite/phpunit.xml.dist" --bootstrap tests/harness.php "$@" ;;
