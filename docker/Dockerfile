@@ -109,7 +109,8 @@ RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH echo "omni families a
     && composer require "omnisense/omnisign:1.x-dev" "omnisign/docuseal:1.x-dev" --no-interaction --no-progress --no-scripts \
     # PHPUnit, for `demo test <plugin>`: a plugin's suite run against this
     # very application (its checkout mounted by compose.checkouts.yml).
-    && composer require --dev "phpunit/phpunit:^9.6" --no-interaction --no-progress --no-scripts \
+    # symfony/browser-kit, the installed Symfony's: from Symfony 8.2 'mailer.message_logger_listener' survives only when 'test.client' or the profiler exists, as on every site.
+    && composer require --dev "phpunit/phpunit:^9.6" symfony/browser-kit --no-interaction --no-progress --no-scripts \
     # Recipe leftovers for bundles the demo does not register: the
     # google/recaptcha contrib recipe references a class recaptcha 1.5 no
     # longer ships, and webauthn's expects credential repositories the demo
