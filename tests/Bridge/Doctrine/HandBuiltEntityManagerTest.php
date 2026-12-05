@@ -3,6 +3,7 @@
 namespace Tests\Base\Bridge\Doctrine;
 
 use Base\Attributes\AttributeReader;
+use Base\Discovery;
 use Omnibridge\Doctrine\Omnibase\MappingDriver;
 use Base\Testing\MetadataSnapshot;
 use Base\Entity\Thread;
@@ -146,13 +147,15 @@ final class HandBuiltEntityManagerTest extends KernelTestCase
     /**
      * What the hand-built process is given: the application's autoloader and folders, Symfony's connection
      * parameters, entity folders (its drivers'), omnibase's parameters, the types of DoctrineBundle's
-     * configuration, the targets it resolves and the entity listeners it attaches - configuration, as a site without the framework would write it.
+     * configuration, the packages' folders of enumerations (Base\Discovery), the targets it resolves and the
+     * entity listeners it attaches - configuration, as a site without the framework would write it.
      */
     private function options(array $reads = []): array
     {
         $container = static::getContainer();
         $entityManager = $this->entityManager();
         $projectDir = $container->getParameter('kernel.project_dir');
+        $autoload = $projectDir.'/vendor/autoload.php';
 
         $driver = $entityManager->getConfiguration()->getMetadataDriverImpl();
         $driver = $driver instanceof MappingDriver ? $driver->getDriver() : $driver;
@@ -181,6 +184,18 @@ final class HandBuiltEntityManagerTest extends KernelTestCase
         $types += $container->hasParameter('base.database.enumerations') ? $container->getParameter('base.database.enumerations') : [];
         $types = array_filter($types, fn ($className) => !str_starts_with($className, 'Symfony\\'));
 
+        // The packages' enumerations (a pack's src/Enum, no longer DoctrineBundle's types since omnipack/marketplace 4),
+        // found as a host without a kernel finds them (omnibridge/laravel): the Composer packages that require the core,
+        // those of the autoloader given (Discovery::packages()), each one's src/Enum in Mapping::register()'s
+        // `enumerations` - read after the core's and the application's, under the names not taken, as omnibridge/symfony's
+        // EnumerationsPass reads its bundles' (`types` would replace a type of their name).
+        $enumerations = [];
+        foreach (array_keys(Discovery::packages(dirname($autoload))) as $package) {
+            if (is_dir($package.'/src/Enum')) {
+                $enumerations[] = $package.'/src/Enum';
+            }
+        }
+
         $targets = [];
         $entityListeners = [];
         foreach ($entityManager->getEventManager()->getListeners(Events::loadClassMetadata) as $listener) {
@@ -197,13 +212,14 @@ final class HandBuiltEntityManagerTest extends KernelTestCase
         $connection = array_filter($entityManager->getConnection()->getParams(), fn ($value) => !is_object($value));
 
         return [
-            'autoload' => $projectDir.'/vendor/autoload.php',
+            'autoload' => $autoload,
             'connection' => $connection,
             'paths' => array_values(array_unique($paths)),
             'project_dir' => $projectDir,
             'environment' => $container->getParameter('kernel.environment'),
             'parameters' => $parameters,
             'types' => $types,
+            'enumerations' => $enumerations,
             'resolve_target_entities' => $targets,
             'entity_listeners' => $entityListeners,
             'reads' => $reads,

@@ -323,7 +323,10 @@ application's vendor suite):
   callbacks, entity listeners, repository), what each filter adds to a query of
   it, the completor the attributes filled (aliases, hierarchy), the types
   registered - on the same database, and reads the thread Symfony wrote; the
-  process loads neither the kernel nor a bundle;
+  process loads neither the kernel nor a bundle. A pack's column-type
+  enumerations come from its `src/Enum`, found by `Base\Discovery::packages()`
+  and given as `Mapping::register()`'s `enumerations` (as omnibridge/laravel
+  does), no longer from `doctrine.dbal.types`;
 - Symfony's entity manager gives the metadata it gave before C6
   (`fixtures/doctrine-metadata.json`, recorded on the code of before with
   `DOCTRINE_SNAPSHOT=1`; the discriminator maps and the subclasses compared

@@ -10,8 +10,8 @@
  *
  * The options: autoload (the application's vendor/autoload.php), connection
  * (DBAL's parameters), paths (the entities' folders), project_dir,
- * environment, parameters, types, resolve_target_entities, entity_listeners
- * (see Mapping), and
+ * environment, parameters, types, enumerations (the packages' src/Enum),
+ * resolve_target_entities, entity_listeners (see Mapping), and
  * reads: DQL queries (dql, parameters, max) or a repository's findBy() (repository,
  * criteria, order, max), whose rows are given back, each row as its class, its id
  * and the fields asked (a getter's name each, or "getTranslations.getTitle":
@@ -43,6 +43,7 @@ $mapping = Omnibridge\Doctrine\Omnibase\Mapping::register($entityManager, [
     'cache_dir' => $options['cache_dir'] ?? null,
     'parameters' => $options['parameters'] ?? [],
     'types' => $options['types'] ?? [],
+    'enumerations' => $options['enumerations'] ?? [],
     'resolve_target_entities' => $options['resolve_target_entities'] ?? [],
     'entity_listeners' => $options['entity_listeners'] ?? [],
 ]);
