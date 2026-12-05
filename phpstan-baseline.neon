@@ -21445,12 +21445,6 @@ parameters:
 			path: src/Twig/Renderer/Adapter/WebpackTagRenderer.php
 
 		-
-			message: '#^Parameter \#1 \$array \(non\-empty\-array\<array\{defer\: bool, async\: bool, value\: mixed\}\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
-			identifier: arrayFilter.same
-			count: 1
-			path: src/Twig/Renderer/Adapter/WebpackTagRenderer.php
-
-		-
 			message: '#^Parameter \#1 \$array \(non\-empty\-array\<array\{value\: mixed, defer\: bool, async\: bool, media\: mixed\}\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
 			identifier: arrayFilter.same
 			count: 1

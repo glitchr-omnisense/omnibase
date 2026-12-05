@@ -44,6 +44,12 @@ parameters:
     -
       message: '#Base\\Demo\\|Base\\Console\\Task\\DemoReset|BareDemoPolicy#'
       reportUnmatched: false
+    # EntityFieldsAliasesTest's entity carries the attributes of a package that is not installed (Missing\Package\*,
+    # never defined), on purpose: its aliases are read beside them.
+    -
+      identifier: attribute.notFound
+      path: tests/Database/Mapping/EntityFieldsAliasesTest.php
+      message: '#Missing\\Package\\#'
   excludePaths:
     - tests/Fixtures/Warmup/OptionalExtension.php
     - tests/Fixtures/Warmup/OptionalImplementation.php

@@ -481,7 +481,7 @@ parameters:
 			path: vendor/omnibridge/doctrine/src/Base/Database/Mapping/ClassMetadataManipulator.php
 
 		-
-			message: '#^Offset \(int\|string\) on non\-empty\-array\<non\-empty\-array\> on left side of \?\? always exists and is not nullable\.$#'
+			message: '#^Offset \(int\|string\) on non\-empty\-array\<(?:non\-empty\-)?array\> on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: vendor/omnibridge/doctrine/src/Base/Database/Mapping/ClassMetadataManipulator.php
@@ -4093,13 +4093,13 @@ parameters:
 			path: vendor/omnibridge/symfony/src/Base/Form/FormMapping.php
 
 		-
-			message: '#^Offset string on non\-empty\-array\<string, non\-empty\-array\> on left side of \?\? always exists and is not nullable\.$#'
+			message: '#^Offset string on non\-empty\-array\<string, (?:non\-empty\-)?array\> on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
 			path: vendor/omnibridge/symfony/src/Base/Form/FormMapping.php
 
 		-
-			message: '#^Strict comparison using \=\=\= between null and array will always evaluate to false\.$#'
+			message: '#^Strict comparison using \=\=\= between null and array(?:\<mixed\>)? will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1
 			path: vendor/omnibridge/symfony/src/Base/Form/FormMapping.php
@@ -4419,6 +4419,12 @@ parameters:
 		-
 			message: '#^Expression on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.expr
+			count: 1
+			path: vendor/omnibridge/symfony/src/Base/Form/Traits/FormGuessTrait.php
+
+		-
+			message: '#^Offset ''choice_filter'' on non\-empty\-array on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
 			count: 1
 			path: vendor/omnibridge/symfony/src/Base/Form/Traits/FormGuessTrait.php
 

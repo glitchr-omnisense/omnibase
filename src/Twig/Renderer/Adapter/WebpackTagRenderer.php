@@ -781,7 +781,7 @@ class WebpackTagRenderer extends AbstractTagRenderer implements AbstractLocalCac
                 continue;
             }
 
-            $tags = array_filter(array_map(fn($e) => ['value' => $e] + self::scriptAttributes($e, $this->defaultScriptAttributes), $files));
+            $tags = array_map(fn($e) => ['value' => $e] + self::scriptAttributes($e, $this->defaultScriptAttributes), $files);
 
             $this->removeScriptTag($entryName);
 

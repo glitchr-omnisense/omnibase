@@ -69,6 +69,8 @@ final class EntityFields
      * one from a package that is not installed (an entity's #[ApiResource] without API Platform) then stops
      * everything where an autoloader throws on a missing class, as Symfony's does while it builds the container.
      *
+     * @param \ReflectionClass<object>|\ReflectionProperty $reflection
+     *
      * @return list<\ReflectionAttribute<Alias>>
      */
     private static function declared(\ReflectionClass|\ReflectionProperty $reflection): array

@@ -2,6 +2,8 @@
 
 ## 7.4.2
 
+- PHPStan on Symfony 8.2: the new violations fixed (WebpackTagRenderer's array_filter, EntityFields' reflection type), the bridges' baseline brought to their current messages.
+
 - An entity's aliases are read beside an attribute whose class is not installed (`Thread`'s and `User`'s
   `#[ApiResource]` without API Platform): `EntityFields::aliases()` looks at each attribute on its own. PHP's
   `IS_INSTANCEOF` filter loaded every attribute's class, and Symfony's `cache:warmup` stopped there ("Class
