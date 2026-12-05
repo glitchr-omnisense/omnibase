@@ -47,19 +47,45 @@ final class EntityFields
 
         $aliases = [];
         $reflection = new \ReflectionClass($class);
-        foreach ($reflection->getAttributes(Alias::class, \ReflectionAttribute::IS_INSTANCEOF) as $attribute) {
+        foreach (self::declared($reflection) as $attribute) {
             $alias = $attribute->newInstance();
             if ('' !== $alias->alias) {
                 $aliases[$alias->alias] = $alias->column;
             }
         }
         foreach ($reflection->getProperties() as $property) {
-            foreach ($property->getAttributes(Alias::class, \ReflectionAttribute::IS_INSTANCEOF) as $attribute) {
+            foreach (self::declared($property) as $attribute) {
                 $aliases[$property->getName()] = $attribute->newInstance()->column;
             }
         }
 
         return self::$aliases[$class] = $aliases;
+    }
+
+    /**
+     * The Alias attributes a class or a property declares, under whichever name they are written (Base\ or App\).
+     *
+     * Each attribute is looked at on its own: PHP's own IS_INSTANCEOF filter loads every attribute's class, and
+     * one from a package that is not installed (an entity's #[ApiResource] without API Platform) then stops
+     * everything where an autoloader throws on a missing class, as Symfony's does while it builds the container.
+     *
+     * @return list<\ReflectionAttribute<Alias>>
+     */
+    private static function declared(\ReflectionClass|\ReflectionProperty $reflection): array
+    {
+        $declared = [];
+        foreach ($reflection->getAttributes() as $attribute) {
+            try {
+                $alias = is_a($attribute->getName(), Alias::class, true);
+            } catch (\Throwable) {
+                $alias = false;
+            }
+            if ($alias) {
+                $declared[] = $attribute;
+            }
+        }
+
+        return $declared;
     }
 
     /**

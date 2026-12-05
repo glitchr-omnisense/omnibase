@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.4.2
+
+- An entity's aliases are read beside an attribute whose class is not installed (`Thread`'s and `User`'s
+  `#[ApiResource]` without API Platform): `EntityFields::aliases()` looks at each attribute on its own. PHP's
+  `IS_INSTANCEOF` filter loaded every attribute's class, and Symfony's `cache:warmup` stopped there ("Class
+  "ApiPlatform\Metadata\ApiResource" not found", through the Doctrine metadata warmer).
+
 ## 7.4.1
 
 - The release of 7.4.0's changes below: the tag v7.4.0 stopped at PHPStan, which analyses the core without
