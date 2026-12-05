@@ -1,8 +1,10 @@
-# Base bundle
+# omnisense/omnibase
 
-Bedrock Symfony bundle for Glitchr projects: it pre-configures a full application
-stack (admin, security, media, i18n, workflow, API) so host apps only add their
-domain code. The `Base\` namespace deliberately mirrors the host apps' `App\`
+The framework-free core of Omnisense sites: entities, repositories, view models, contracts,
+forms and helpers, so that an application only adds its domain code. It runs under Symfony
+(`omnibridge/symfony`) or Laravel (`omnibridge/laravel`) through a bridge, and stores its
+entities through Doctrine (`omnibridge/doctrine`) or Eloquent (`omnibridge/eloquent`) behind the
+same repositories. The `Base\` namespace deliberately mirrors the host apps' `App\`
 structure — a host class can usually extend or decorate its `Base\` counterpart
 one-to-one.
 
@@ -12,9 +14,10 @@ Composer now installs it in `vendor/omnisense/omnibase`; nothing in the package 
 path (its templates, documentation and scripts are found from its own directory), but an
 application that names the old path in its configuration has to follow - see CHANGELOG.
 
-Requires PHP ≥ 8.4 (doctrine/collections 3). Since 4.0 the package requires its Foundation alone
-(Doctrine, Twig, Symfony's standalone components): under Symfony 6, 7 or 8 the framework comes with
-`omnibridge/symfony`, see Installation. Licensed MIT (`LICENSE`) since 2026-10-09;
+Requires PHP ≥ 8.4 (doctrine/collections 3). The package requires its Foundation alone
+(standalone libraries and Symfony's standalone components; no framework, no ORM, no view engine):
+under Symfony 6, 7 or 8 the framework comes with `omnibridge/symfony`, under Laravel 12 or 13 with
+`omnibridge/laravel`, see Installation. Licensed MIT (`LICENSE`) since 2026-10-09;
 earlier versions remain published under LGPL-3.0-or-later.
 
 ## Docker: every plugin, running
