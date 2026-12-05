@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The CI harness follows the latest Symfony again (the 8.1 hold of 7.4.2 lifted): the family runs on Symfony 8.2.
+
 ## 7.4.2
 
 - PHPStan on Symfony 8.2: the new violations fixed (WebpackTagRenderer's array_filter, EntityFields' reflection type), the bridges' baseline brought to their current messages.
