@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `AttributeReader` takes the contracts' `EventDispatcherInterface` (symfony/event-dispatcher-contracts), whose autowiring alias Symfony 8.2 keeps; the component's dispatcher still fits, as it extends it.
+
 - The CI harness follows the latest Symfony again (the 8.1 hold of 7.4.2 lifted): the family runs on Symfony 8.2.
 
 ## 7.4.2
