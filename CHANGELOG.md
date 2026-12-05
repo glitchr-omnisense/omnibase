@@ -9,6 +9,12 @@
 - The CI harness (docker/Dockerfile) is held on Symfony 8.1 for now: its skeleton is `symfony/skeleton:8.1.*`, whose
   Flex restriction keeps every symfony/* package on 8.1.*. A temporary hold until the family runs on Symfony 8.2; the
   core's own constraints are unchanged.
+- The CI harness, for Symfony 8.2: symfony/browser-kit installed (the installed Symfony's), whose `test.client` keeps
+  `mailer.message_logger_listener` from 8.2 on, as on every site; `demo test` leaves the packs' PackageKernel tests
+  (`WithoutDoctrineTest`) to each pack's own CI unless a `--filter` is given (no application, no Doctrine there).
+- `HandBuiltEntityManagerTest` finds the packages' enumerations as a host without a kernel does
+  (`Base\Discovery::packages()`, each one's `src/Enum` in `Mapping::register()`'s `enumerations`), no longer through
+  `doctrine.dbal.types` (omnipack/marketplace 4); docs/20-architecture/doctrine.md says so.
 
 ## 7.4.1
 
