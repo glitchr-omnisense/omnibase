@@ -22,7 +22,7 @@ earlier versions remain published under LGPL-3.0-or-later.
 
 ## Docker: every plugin, running
 
-`docker/` builds this checkout into one Symfony application with every `omnibase/*` plugin -
+`docker/` builds this checkout into one Symfony application with every `omnipack/*` structure -
 the back office, the shop, the forge, the forum, the mailbox, the docs - on SQLite, with a demo
 page that seeds members and a shop and signs you in:
 
