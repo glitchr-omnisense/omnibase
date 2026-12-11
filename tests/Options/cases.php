@@ -375,6 +375,8 @@ return [
     'exceptions' => [['access_restriction' => ['exceptions' => [['path' => '^/api'], ['host' => 'x', 'env' => 'dev']]]]],
     'variable nodes' => [['opening_hours' => ['week' => [1 => [['09:00', '12:00']]]], 'local_business' => ['extra' => ['a' => ['b' => 1]]]]],
     'string keyed prototype' => [['twig' => ['paths' => ['a' => ['path' => 'p', 'namespace' => 'n']]]]],
+    // Null for a number whose default is null: taken since Symfony 8.2.1 (omnisense/omnibridge 2.1.2).
+    'nullable int null' => [['obfuscator' => ['encoding' => null]]],
     // Refused
     'unknown root' => [['nope' => 1]],
     'unknown guess' => [['autoclea' => 1]],
@@ -384,7 +386,8 @@ return [
     'bool as string' => [['autoclear' => 'yes']],
     'nullable bool as int' => [['router' => ['use_custom' => 1]]],
     'int as string' => [['user' => ['active_delay' => '60']]],
-    'int null' => [['obfuscator' => ['encoding' => null]]],
+    'int null' => [['user' => ['active_delay' => null]]],
+    'nullable int as string' => [['obfuscator' => ['encoding' => 'x']]],
     'float as string' => [['local_business' => ['geo' => ['latitude' => 'north']]]],
     'scalar as array' => [['site' => ['index' => ['a']]]],
     'array as string' => [['database' => 'x']],

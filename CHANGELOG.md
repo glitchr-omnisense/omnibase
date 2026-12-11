@@ -15,6 +15,10 @@
 
 - The CI harness follows the latest Symfony again (the 8.1 hold of 7.4.2 lifted): the family runs on Symfony 8.2.
 
+- Symfony 8.2.1 takes null for an integer or float option whose default is null (`base.obfuscator.encoding: ~`):
+  the options' cases say so, and omnisense/omnibridge 2.1.2 validates them alike under Laravel. The recorded
+  notifications pages name the rebuilt `notifications-defer` script.
+
 ## 7.4.2
 
 - PHPStan on Symfony 8.2: the new violations fixed (WebpackTagRenderer's array_filter, EntityFields' reflection type), the bridges' baseline brought to their current messages.
