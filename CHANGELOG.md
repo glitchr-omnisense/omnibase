@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 7.5.0
+
 - A chime for "it is done" moments: `assets/chime.js`, Encore entry `chime` (`/bundles/base/chime.*.js`), sets
   `window.omnibaseChime` - `play()` (two soft notes made by Web Audio, no file; silent until the page's first click or
   key), `notify({title, body, url, tag})` (the chime, plus a system notification when the tab is hidden and the browser
