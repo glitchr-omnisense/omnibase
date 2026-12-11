@@ -72,6 +72,7 @@ Encore.addPlugin(new WebpackBar())
     .addEntry('base-defer', './assets/base-defer.js')
     .addEntry('admin-charts', './assets/admin-charts.js')
     .addEntry('notifications-defer', './assets/notifications.js')
+    .addEntry('chime', './assets/chime.js')
 
     .addEntry('form-defer', './assets/form-defer.js')
     .addEntry('form-defer.editor', './assets/form-defer.editor.js')

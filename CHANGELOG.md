@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- A chime for "it is done" moments: `assets/chime.js`, Encore entry `chime` (`/bundles/base/chime.*.js`), sets
+  `window.omnibaseChime` - `play()` (two soft notes made by Web Audio, no file; silent until the page's first click or
+  key), `notify({title, body, url, tag})` (the chime, plus a system notification when the tab is hidden and the browser
+  allows it - through the site's service worker when one is registered, else a page notification that brings the tab
+  forward), `ask()`, `permission()`, `muted(bool?)` (kept in the browser). notifications-defer bundles it: new toasts
+  chime and, from a hidden tab, show as a system notification (`data-chime="off"` on the bell's root: silent).
+
 - `AttributeReader` takes the contracts' `EventDispatcherInterface` (symfony/event-dispatcher-contracts), whose autowiring alias Symfony 8.2 keeps; the component's dispatcher still fits, as it extends it.
 
 - The CI harness follows the latest Symfony again (the 8.1 hold of 7.4.2 lifted): the family runs on Symfony 8.2.

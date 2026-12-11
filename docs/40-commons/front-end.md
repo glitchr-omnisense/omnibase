@@ -184,6 +184,32 @@ value: `poll:change` (detail: the answer), the class `is-ringing`, and with
 touch browsers ask before a page may make sound; it also keeps the screen on
 (`awake`). A hidden page is not polled.
 
+# `omnibaseChime`: it is done
+
+A short sound when something finishes while the person looks elsewhere (an
+analysis, an upload), and a system notification if the tab is hidden.
+
+```twig
+{{ encore_entry_script_tags('chime', null, 'base') }}
+```
+
+```js
+const chime = window.omnibaseChime;
+button.addEventListener('click', () => chime.ask());   // the browser's permission, from a click
+// later, when the work is done:
+chime.notify({ title: 'Votre note est prête', body: '14/20', url: location.href, tag: 'job:' + id });
+```
+
+`play()` is the sound alone (two soft notes, Web Audio, no file), silent until
+the page's first click or key; `muted(true|false)` keeps a choice in the
+browser. `notify()` always chimes and shows a system notification only when
+the tab is hidden (`always: true`: even when seen) and permission is granted -
+through the site's service worker (`/sw.js`, which focuses the tab of `url` on
+click) when one is registered, else a page notification. One `tag` per event:
+the push of the same event replaces it instead of piling up. The bell's
+notifications-defer bundles it: fresh toasts chime (`data-chime="off"` on
+`[data-notifications]` to silence them).
+
 # Nothing from elsewhere
 
 A page of a site loads its scripts, stylesheets and fonts from the site

@@ -23,7 +23,12 @@
     },
     "notifications-defer": {
       "js": [
-        "/bundles/base/notifications-defer.cc779640.js"
+        "/bundles/base/notifications-defer.629ee191.js"
+      ]
+    },
+    "chime": {
+      "js": [
+        "/bundles/base/chime.aa3284fa.js"
       ]
     },
     "form-defer": {

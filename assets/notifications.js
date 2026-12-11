@@ -14,12 +14,15 @@
  *   [data-notification-delete]      per entry: deletes it (data-id)
  *   [data-notification-item]        one entry, with data-id (+ .is-unread)
  *   [data-push-toggle]              enable/disable push in this browser
+ *   data-chime="off" on the root    no chime (assets/chime.js) when new ones are toasted
  *
  * Idempotent on purpose: the public site is a transparent.js SPA that
  * re-dispatches `load` on every navigation and swaps #page's subtree, so
  * this binds delegated handlers on document exactly once and re-syncs the
  * push button state whenever the markup is replaced.
  */
+var chime = require('./chime.js');
+
 (function () {
     if (window.__baseNotificationsBound) { window.__baseNotificationsBound.sync(); return; }
 
@@ -420,6 +423,13 @@
             // toasts, just remember it.
             var firstTime = seen.length === 0;
             if (!firstTime) fresh.slice(0, 3).forEach(function (n) { toast(n); });
+            // what just arrived is heard (the chime), and seen even from another tab: a
+            // system notification when this one is hidden and the browser allows it
+            // (data-chime="off" on the root: silent)
+            if (!firstTime && fresh.length && cfg('chime') !== 'off') {
+                chime.notify({ title: fresh[0].title || fresh[0].content || '', body: fresh[0].title ? (fresh[0].content || '') : '',
+                    url: linkOf(fresh[0]) || undefined, tag: 'notification:' + fresh[0].id });
+            }
             rememberSeen(seen.concat((json.items || []).map(function (n) { return n.id; })));
         }).catch(function () { announcing = false; });
     }
@@ -443,5 +453,5 @@
     window.addEventListener('load', sync);
     if (document.readyState === 'complete') sync();
 
-    window.__baseNotificationsBound = { sync: sync, enablePush: enablePush, disablePush: disablePush, markAllRead: markAllRead, toggleRead: toggleRead, deleteOne: deleteOne, deleteRead: deleteRead, toast: toast, announceNew: announceNew };
+    window.__baseNotificationsBound = { sync: sync, enablePush: enablePush, disablePush: disablePush, markAllRead: markAllRead, toggleRead: toggleRead, deleteOne: deleteOne, deleteRead: deleteRead, toast: toast, announceNew: announceNew, chime: chime };
 })();
