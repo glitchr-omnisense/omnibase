@@ -418,7 +418,7 @@ final class FunctionTwigExtension extends AbstractExtension
      * @param array|string $pattern
      * @return array|string
      */
-    public function datetime(Environment $env, \DateTimeInterface|\DateInterval|int|string|null $datetime, array|string $pattern = 'YYYY-MM-dd HH:mm:ss', ?string $dateFormat = 'medium', ?string $timeFormat = 'medium', $timezone = null, string $calendar = 'gregorian', ?string $locale = null): array|string
+    public function datetime(Environment $env, \DateTimeInterface|\DateInterval|int|string|null $datetime, array|string $pattern = 'yyyy-MM-dd HH:mm:ss', ?string $dateFormat = 'medium', ?string $timeFormat = 'medium', $timezone = null, string $calendar = 'gregorian', ?string $locale = null): array|string
     {
         return $this->dates->datetime($datetime, $pattern, $dateFormat, $timeFormat, $timezone, $calendar, $locale, $env->getExtension(CoreExtension::class)->getTimezone());
     }

@@ -43,7 +43,7 @@
 
                 <div class="info">
                     {{ '@messages.profile.registered'|trans([
-                        screen.member.registeredAt|datetime("dd MMMM YYYY"),
+                        screen.member.registeredAt|datetime("dd MMMM yyyy"),
                         screen.member.registeredAt|datetime("HH:mm")
                     ])|raw }}&nbsp
 
@@ -58,7 +58,7 @@
 
                 <div class="stats">
                     {{ '@messages.profile.last_seen'|trans([
-                        screen.member.lastSeenAt|datetime("dd MMMM YYYY"),
+                        screen.member.lastSeenAt|datetime("dd MMMM yyyy"),
                         screen.member.lastSeenAt|datetime("HH:mm")
                     ])|raw }}&nbsp
                 </div>
@@ -88,7 +88,7 @@
             {% for thread in published %}
                 <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <a href="{{ thread.url }}">{{ thread.title }}</a>
-                    <small class="text-muted">{{ thread.publishedAt|datetime("dd MMMM YYYY") }}</small>
+                    <small class="text-muted">{{ thread.publishedAt|datetime("dd MMMM yyyy") }}</small>
                 </li>
             {% endfor %}
         </ul>

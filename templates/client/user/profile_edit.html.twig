@@ -14,7 +14,7 @@
 
                 <div class="info">
                     {{ '@messages.profile.registered'|trans([
-                        user.createdAt()|datetime("dd MMMM YYYY"),
+                        user.createdAt()|datetime("dd MMMM yyyy"),
                         user.createdAt()|datetime("HH:mm")
                     ])|raw }}&nbsp
                 </div>

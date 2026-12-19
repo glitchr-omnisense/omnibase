@@ -84,9 +84,9 @@
                     <span>
                         {{ passkey.label ?: '@forms.settings.unnamedPasskey'|trans }}
                         <br><small class="text-muted">
-                            {{'@forms.settings.passkeyAdded'|trans({'date': passkey.addedAt|datetime("dd MMMM YYYY")})}}
+                            {{'@forms.settings.passkeyAdded'|trans({'date': passkey.addedAt|datetime("dd MMMM yyyy")})}}
                             {% if passkey.lastUsedAt %}
-                                &middot; {{'@forms.settings.passkeyLastUsed'|trans({'date': passkey.lastUsedAt|datetime("dd MMMM YYYY")})}}
+                                &middot; {{'@forms.settings.passkeyLastUsed'|trans({'date': passkey.lastUsedAt|datetime("dd MMMM yyyy")})}}
                             {% endif %}
                         </small>
                     </span>
@@ -139,7 +139,7 @@
                            OS X 10_15_7) AppleWebKit/605.1.15..." tell nobody
                            which session is theirs. #}
                         <span title="{{ session.agent }}">{{ session.label }}</span>
-                        <br><small class="text-muted">{{ session.ips|join(', ') }} &middot; {{ session.updatedAt|datetime("dd MMMM YYYY HH:mm") }}</small>
+                        <br><small class="text-muted">{{ session.ips|join(', ') }} &middot; {{ session.updatedAt|datetime("dd MMMM yyyy HH:mm") }}</small>
                     </span>
                     {% if session.logout is not null %}
                         <form method="post" action="{{ session.logout.url }}">

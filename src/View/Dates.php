@@ -51,7 +51,7 @@ final class Dates
      *
      * @return string|list<string>
      */
-    public function datetime(\DateTimeInterface|\DateInterval|int|string|null $datetime, array|string $pattern = 'YYYY-MM-dd HH:mm:ss', ?string $dateFormat = 'medium', ?string $timeFormat = 'medium', \DateTimeZone|string|false|null $timezone = null, string $calendar = 'gregorian', ?string $locale = null, \DateTimeZone|string|null $default = null): array|string
+    public function datetime(\DateTimeInterface|\DateInterval|int|string|null $datetime, array|string $pattern = 'yyyy-MM-dd HH:mm:ss', ?string $dateFormat = 'medium', ?string $timeFormat = 'medium', \DateTimeZone|string|false|null $timezone = null, string $calendar = 'gregorian', ?string $locale = null, \DateTimeZone|string|null $default = null): array|string
     {
         if (null === $locale) {
             $locale = $this->translator?->getLocale() ?? \Locale::getDefault();

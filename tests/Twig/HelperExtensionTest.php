@@ -124,6 +124,19 @@ final class HelperExtensionTest extends KernelTestCase
     }
 
     /**
+     * ICU's "YYYY" is the year of the ISO week, "yyyy" the calendar year: the 29th of December 2025 belongs to the
+     * first week of 2026. The filter's default pattern says the calendar year.
+     */
+    public function testTheDefaultPatternSaysTheCalendarYear(): void
+    {
+        $date = new \DateTimeImmutable('2025-12-29 12:00:00', new \DateTimeZone('Europe/Paris'));
+        self::assertStringStartsWith('2025-12-29 ', $this->render('{{ date|datetime }}', 'fr', ['date' => $date]));
+        self::assertSame('29 décembre 2025', $this->render("{{ date|datetime('dd MMMM yyyy') }}", 'fr', ['date' => $date]));
+        self::assertSame('29 décembre 2026', $this->render("{{ date|datetime('dd MMMM YYYY') }}", 'fr', ['date' => $date]), 'what the week\'s year printed');
+        self::assertStringStartsWith('2027-01-01 ', $this->render('{{ date|datetime }}', 'fr', ['date' => new \DateTimeImmutable('2027-01-01 12:00:00', new \DateTimeZone('Europe/Paris'))]));
+    }
+
+    /**
      * A screen's moment (an ISO 8601 string, Base\Screen\Shape::moment()) prints
      * what the DateTime it came from printed: the same instant, the same
      * formatter, whatever zone either was written in (plan "omnibase

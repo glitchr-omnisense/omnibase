@@ -40,7 +40,7 @@ final class LaunchPage
         if ($granted('ROLE_EDITOR')) {
             $at = IntlDateTime::createFromDateTime($date, $locale);
 
-            return Decision::continue()->withNotice('launcher.banner', [$at->format('dd MMMM YYYY'), $at->format('HH:mm')], 'warning');
+            return Decision::continue()->withNotice('launcher.banner', [$at->format('dd MMMM yyyy'), $at->format('HH:mm')], 'warning');
         }
         if (self::ROUTE === $page->name() || $granted(Launch::ATTRIBUTE)) {
             return Decision::continue();

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Dates show the calendar year: `yyyy`, not ICU's `YYYY` (the year of the ISO week, a year off in the last days of
+  December and the first days of January - the 29th of December 2025 printed "2026"). In the `datetime` filter's
+  default pattern (`Base\View\Dates::datetime()`, the Twig filter), the launch banner (`LaunchPage`) and the
+  account's templates: the new-device e-mail, the thread search, the profile (shown and edited) and the settings
+  (passkeys, sessions). `DatePatternsTest` keeps `YYYY` out of the templates' `datetime()` patterns.
+
 ## 7.5.0
 
 - A chime for "it is done" moments: `assets/chime.js`, Encore entry `chime` (`/bundles/base/chime.*.js`), sets
