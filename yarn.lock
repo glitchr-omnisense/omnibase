@@ -1001,19 +1001,20 @@
   resolved "https://registry.npmjs.org/@glitchr/dockjs/-/dockjs-1.0.23.tgz"
   integrity sha512-+SZXviQg5akFkutCKq6nxOK0xBQO7nUlj481oxTAohHZjYX3axMPRAlGOvhpzFb+6lQ8olrrT0Hmev7m95Ujiw==
 
-"@glitchr/flowjs@github:glitchr-studio/flowjs#v1.6.4":
-  version "1.6.4"
-  resolved "https://codeload.github.com/glitchr-studio/flowjs/tar.gz/002107f0458f22b76f526a21c729bb1951aabd05"
+"@glitchr/flowjs@^1.6.6":
+  version "1.6.6"
+  resolved "https://registry.npmjs.org/@glitchr/flowjs/-/flowjs-1.6.6.tgz"
+  integrity sha512-SqZTIxxdChOdg6p0zLgRDGxCf2gBbqKyYSrFaLcMPbbzSVJ+XaGXdgG6K0ghVhtUKasT4CwQ0YuPri6C8ANrWg==
 
 "@glitchr/imaginejs@^1.0":
   version "1.0.45"
   resolved "https://registry.npmjs.org/@glitchr/imaginejs/-/imaginejs-1.0.45.tgz"
   integrity sha512-90BR/PIi1HfBYcYRGmKPYjjtq9aCPp8k8scVc3FaPzYxz7j7lRtWN9E98VePrz++D9PAvBAJiw/fsqa446hq6A==
 
-"@glitchr/lightbox2@^1.0":
-  version "1.0.22"
-  resolved "https://registry.npmjs.org/@glitchr/lightbox2/-/lightbox2-1.0.22.tgz"
-  integrity sha512-cO966KnIWcJnAdta/InoUVyUTZ5qVqckFtap8MOUZ7dcjZLbtvkpQTJd4y3oSRbh7DvH3fJi2xy16woxgM4K0g==
+"@glitchr/lightbox2@^1.0.23":
+  version "1.0.23"
+  resolved "https://registry.npmjs.org/@glitchr/lightbox2/-/lightbox2-1.0.23.tgz"
+  integrity sha512-0Xl6opkzkMekKu7Nf4reNiMbxdmrgtIjP76Hm0Ax75TvFz66pO2v1RcY/521GBimk7kFV6+vMs3JCYKAfMosnA==
   dependencies:
     lightbox2 "^2.11.3"
 

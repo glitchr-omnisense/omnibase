@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## 7.5.1
 
 - Dates show the calendar year: `yyyy`, not ICU's `YYYY` (the year of the ISO week, a year off in the last days of
   December and the first days of January - the 29th of December 2025 printed "2026"). In the `datetime` filter's
   default pattern (`Base\View\Dates::datetime()`, the Twig filter), the launch banner (`LaunchPage`) and the
   account's templates: the new-device e-mail, the thread search, the profile (shown and edited) and the settings
   (passkeys, sessions). `DatePatternsTest` keeps `YYYY` out of the templates' `datetime()` patterns.
+
+- `base-async` built on @glitchr/lightbox2 1.0.23 and @glitchr/flowjs 1.6.6. The lightbox's image counter is a live
+  region only while the lightbox is open, and the cookie question is none any more: its countdown was read out at every
+  second. Safari's accessibility audit counted both on every page. flowjs comes from npm again, where 7.1.2 had pinned
+  its tag on GitHub.
 
 ## 7.5.0
 
