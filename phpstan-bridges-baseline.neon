@@ -4039,6 +4039,12 @@ parameters:
 			path: vendor/omnibridge/symfony/src/Base/Form/FormMapping.php
 
 		-
+			message: '#^Strict comparison using \=\=\= between null and string will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: vendor/omnibridge/symfony/src/Base/Form/FormMapping.php
+
+		-
 			message: '#^Method Base\\Form\\FormMapping\:\:associationFormTypes\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
