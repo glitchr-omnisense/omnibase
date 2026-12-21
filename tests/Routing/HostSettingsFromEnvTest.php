@@ -5,7 +5,6 @@ namespace Tests\Base\Routing;
 use Base\Routing\AdvancedRouterInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Tests\Base\Http\HttpTestTrait;
 
 /**
  * A site's host settings (HTTP_REDUCTION, HTTP_PORT of its .env files) are read
@@ -17,9 +16,9 @@ use Tests\Base\Http\HttpTestTrait;
  */
 class HostSettingsFromEnvTest extends KernelTestCase
 {
-    use HttpTestTrait;
-
+    /** @var array<string, mixed> */
     private array $server = [];
+    /** @var array<string, mixed> */
     private array $env = [];
 
     protected function setUp(): void
@@ -37,7 +36,10 @@ class HostSettingsFromEnvTest extends KernelTestCase
 
     private function router(): AdvancedRouterInterface
     {
-        $this->bootHost();
+        if (!class_exists('App\\Kernel')) {
+            self::markTestSkipped('Requires the host application kernel (the omnibase harness, or an application\'s suite).');
+        }
+        self::bootKernel();
 
         $router = static::getContainer()->get(AdvancedRouterInterface::class);
         if (!$router->useAdvancedFeatures()) {
