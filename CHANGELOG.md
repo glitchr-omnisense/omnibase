@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `HostSettingsFromEnvTest`: a site's `HTTP_REDUCTION` and `HTTP_PORT` are read from `$_ENV`, where symfony/dotenv
+  8.1.14 leaves them, and a request header of the same name is not the site's setting (omnibridge/symfony 3.5.1).
+
 ## 7.5.1
 
 - Dates show the calendar year: `yyyy`, not ICU's `YYYY` (the year of the ISO week, a year off in the last days of
