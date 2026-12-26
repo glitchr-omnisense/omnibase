@@ -30,6 +30,10 @@ window.addEventListener('load', function(event) {
 
     $("form :input").on("keydown", function(event){
 
+        // Where several lines are written, Enter is the next line, never the way out of the form (it submitted
+        // half a message, or its refusal moved the reader to another field).
+        if($(event.target).is("textarea") || event.target.isContentEditable) return;
+
         if(event.key === 'Enter') {
 
             var form = $(this).closest("form");

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Enter in a textarea or in an editable element makes a new line. In the forms whose fields `form.js` binds, it was
+  taken as in a line of text: the form was submitted, or the focus moved to another field and the rest was written
+  there. Nothing changes for the other fields. `form-defer` rebuilt; `tests/js/forms.test.mjs`.
+
 - `HostSettingsFromEnvTest`: a site's `HTTP_REDUCTION` and `HTTP_PORT` are read from `$_ENV`, where symfony/dotenv
   8.1.14 leaves them, and a request header of the same name is not the site's setting (omnibridge/symfony 3.5.1).
 
