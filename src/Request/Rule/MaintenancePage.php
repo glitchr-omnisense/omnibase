@@ -10,8 +10,9 @@ use Base\Service\MaintenanceProviderInterface;
 /**
  * The maintenance page (plan "omnibase agnostic", step F5e, slice 2; formerly MaintenanceProvider::
  * redirectOnDeny(), which asks it now, under omnibridge/symfony's SecuritySubscriber). While the site is under
- * maintenance: an editor is told so and goes on; the maintenance page itself is served as it is, nothing else
- * asked; a visitor granted MAINTENANCE_ACCESS (Base\Auth\Policy\Maintenance) goes on; anyone else is signed
+ * maintenance: an editor or an administrator is told so and goes on - the switch is on the settings page of the
+ * back office, and who turned it on must be able to turn it off; the maintenance page itself is served as it is,
+ * nothing else asked; a visitor granted MAINTENANCE_ACCESS (Base\Auth\Policy\Maintenance) goes on; anyone else is signed
  * out and sent to the maintenance page (`base.site.maintenance.redirect_on_deny`, `security_maintenance` by
  * default), the profiler off. Once it is over, the maintenance page sends to the site's index.
  */
@@ -30,7 +31,7 @@ final class MaintenancePage
         if (!$this->maintenance->isUnderMaintenance()) {
             return null !== $this->index && $route === $page->name() ? Decision::redirect($this->index) : Decision::continue();
         }
-        if ($granted('ROLE_EDITOR')) {
+        if ($granted('ROLE_EDITOR') || $granted('ROLE_ADMIN')) {
             return Decision::continue()->withNotice('maintenance.banner', [], 'warning');
         }
         if ($route === $page->name()) {

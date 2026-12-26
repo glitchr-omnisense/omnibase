@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),
+  the switch is on the settings page an administrator opens: once ticked and saved, they were signed out like any
+  visitor, `/rescue` signed them in for one page, and the box could only be cleared in the database. An administrator
+  (`ROLE_ADMIN`, and what contains it) now goes on with the banner, as an editor does (`MaintenancePage`).
+
 - Enter in a textarea or in an editable element makes a new line. In the forms whose fields `form.js` binds, it was
   taken as in a line of text: the form was submitted, or the focus moved to another field and the rest was written
   there. Nothing changes for the other fields. `form-defer` rebuilt; `tests/js/forms.test.mjs`.

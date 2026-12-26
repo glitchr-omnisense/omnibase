@@ -282,6 +282,17 @@ return [
         ],
       ],
     ],
+    'an administrator' => [
+      'kind' => 'continue',
+      'notices' => [
+        0 => [
+          0 => 'maintenance.banner',
+          1 => [
+          ],
+          2 => 'warning',
+        ],
+      ],
+    ],
     'its page' => [
       'kind' => 'continue',
       'final' => true,

@@ -216,6 +216,7 @@ $result['maintenance'] = [
     'over, elsewhere' => (new MaintenancePage($maintenance(false), null, 'app_index'))->decide($page('blog'), $granted([]))->toArray(),
     'over, its page' => (new MaintenancePage($maintenance(false), null, 'app_index'))->decide($page('security_maintenance'), $granted([]))->toArray(),
     'an editor' => (new MaintenancePage($maintenance(true)))->decide($page('blog'), $granted(['ROLE_EDITOR']))->toArray(),
+    'an administrator' => (new MaintenancePage($maintenance(true)))->decide($page('admin_x', ['admin']), $granted(['ROLE_ADMIN']))->toArray(),
     'its page' => (new MaintenancePage($maintenance(true)))->decide($page('security_maintenance'), $granted([]))->toArray(),
     'granted' => (new MaintenancePage($maintenance(true)))->decide($page('blog'), $granted(['MAINTENANCE_ACCESS']))->toArray(),
     'denied' => (new MaintenancePage($maintenance(true), 'app_closed'))->decide($page('blog'), $granted([]))->toArray(),
