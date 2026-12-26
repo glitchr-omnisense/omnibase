@@ -1,4 +1,4 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
     function trim (s, c) {
         if (c === "]") c = "\\]";
@@ -195,7 +195,7 @@ window.addEventListener("load.form_type", function () {
                 }]) && r(t.prototype, n), i && r(t, i), e
             }();
 
-            document.querySelectorAll("[data-slug-target]").forEach((function (e) {
+            (event.detail?.added ?? document).querySelectorAll("[data-slug-target]").forEach((function (e) {
 
                 // "load.form_type" is dispatched globally on every lazy load
                 // (a collection's "load more" elsewhere on the page, ...),

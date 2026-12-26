@@ -457,9 +457,9 @@ window.addEventListener("restore.form_type", function (event) {
     event.preventDefault();
 });
 
-window.addEventListener("load.form_type", function (el) {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-editor-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-editor-field]").forEach((function (el) {
 
         var id    = el.getAttribute("data-editor-field");
 

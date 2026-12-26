@@ -92,7 +92,7 @@
         }
     }
 
-    function scan() { document.querySelectorAll('[data-code-field]').forEach(setup); }
+    function scan(event) { (event?.detail?.added ?? document).querySelectorAll('[data-code-field]').forEach(setup); }
     window.addEventListener('load.form_type', scan);
     window.addEventListener('load', scan);
     if (document.readyState !== 'loading') scan(); else document.addEventListener('DOMContentLoaded', scan);

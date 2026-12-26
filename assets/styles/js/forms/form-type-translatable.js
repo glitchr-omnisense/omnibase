@@ -1,12 +1,12 @@
 
 import Tab from 'bootstrap/js/dist/tab';
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
     const isEmpty = (value) => value == undefined || !value.trim().length;
     var submitButtons = document.querySelectorAll('button[type="submit"]');
 
-    var forms = $(document.querySelectorAll("form .form-translatable .nav-tabs")).closest("form");
+    var forms = $((event.detail?.added ?? document).querySelectorAll("form .form-translatable .nav-tabs")).closest("form");
         forms.each(function (e) {
 
             var form = this;

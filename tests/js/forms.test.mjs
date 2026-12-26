@@ -1,7 +1,8 @@
 // node --test "tests/js/*.test.mjs"   (needs jsdom)
 //
 // The forms' scripts as a site serves them (public/, what entrypoints.json names):
-// Enter where several lines are written.
+// Enter where several lines are written, and what a collection initialises when an
+// element is added to it.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -61,4 +62,44 @@ test('Enter makes a new line in a form of several buttons too', () => {
         </form>`, 'form-defer');
 
     assert.equal(enter(window, document.getElementById('excerpt')), true);
+});
+
+const price = (id, value) => `<div><input id="${id}" value="${value}" data-currency-field="${id}-currency" data-scale-field="2"></div>`;
+const list = (id) => `
+    <div>
+        <select id="${id}"><option value="draft">Draft</option><option value="published">Published</option></select>
+        <span id="${id}-holder" data-select2-field="${id}" data-select2-options='{"selected": ["draft"], "data": []}'></span>
+    </div>`;
+
+test('an element added to a collection is initialised alone: what was typed and chosen elsewhere stays', () => {
+    const element = `<div class="form-group"><div class="form-collection-item">${price('line___name___price', '7,00')}${list('line___name___state')}</div></div>`;
+    const { window, document } = page(`
+        <form>
+            ${price('price', '12,00')}
+            ${list('state')}
+            <div class="form-collection" data-collection-field data-num-items="0" data-form-type-name-placeholder="__name__">
+                <div class="empty collection-empty"></div>
+                <button type="button" class="form-collection-add-button">Add</button>
+            </div>
+        </form>`, 'form-defer', 'form-defer.select2');
+    document.querySelector('[data-collection-field]').dataset.prototype = element;
+
+    const typed = document.getElementById('price');
+    const chosen = document.getElementById('state');
+    assert.equal(chosen.value, 'draft', 'the list starts from what the server rendered');
+    typed.value = '1 234,50';
+    chosen.value = 'published';
+
+    document.querySelector('.form-collection-add-button').click();
+
+    assert.equal(chosen.value, 'published');
+    assert.equal(typed.value, '1 234,50');
+    assert.ok(document.getElementById('line_0_state').classList.contains('select2-hidden-accessible'), 'the new element has its list');
+    assert.equal(document.querySelectorAll('.select2-container').length, 2, 'one list each');
+
+    // A second element leaves the first one as it was filled in.
+    document.getElementById('line_0_state').value = 'published';
+    document.querySelector('.form-collection-add-button').click();
+    assert.equal(document.getElementById('line_0_state').value, 'published');
+    assert.ok(document.getElementById('line_1_state').classList.contains('select2-hidden-accessible'));
 });

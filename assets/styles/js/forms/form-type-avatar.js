@@ -1,6 +1,6 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    $("[data-avatar-field]").each(function () {
+    $((event.detail?.added ?? document).querySelectorAll("[data-avatar-field]")).each(function () {
 
         var el = this;
         var id = el.getAttribute("data-avatar-field");

@@ -1,6 +1,6 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-quadrant-field]").forEach((function (e) {
+    (event.detail?.added ?? document).querySelectorAll("[data-quadrant-field]").forEach((function (e) {
 
         var id    = $(e).data("quadrant-field");
         var value = $(e).val();

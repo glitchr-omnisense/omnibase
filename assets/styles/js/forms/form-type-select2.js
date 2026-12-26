@@ -39,9 +39,9 @@ function releaseScrollLock() {
 }
 window.addEventListener('transparent:beforeunload', releaseScrollLock);
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-select2-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-select2-field]").forEach((function (el) {
 
         var term = "";
         var page = "1.0";

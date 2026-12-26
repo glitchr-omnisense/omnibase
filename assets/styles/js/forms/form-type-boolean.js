@@ -1,6 +1,6 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-boolean-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-boolean-field]").forEach((function (el) {
 
         var id = el.getAttribute("data-boolean-field");
         var onCheck        = el.getAttribute("data-boolean-confirmation-check") ?? false;

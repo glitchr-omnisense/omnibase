@@ -4,9 +4,9 @@ import Dropzone from 'dropzone';
 if (typeof Dropzone !== 'undefined')
     Dropzone.autoDiscover = false;
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-file-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-file-field]").forEach((function (el) {
 
         var id       = el.getAttribute("data-file-field");
 

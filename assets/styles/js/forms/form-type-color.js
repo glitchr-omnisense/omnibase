@@ -9,9 +9,9 @@ import '@simonwep/pickr/dist/themes/nano.min.css';      // 'nano' theme
 // Modern or es5 bundle (pay attention to the note below!)
 import Pickr from '@simonwep/pickr';
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-color-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-color-field]").forEach((function (el) {
 
         // "load.form_type" is dispatched globally on every lazy load (a
         // collection's "load more" elsewhere on the page, ...), and this

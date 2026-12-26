@@ -8,9 +8,9 @@ import Quill from 'quill';
  
 export default Quill;
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-wysiwyg-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-wysiwyg-field]").forEach((function (el) {
 
         var id = el.getAttribute("data-wysiwyg-field");
 

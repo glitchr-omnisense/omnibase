@@ -117,7 +117,10 @@ window.addEventListener("load.collection_type", function () {
 
             $(u).collapse("show");
 
-            dispatchEvent(new Event("load.form_type"));
+            // The new element's widgets only (detail.added, what each form-type module reads): one already there
+            // starts over from what the server rendered when it is initialised again - a list went back to its
+            // first choice, a price of 1 234,50 to 1,50.
+            dispatchEvent(new CustomEvent("load.form_type", {detail: {added: r.lastElementChild}}));
 
             document.querySelectorAll("button.form-collection-delete-button").forEach(deleteAction);
         });

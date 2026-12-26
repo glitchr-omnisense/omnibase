@@ -159,8 +159,8 @@ function bind(host) {
     });
 }
 
-function bindAll() {
-    document.querySelectorAll("[data-field-history]").forEach(bind);
+function bindAll(event) {
+    (event?.detail?.added ?? document).querySelectorAll("[data-field-history]").forEach(bind);
 }
 
 document.addEventListener("click", function () { closeAll(null); });

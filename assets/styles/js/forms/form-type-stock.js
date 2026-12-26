@@ -1,6 +1,6 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-stock-field]").forEach((function (e) {
+    (event.detail?.added ?? document).querySelectorAll("[data-stock-field]").forEach((function (e) {
 
         var id = $(e).data("stock-field");
         var unlimitedStr = $(e).data("stock-unlimited");

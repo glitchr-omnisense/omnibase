@@ -117,7 +117,7 @@ window.addEventListener("load.array_type", function () {
 
             $(u).collapse("show");
 
-            $(document).trigger("array.item-added");
+            $(document).trigger("array.item-added", [r.lastElementChild]);
 
             document.querySelectorAll("button.form-array-delete-button").forEach(deleteAction);
         });
@@ -129,9 +129,10 @@ window.addEventListener("load.array_type", function () {
     document.querySelectorAll("button.form-array-delete-button").forEach(deleteAction);
 
     $(document).off("array.item-added");
-    $(document).on ("array.item-added", function() {
+    $(document).on ("array.item-added", function(event, item) {
 
-        dispatchEvent(new Event("load.form_type"));
+        // The new item's widgets only, as form-type-collection.js does; every widget when no item is told.
+        dispatchEvent(new CustomEvent("load.form_type", {detail: {added: item}}));
         document.dispatchEvent(new Event("load.array_type"));
     });
 });

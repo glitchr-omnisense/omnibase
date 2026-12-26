@@ -1,7 +1,7 @@
 import Modal from 'bootstrap/js/dist/modal';
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-button-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-button-field]").forEach((function (el) {
 
         var id = el.getAttribute("data-button-field");
 

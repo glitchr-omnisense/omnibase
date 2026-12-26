@@ -36,7 +36,7 @@
         "/bundles/base/form-defer.beb808be.css"
       ],
       "js": [
-        "/bundles/base/form-defer.e46a903a.js"
+        "/bundles/base/form-defer.62988b7c.js"
       ]
     },
     "form-defer.editor": {
@@ -44,12 +44,12 @@
         "/bundles/base/form-defer.editor.f43c0d96.css"
       ],
       "js": [
-        "/bundles/base/form-defer.editor.38e164ca.js"
+        "/bundles/base/form-defer.editor.a217606a.js"
       ]
     },
     "form-defer.array": {
       "js": [
-        "/bundles/base/form-defer.array.41d9bc2e.js"
+        "/bundles/base/form-defer.array.74d1a778.js"
       ]
     },
     "form-defer.datetime": {
@@ -57,7 +57,7 @@
         "/bundles/base/form-defer.datetime.604c58d2.css"
       ],
       "js": [
-        "/bundles/base/form-defer.datetime.f641aa3b.js"
+        "/bundles/base/form-defer.datetime.adc22efb.js"
       ]
     },
     "form-defer.select2": {
@@ -65,7 +65,7 @@
         "/bundles/base/form-defer.select2.67e89554.css"
       ],
       "js": [
-        "/bundles/base/form-defer.select2.c24175ae.js"
+        "/bundles/base/form-defer.select2.25d4a4b4.js"
       ]
     },
     "form-defer.color": {
@@ -73,7 +73,7 @@
         "/bundles/base/form-defer.color.c9742277.css"
       ],
       "js": [
-        "/bundles/base/form-defer.color.13f996bd.js"
+        "/bundles/base/form-defer.color.9b5f16e3.js"
       ]
     },
     "form-defer.code": {
@@ -81,7 +81,7 @@
         "/bundles/base/form-defer.code.30f634a8.css"
       ],
       "js": [
-        "/bundles/base/form-defer.code.6ab0cf98.js"
+        "/bundles/base/form-defer.code.351b4921.js"
       ]
     },
     "form-defer.wysiwyg": {
@@ -89,7 +89,7 @@
         "/bundles/base/form-defer.wysiwyg.c8872d96.css"
       ],
       "js": [
-        "/bundles/base/form-defer.wysiwyg.e76cc8b0.js"
+        "/bundles/base/form-defer.wysiwyg.01977037.js"
       ]
     },
     "form-defer.cropper": {
@@ -97,12 +97,12 @@
         "/bundles/base/form-defer.cropper.31d6cfe0.css"
       ],
       "js": [
-        "/bundles/base/form-defer.cropper.91b50d1c.js"
+        "/bundles/base/form-defer.cropper.4d5055bb.js"
       ]
     },
     "form-defer.emoji": {
       "js": [
-        "/bundles/base/form-defer.emoji.1166fc15.js"
+        "/bundles/base/form-defer.emoji.38b14608.js"
       ]
     },
     "form-defer.dropzone": {
@@ -110,7 +110,7 @@
         "/bundles/base/form-defer.dropzone.063304f6.css"
       ],
       "js": [
-        "/bundles/base/form-defer.dropzone.02adff74.js"
+        "/bundles/base/form-defer.dropzone.e2726e89.js"
       ]
     }
   }

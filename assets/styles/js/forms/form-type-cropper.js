@@ -1,11 +1,11 @@
 
 import Cropper from 'cropperjs';
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
     var cropperSource = {};
 
-    document.querySelectorAll("[data-cropper-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-cropper-field]").forEach((function (el) {
 
         var cropper;
         var cropperOptions = JSON.parse(el.getAttribute("data-cropper") || "");

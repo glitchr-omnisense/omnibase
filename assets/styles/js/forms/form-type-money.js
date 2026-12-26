@@ -1,6 +1,6 @@
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
-    document.querySelectorAll("[data-currency-field]").forEach((function (e) {
+    (event.detail?.added ?? document).querySelectorAll("[data-currency-field]").forEach((function (e) {
 
         var currency = $("#"+$(e).data("currency-field"));
         var input    = $(e);

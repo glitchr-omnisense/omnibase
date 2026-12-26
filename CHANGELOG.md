@@ -6,6 +6,11 @@
   taken as in a line of text: the form was submitted, or the focus moved to another field and the rest was written
   there. Nothing changes for the other fields. `form-defer` rebuilt; `tests/js/forms.test.mjs`.
 
+- An element added to a collection or an array is initialised alone. `load.form_type` started every field of the page
+  over from what the server had rendered: a list went back to its first choice, an amount of 1 234,50 became 1,50. The
+  event now tells the element that was added (`detail.added`) and each `form-type-*.js` reads it; an event that tells
+  none covers the whole page, as before. The form bundles are rebuilt; `tests/js/forms.test.mjs`.
+
 - `HostSettingsFromEnvTest`: a site's `HTTP_REDUCTION` and `HTTP_PORT` are read from `$_ENV`, where symfony/dotenv
   8.1.14 leaves them, and a request header of the same name is not the site's setting (omnibridge/symfony 3.5.1).
 

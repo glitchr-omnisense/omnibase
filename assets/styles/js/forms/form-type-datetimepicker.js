@@ -35,11 +35,11 @@ function __sweepOrphans__() {
 
 window.addEventListener("load", __sweepOrphans__);
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
     __sweepOrphans__();
 
-    document.querySelectorAll("[data-datetimepicker-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-datetimepicker-field]").forEach((function (el) {
 
         // "load.form_type" is dispatched globally on every lazy load (a
         // collection's "load more", form-type-array's own re-dispatch, ...),

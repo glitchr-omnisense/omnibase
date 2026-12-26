@@ -3,7 +3,7 @@ import 'cropperjs/dist/cropper.min.css';
 
 import Modal from 'bootstrap/js/dist/modal';
 
-window.addEventListener("load.form_type", function () {
+window.addEventListener("load.form_type", function (event) {
 
     function formatBytes(bytes, decimals = 2) {
         if (bytes === 0) return '0B';
@@ -17,7 +17,7 @@ window.addEventListener("load.form_type", function () {
         return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + sizes[i];
     }
 
-    document.querySelectorAll("[data-image-field]").forEach((function (el) {
+    (event.detail?.added ?? document).querySelectorAll("[data-image-field]").forEach((function (el) {
 
         // "load.form_type" is dispatched globally on every lazy load (a
         // collection's "load more" elsewhere on the page, form-type-array's
