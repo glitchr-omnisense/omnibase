@@ -1,8 +1,8 @@
 // node --test "tests/js/*.test.mjs"   (needs jsdom)
 //
 // The forms' scripts as a site serves them (public/, what entrypoints.json names):
-// Enter where several lines are written, and what a collection initialises when an
-// element is added to it.
+// Enter where several lines are written and where a field has buttons of its own, and
+// what a collection initialises when an element is added to it.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -62,6 +62,35 @@ test('Enter makes a new line in a form of several buttons too', () => {
         </form>`, 'form-defer');
 
     assert.equal(enter(window, document.getElementById('excerpt')), true);
+});
+
+test('Enter in a line of text leaves the entries of a collection alone', () => {
+    const { window, document } = page(`
+        <form id="quote">
+            <div><input id="title" type="text"></div>
+            <div class="form-collection" data-collection-field data-num-items="0" data-form-type-name-placeholder="__name__"
+                 data-prototype="<div class='form-collection-item'></div>">
+                <div class="empty collection-empty"></div>
+                <button id="add" type="button" class="form-collection-add-button" data-enter-ignore>Add</button>
+            </div>
+        </form>
+        <button id="send" type="submit" form="quote">Send</button>`, 'form-defer');
+
+    assert.equal(enter(window, document.getElementById('title')), true, 'the browser submits the form');
+    assert.equal(document.querySelectorAll('.form-collection-item').length, 0);
+});
+
+test('Enter on a button it ignores elsewhere is that button', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input type="text"><button id="add" type="button" data-enter-ignore>Add</button></div>
+            <div><button id="send" type="submit">Send</button></div>
+        </form>`, 'form-defer');
+    let sent = 0;
+    document.getElementById('send').addEventListener('click', (event) => { event.preventDefault(); sent++; });
+
+    assert.equal(enter(window, document.getElementById('add')), true, 'the browser presses it');
+    assert.equal(sent, 0);
 });
 
 const price = (id, value) => `<div><input id="${id}" value="${value}" data-currency-field="${id}-currency" data-scale-field="2"></div>`;

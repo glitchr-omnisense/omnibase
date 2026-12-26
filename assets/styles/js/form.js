@@ -34,6 +34,9 @@ window.addEventListener('load', function(event) {
         // half a message, or its refusal moved the reader to another field).
         if($(event.target).is("textarea") || event.target.isContentEditable) return;
 
+        // On such a button itself, Enter is that button.
+        if($(event.target).is("button[data-enter-ignore]")) return;
+
         if(event.key === 'Enter') {
 
             var form = $(this).closest("form");

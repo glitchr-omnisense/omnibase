@@ -11,6 +11,11 @@
   event now tells the element that was added (`detail.added`) and each `form-type-*.js` reads it; an event that tells
   none covers the whole page, as before. The form bundles are rebuilt; `tests/js/forms.test.mjs`.
 
+- Enter in a line of text no longer adds an entry to the collection of the form. `form.js` presses the only button it
+  finds in a form whose submit button is elsewhere on the page, and that was "Add an item". The buttons a collection
+  and an array print carry `data-enter-ignore`, and Enter on a button that carries it is that button. `form-defer`
+  rebuilt; `EntriesRenderTest`, `tests/js/forms.test.mjs`.
+
 - `HostSettingsFromEnvTest`: a site's `HTTP_REDUCTION` and `HTTP_PORT` are read from `$_ENV`, where symfony/dotenv
   8.1.14 leaves them, and a request header of the same name is not the site's setting (omnibridge/symfony 3.5.1).
 
