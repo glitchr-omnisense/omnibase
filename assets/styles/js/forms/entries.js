@@ -18,3 +18,12 @@ export function append(entries, html) {
         return added.flatMap(function (e) { return (e.matches(selector) ? [e] : []).concat(Array.from(e.querySelectorAll(selector))); });
     }};
 }
+
+/**
+ * Bootstrap gives its collapse to one jQuery, the page's (window.jQuery): a bundle that has its own copy goes without
+ * the animation - calling it there threw, and what followed was never done.
+ */
+export function collapse(elements, action) {
+
+    if ($.fn.collapse) $(elements).collapse(action);
+}

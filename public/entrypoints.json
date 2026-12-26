@@ -36,7 +36,7 @@
         "/bundles/base/form-defer.beb808be.css"
       ],
       "js": [
-        "/bundles/base/form-defer.a905d66e.js"
+        "/bundles/base/form-defer.630edede.js"
       ]
     },
     "form-defer.editor": {
@@ -49,7 +49,7 @@
     },
     "form-defer.array": {
       "js": [
-        "/bundles/base/form-defer.array.6b8e5135.js"
+        "/bundles/base/form-defer.array.c23d1d54.js"
       ]
     },
     "form-defer.datetime": {

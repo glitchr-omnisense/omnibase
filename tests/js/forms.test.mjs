@@ -164,3 +164,35 @@ test('a field that is the whole entry is initialised', () => {
     assert.equal(document.getElementById('secret_1_plain').type, 'text', 'the eye shows what is typed');
     assert.equal(document.getElementById('secret_1_plain').validationMessage, 'Too short');
 });
+
+test('an entry is added to an array, and deleted from it', async () => {
+    const item = `<div class="accordion form-array-item"><h2 class="accordion-header">
+        <div class="accordion-button collapsed"><input id="size___name__" data-number-field="size___name__" data-number-up="1" data-number-down="1"></div>
+        <button type="button" class="form-array-delete-button">Delete</button></h2></div>`;
+    const { window, document, errors, add } = entries('array', item, 'form-defer.array');
+
+    add();
+    add();
+    assert.equal(document.querySelectorAll('.form-array-item').length, 2);
+
+    document.querySelector('.form-array-delete-button').click();
+    await new Promise((resolve) => window.setTimeout(resolve, 600));
+
+    assert.deepEqual(errors, []);
+    assert.deepEqual([...document.querySelectorAll('.form-array-item input')].map((input) => input.id), ['size_1']);
+});
+
+test('an entry of several elements is initialised whole', () => {
+    const { document, errors, add } = entries('array', `
+        <div class="form-array-item"></div>
+        ${price('line___name___price', '7,00')}${list('line___name___state')}
+        <button type="button" class="form-array-delete-button">Delete</button>`, 'form-defer.array', 'form-defer.select2');
+
+    add();
+    add();
+
+    assert.deepEqual(errors, []);
+    assert.ok(document.getElementById('line_0_state').classList.contains('select2-hidden-accessible'));
+    assert.ok(document.getElementById('line_1_state').classList.contains('select2-hidden-accessible'));
+    assert.equal(document.querySelectorAll('.select2-container').length, 2, 'one list each');
+});

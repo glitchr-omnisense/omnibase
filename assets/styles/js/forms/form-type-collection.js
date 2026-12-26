@@ -3,7 +3,7 @@
 // NB: Collapse must be loaded in app.js for every layout
 // ISSUE WITH COLLAPSE.... Not closing when an other istance of collapse has been started
 import Collapse from 'bootstrap/js/dist/collapse';
-import { append } from './entries.js';
+import { append, collapse } from './entries.js';
 
 window.addEventListener("load.collection_type", function () {
 
@@ -40,7 +40,7 @@ window.addEventListener("load.collection_type", function () {
 
             var invalidRequired = $(':required:invalid', form);
             if (invalidRequired.length)
-                $(invalidRequired[0].closest(".accordion-collapse")).collapse("show");
+                collapse(invalidRequired[0].closest(".accordion-collapse"), "show");
         });
     }
 
@@ -80,7 +80,7 @@ window.addEventListener("load.collection_type", function () {
                 else $(this).find(".accordion-button").trigger("click");
             });
 
-            $(o).find(f).collapse("hide");
+            collapse($(o).find(f), "hide");
         }));
     };
 
@@ -116,7 +116,7 @@ window.addEventListener("load.collection_type", function () {
             $(u).find(".accordion-collapse").addClass("show")
             $(o).addClass("processed");
 
-            $(u).collapse("show");
+            collapse(u, "show");
 
             // The new element's widgets only (detail.added, what each form-type module reads): one already there
             // starts over from what the server rendered when it is initialised again - a list went back to its

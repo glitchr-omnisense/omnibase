@@ -1156,7 +1156,9 @@
         <div class="accordion form-array-item">
             <div class="accordion-item">
                 <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" tabindex="-1" type="button" data-enter-ignore data-bs-toggle="collapse" data-bs-target="#{{ id }}-collapse">
+                    {#- Not a button: the field's own buttons (a number's arrows, a file's, a slug's) would close it, and
+                        the rest of the entry, the button that deletes it first, would land outside. #}
+                    <div class="accordion-button collapsed">
                         <i class="fa-solid fa-fw fa-chevron-right form-array-item-collapse-marker"></i>
 
                         {% if  form_parent(form).vars.associative %}
@@ -1167,7 +1169,7 @@
                         {% endif %}
 
                         {{ form_widget(form, {attr:attr}) }}
-                    </button>
+                    </div>
 
                     {% if allows_deleting_items %}
                         {{ delete_item_button }}

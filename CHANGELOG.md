@@ -13,6 +13,12 @@
   a password that is the whole entry as well as an entry of several elements. The form bundles are rebuilt;
   `tests/js/forms.test.mjs`.
 
+- An array adds and deletes its entries. "Add an item" called jQuery's `collapse`, which the array's bundle has not:
+  the entry appeared, its fields were not started and its delete button did nothing. And an entry whose field has
+  buttons of its own (a number, a stock, a switch, a date, a file, an image, a slug) came apart in the page, its delete
+  button outside of it: the entry's header was a button around the field, it is an element now, of the same class
+  (`accordion-button`). `form-defer` and `form-defer.array` rebuilt; `EntriesRenderTest`, `tests/js/forms.test.mjs`.
+
 - Enter in a line of text no longer adds an entry to the collection of the form. `form.js` presses the only button it
   finds in a form whose submit button is elsewhere on the page, and that was "Add an item". The buttons a collection
   and an array print carry `data-enter-ignore`, and Enter on a button that carries it is that button. `form-defer`

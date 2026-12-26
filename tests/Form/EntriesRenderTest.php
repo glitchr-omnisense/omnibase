@@ -17,8 +17,9 @@ use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 /**
- * A collection and an array as a browser reads them: the widget's own buttons are not what Enter presses in a line of
- * text (form.js, data-enter-ignore).
+ * The entries of a collection and of an array as a browser reads them: the widget's own buttons are not what Enter
+ * presses in a line of text (form.js, data-enter-ignore), and an entry holds the whole of its field and the button
+ * that deletes it.
  */
 class EntriesRenderTest extends KernelTestCase
 {
@@ -51,6 +52,21 @@ class EntriesRenderTest extends KernelTestCase
         foreach (null === $value ? [$added] : [$added, $page] as $where) {
             $this->assertNotNull($where->querySelector(".form-$kind-delete-button[data-enter-ignore]"));
             $this->assertNull($where->querySelector('button.accordion-button:not([data-enter-ignore])'));
+        }
+    }
+
+    /**
+     * @dataProvider lists
+     */
+    #[DataProvider('lists')]
+    public function testAnEntryIsOneElementWithTheButtonThatDeletesIt(string $list, string $entry, mixed $value): void
+    {
+        [$kind, $page, $added] = $this->read($list, $entry, $value);
+
+        $this->assertSame(1, $added->body->childElementCount);
+        foreach (null === $value ? [$added] : [$added, $page] as $where) {
+            $this->assertSame(1, $where->querySelectorAll(".form-$kind-delete-button")->length);
+            $this->assertNotNull($where->querySelector(".form-$kind-item .form-$kind-delete-button"));
         }
     }
 
