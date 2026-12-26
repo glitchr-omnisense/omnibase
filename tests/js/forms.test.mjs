@@ -196,3 +196,25 @@ test('an entry of several elements is initialised whole', () => {
     assert.ok(document.getElementById('line_1_state').classList.contains('select2-hidden-accessible'));
     assert.equal(document.querySelectorAll('.select2-container').length, 2, 'one list each');
 });
+
+test('the preview of an entry added is shown, then that of the photo chosen', () => {
+    const { window, document, errors, add } = entries('collection', `
+        <div class="form-collection-item"><div data-image-field="photo___name__" data-image-thumbnail="/none.svg">
+            <figure><img id="photo___name___thumbnail" data-src="/none.svg"><figcaption id="photo___name___figcaption"></figcaption></figure>
+            <input id="photo___name___file" type="hidden"><input id="photo___name___raw" type="file">
+        </div></div>`, 'form-defer.dropzone');
+    window.URL.createObjectURL = () => 'blob:chosen';
+
+    add();
+    const preview = document.getElementById('photo_0_thumbnail');
+    assert.equal(preview.getAttribute('src'), '/none.svg');
+    assert.ok(preview.classList.contains('loaded'), 'an image that is not is hidden');
+
+    const raw = document.getElementById('photo_0_raw');
+    Object.defineProperties(raw, { value: { value: 'C:\\fakepath\\a.jpg' }, files: { value: [{}] } });
+    raw.dispatchEvent(new window.Event('change', { bubbles: true }));
+
+    assert.deepEqual(errors, []);
+    assert.equal(preview.getAttribute('src'), 'blob:chosen');
+    assert.ok(preview.classList.contains('loaded'));
+});

@@ -42,6 +42,19 @@ window.addEventListener("load.form_type", function (event) {
         var maxSizeFeedback = el.getAttribute("data-image-maxsize[feedback]");
         var uploadFailed    = el.getAttribute("data-image-uploadFailed");
 
+        // The page's lazy loading looks for its images once, when the page loads, and an image it has not marked
+        // "loaded" stays hidden: the preview of an entry added since is shown from here.
+        function show(src) {
+
+            var image = $('#'+id+'_thumbnail')[0];
+            if (!image) return;
+
+            image.src = src;
+            image.classList.add("loaded");
+        }
+
+        if (event.detail?.added) show($('#'+id+'_thumbnail').data("src"));
+
         var modal          = $(el).data("image-modal") || {};
         $('#'+id+'_modal').modal(modal);
 
@@ -109,7 +122,7 @@ window.addEventListener("load.form_type", function (event) {
 
                                 $('#'+id+'_modal').modal('hide');
 
-                                $('#'+id+'_thumbnail')[0].src = canvas.toDataURL(mimeType);
+                                show(canvas.toDataURL(mimeType));
                                 $('#'+id+'_file').val(file.uuid).trigger('change');
                                 $('#'+id+'_raw').val("");
 
@@ -119,7 +132,7 @@ window.addEventListener("load.form_type", function (event) {
 
                             error: function () {
 
-                                $('#'+id+'_thumbnail')[0].src = thumbnail;
+                                show(thumbnail);
                                 $('#'+id+'_modal_feedback').html(uploadFailed);
                                 $('#'+id+'_modalClose').removeAttr("disabled");
                                 $('#'+id+'_modalSave').removeAttr("disabled");
@@ -135,7 +148,7 @@ window.addEventListener("load.form_type", function (event) {
             });
 
             $('#'+id+'_deleteBtn').on('click.image', function() {
-                $('#'+id+'_thumbnail')[0].src = thumbnail;
+                show(thumbnail);
                 $('#'+id+'_raw').val('');
                 $('#'+id+'_raw').change();
             });
@@ -167,13 +180,13 @@ window.addEventListener("load.form_type", function (event) {
                 if( $('#'+id+'_raw').val() !== '') {
 
                     $('#'+id+'_figcaption').css('display', 'none');
-                    $('#'+id+'_thumbnail')[0].src = URL.createObjectURL(e.target.files[0]);
+                    show(URL.createObjectURL(e.target.files[0]));
 
                 } else {
 
                     $('#'+id+'_file').val('');
                     $('#'+id+'_figcaption').css('display', 'flex');
-                    $('#'+id+'_thumbnail')[0].src = thumbnail;
+                    show(thumbnail);
                 }
             });
         }
@@ -186,7 +199,7 @@ window.addEventListener("load.form_type", function (event) {
         });
 
         $('#'+id+'_deleteBtn').on('click.image', function() {
-            $('#'+id+'_thumbnail')[0].src = thumbnail;
+            show(thumbnail);
             $('#'+id+'_raw').trigger("change");
         });
     }));

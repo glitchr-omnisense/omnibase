@@ -19,6 +19,10 @@
   button outside of it: the entry's header was a button around the field, it is an element now, of the same class
   (`accordion-button`). `form-defer` and `form-defer.array` rebuilt; `EntriesRenderTest`, `tests/js/forms.test.mjs`.
 
+- The preview of an image in an entry added to a collection is shown, and that of the photo chosen for it. It waited
+  for the page's lazy loading, which looks for its images once, when the page loads, and stayed hidden.
+  `form-defer.dropzone` rebuilt; `tests/js/forms.test.mjs`.
+
 - Enter in a line of text no longer adds an entry to the collection of the form. `form.js` presses the only button it
   finds in a form whose submit button is elsewhere on the page, and that was "Add an item". The buttons a collection
   and an array print carry `data-enter-ignore`, and Enter on a button that carries it is that button. `form-defer`
