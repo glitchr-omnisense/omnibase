@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 7.5.2
 
 - Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),
   the switch is on the settings page an administrator opens: once ticked and saved, they were signed out like any
