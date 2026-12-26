@@ -9,7 +9,9 @@
 - An element added to a collection or an array is initialised alone. `load.form_type` started every field of the page
   over from what the server had rendered: a list went back to its first choice, an amount of 1 234,50 became 1,50. The
   event now tells the element that was added (`detail.added`) and each `form-type-*.js` reads it; an event that tells
-  none covers the whole page, as before. The form bundles are rebuilt; `tests/js/forms.test.mjs`.
+  none covers the whole page, as before: `detail.added.querySelectorAll()` finds the new elements and what they hold,
+  a password that is the whole entry as well as an entry of several elements. The form bundles are rebuilt;
+  `tests/js/forms.test.mjs`.
 
 - Enter in a line of text no longer adds an entry to the collection of the form. `form.js` presses the only button it
   finds in a form whose submit button is elsewhere on the page, and that was "Add an item". The buttons a collection

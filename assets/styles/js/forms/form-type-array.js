@@ -3,6 +3,7 @@
 // NB: Collapse must be loaded in app.js for every layout
 // ISSUE WITH COLLAPSE.... Not closing when an other istance of collapse has been started
 import Collapse from 'bootstrap/js/dist/collapse';
+import { append } from './entries.js';
 
 window.addEventListener("load.array_type", function () {
 
@@ -105,7 +106,7 @@ window.addEventListener("load.array_type", function () {
             var d = ".form-array-items";
             var r = o.querySelector(d);
 
-            r.insertAdjacentHTML("beforeend", s);
+            var added = append(r, s);
 
             updateCollectionItemCssClasses(o);
             var m = r.querySelectorAll(".form-array-item"),
@@ -117,7 +118,7 @@ window.addEventListener("load.array_type", function () {
 
             $(u).collapse("show");
 
-            $(document).trigger("array.item-added", [r.lastElementChild]);
+            $(document).trigger("array.item-added", [added]);
 
             document.querySelectorAll("button.form-array-delete-button").forEach(deleteAction);
         });

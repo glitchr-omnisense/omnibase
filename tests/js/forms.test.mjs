@@ -2,7 +2,7 @@
 //
 // The forms' scripts as a site serves them (public/, what entrypoints.json names):
 // Enter where several lines are written and where a field has buttons of its own, and
-// what a collection initialises when an element is added to it.
+// what a collection and an array initialise when an element is added to them.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -131,4 +131,36 @@ test('an element added to a collection is initialised alone: what was typed and 
     document.querySelector('.form-collection-add-button').click();
     assert.equal(document.getElementById('line_0_state').value, 'published');
     assert.ok(document.getElementById('line_1_state').classList.contains('select2-hidden-accessible'));
+});
+
+/** The field of a collection or an array (`kind`) that adds that entry; what goes wrong on the page is kept. */
+function entries(kind, entry, ...bundles) {
+    const { window, document } = page(`
+        <form>
+            <div class="form-${kind}" data-${kind}-field data-num-items="0" data-form-type-name-placeholder="__name__" data-empty-${kind}="<div class='empty ${kind}-empty'></div>">
+                <div class="empty ${kind}-empty"></div>
+                <button type="button" class="form-${kind}-add-button">Add</button>
+            </div>
+        </form>`, 'form-defer', ...bundles);
+    document.querySelector(`[data-${kind}-field]`).dataset.prototype = entry;
+    const errors = [];
+    window.addEventListener('error', (event) => { event.preventDefault(); errors.push(event.message); });
+
+    return { window, document, errors, add: () => document.querySelector(`.form-${kind}-add-button`).click() };
+}
+
+test('a field that is the whole entry is initialised', () => {
+    const { document, errors, add } = entries('collection', `
+        <div data-password-field="secret___name__" data-password-minlength="8" data-password-minlength[feedback]="Too short">
+            <input id="secret___name___plain" type="password"><i id="secret___name___revealer"></i>
+        </div>`);
+
+    add();
+    add();
+    document.getElementById('secret_1_revealer').click();
+
+    assert.deepEqual(errors, []);
+    assert.equal(document.getElementById('secret_0_plain').type, 'password');
+    assert.equal(document.getElementById('secret_1_plain').type, 'text', 'the eye shows what is typed');
+    assert.equal(document.getElementById('secret_1_plain').validationMessage, 'Too short');
 });

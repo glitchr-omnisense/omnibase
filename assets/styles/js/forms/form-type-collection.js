@@ -3,6 +3,7 @@
 // NB: Collapse must be loaded in app.js for every layout
 // ISSUE WITH COLLAPSE.... Not closing when an other istance of collapse has been started
 import Collapse from 'bootstrap/js/dist/collapse';
+import { append } from './entries.js';
 
 window.addEventListener("load.collection_type", function () {
 
@@ -105,7 +106,7 @@ window.addEventListener("load.collection_type", function () {
             var d = ".form-collection-items";
             var r = o.querySelector(d);
 
-            r.insertAdjacentHTML("beforeend", s);
+            var added = append(r, s);
 
             updateCollectionItemCssClasses(o);
             var m = r.querySelectorAll(".form-collection-item"),
@@ -120,7 +121,7 @@ window.addEventListener("load.collection_type", function () {
             // The new element's widgets only (detail.added, what each form-type module reads): one already there
             // starts over from what the server rendered when it is initialised again - a list went back to its
             // first choice, a price of 1 234,50 to 1,50.
-            dispatchEvent(new CustomEvent("load.form_type", {detail: {added: r.lastElementChild}}));
+            dispatchEvent(new CustomEvent("load.form_type", {detail: {added: added}}));
 
             document.querySelectorAll("button.form-collection-delete-button").forEach(deleteAction);
         });
