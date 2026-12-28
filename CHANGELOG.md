@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.5.3
+
+- Enter on a button is that button. In a form of two buttons, `form.js` pressed the one beside it: "Refuse" with the
+  focus on "Accept", "Pay later" on "Pay"; only the clicks, the taps and the space bar were right. The browser now
+  presses the button that has the focus, whatever it is (`button`, `input` of type submit, image, button, reset). And
+  Enter in a line of text no longer presses a button of another form printed inside this one (`form="..."`). Elsewhere
+  in a line of text nothing changes: the button beside it, else the only one of the form. `form-defer` rebuilt;
+  `tests/js/forms.test.mjs`.
+
 ## 7.5.2
 
 - Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),

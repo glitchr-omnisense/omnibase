@@ -93,6 +93,95 @@ test('Enter on a button it ignores elsewhere is that button', () => {
     assert.equal(sent, 0);
 });
 
+/** The buttons of that page, by id, that a click reached; none of them sends anything. */
+function presses(document) {
+    const pressed = [];
+    document.addEventListener('click', (event) => { event.preventDefault(); pressed.push(event.target.id); });
+
+    return pressed;
+}
+
+test('Enter on a button that sends the form is that button, not its neighbour', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input id="word" type="text"></div>
+            <div><button id="accept" type="submit" value="accept">Accept</button><button id="refuse" type="submit" value="refuse">Refuse</button></div>
+        </form>
+        <form>
+            <div><button id="pay">Pay</button><button id="later" hidden>Pay later</button></div>
+        </form>
+        <form>
+            <div><input id="yes" type="submit" value="Yes"><input id="no" type="submit" value="No"></div>
+            <div><input id="map" type="image" alt="Map"><input id="blank" type="reset" value="Blank"></div>
+        </form>`, 'form-defer');
+    const pressed = presses(document);
+
+    for (const id of ['accept', 'refuse', 'pay', 'yes', 'no', 'map', 'blank']) {
+        assert.equal(enter(window, document.getElementById(id)), true, `the browser presses #${id}`);
+    }
+    assert.deepEqual(pressed, []);
+});
+
+test('Enter on a button beside the one that sends the form is that button', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input id="search" type="text"><button id="clear" type="button">Clear</button></div>
+            <div><button id="up" type="button">Up</button><button id="send" type="submit">Send</button></div>
+        </form>
+        <form id="lone">
+            <div><button id="only" type="submit">Send</button><a id="back" class="btn" role="button" href="#">Back</a></div>
+        </form>`, 'form-defer');
+    const pressed = presses(document);
+
+    for (const id of ['clear', 'up', 'send', 'only', 'back']) {
+        assert.equal(enter(window, document.getElementById(id)), true, `the browser presses #${id}`);
+    }
+    assert.deepEqual(pressed, []);
+});
+
+test('Enter in a line of text presses no button of another form', () => {
+    const { window, document } = page(`
+        <form id="article">
+            <div><input id="title" type="text"><button id="delete" type="submit" form="deletion">Delete</button></div>
+            <div><input id="reason" type="text" form="deletion"></div>
+            <div><button id="save" type="submit">Save</button></div>
+        </form>
+        <form id="deletion"></form>`, 'form-defer');
+    const pressed = presses(document);
+
+    assert.equal(enter(window, document.getElementById('delete')), true, 'on the button itself, the browser presses it');
+    assert.deepEqual(pressed, []);
+
+    assert.equal(enter(window, document.getElementById('title')), false);
+    assert.deepEqual(pressed, ['save']);
+
+    assert.equal(enter(window, document.getElementById('reason')), true, 'the browser sends the form it belongs to');
+    assert.deepEqual(pressed, ['save']);
+});
+
+test('Enter in a line of text keeps to the button beside it, and to none when two may do', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input id="word" type="text"><button id="search" type="submit">Search</button></div>
+            <div><button id="reset" type="submit">Reset</button></div>
+        </form>
+        <form>
+            <div><input id="name" type="text"></div>
+            <div><button id="accept" type="submit">Accept</button><button id="refuse" type="submit">Refuse</button></div>
+        </form>
+        <form>
+            <div><input id="code" type="text"><button id="closed" type="submit" disabled>Send</button></div>
+        </form>`, 'form-defer');
+    const pressed = presses(document);
+
+    assert.equal(enter(window, document.getElementById('word')), false);
+    assert.deepEqual(pressed, ['search']);
+
+    assert.equal(enter(window, document.getElementById('name')), false, 'two buttons, none said: nothing is sent');
+    assert.equal(enter(window, document.getElementById('code')), false, 'nothing is sent while the button is disabled');
+    assert.deepEqual(pressed, ['search']);
+});
+
 const price = (id, value) => `<div><input id="${id}" value="${value}" data-currency-field="${id}-currency" data-scale-field="2"></div>`;
 const list = (id) => `
     <div>

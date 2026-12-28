@@ -34,34 +34,40 @@ window.addEventListener('load', function(event) {
         // half a message, or its refusal moved the reader to another field).
         if($(event.target).is("textarea") || event.target.isContentEditable) return;
 
-        // On such a button itself, Enter is that button.
-        if($(event.target).is("button[data-enter-ignore]")) return;
+        // On a button, Enter is that button: the browser presses it. With one other button beside it, the other was
+        // pressed ("Refuse" for "Accept").
+        if($(event.target).is("button, input[type=submit], input[type=image], input[type=button], input[type=reset]")) return;
 
         if(event.key === 'Enter') {
 
-            var form = $(this).closest("form");
+            var form = this.form ? $(this.form) : $(this).closest("form");
             if(form.length) {
 
+                // Its form's buttons: one printed inside a form may be another's (form="...").
+                var ours = function(buttons) {
+                    return $(buttons).filter(function() { return !this.form || this.form === form[0]; });
+                };
+
                 var button = undefined;
-                if ($(this).find_siblings(SUBMIT).length == 1) {
-                    button = $(this).find_siblings(SUBMIT);
-                } else if ($(this).find_siblings(BUTTON).length == 1) {
-                    button = $(this).find_siblings(BUTTON);
-                } else if ($(this).find_in_siblings(SUBMIT).length == 1) {
-                    button = $(this).find_in_siblings(SUBMIT);
-                } else if ($(this).find_in_siblings(BUTTON).length == 1) {
-                    button = $(this).find_in_siblings(BUTTON);
+                if (ours($(this).find_siblings(SUBMIT)).length == 1) {
+                    button = ours($(this).find_siblings(SUBMIT));
+                } else if (ours($(this).find_siblings(BUTTON)).length == 1) {
+                    button = ours($(this).find_siblings(BUTTON));
+                } else if (ours($(this).find_in_siblings(SUBMIT)).length == 1) {
+                    button = ours($(this).find_in_siblings(SUBMIT));
+                } else if (ours($(this).find_in_siblings(BUTTON)).length == 1) {
+                    button = ours($(this).find_in_siblings(BUTTON));
                 } else if ($(this).closest(SUBMIT).length == 1) {
                     button = $(this).closest(SUBMIT);
                 } else if ($(this).closest(BUTTON).length == 1) {
                     button = $(this).closest(BUTTON);
-                } else if(form.find(SUBMIT).length == 1) {
-                    button = form.find(SUBMIT);
-                } else if(form.find(BUTTON).length == 1) {
-                    button = form.find(BUTTON);
-                } else if(form.find(SUBMIT).length > 1) {
+                } else if(ours(form.find(SUBMIT)).length == 1) {
+                    button = ours(form.find(SUBMIT));
+                } else if(ours(form.find(BUTTON)).length == 1) {
+                    button = ours(form.find(BUTTON));
+                } else if(ours(form.find(SUBMIT)).length > 1) {
                     return false; // Prevent submission form submission due to ambiguity
-                } else if(form.find(BUTTON).length > 1) {
+                } else if(ours(form.find(BUTTON)).length > 1) {
                     return false; // Prevent submission form submission due to ambiguity
                 }
 
