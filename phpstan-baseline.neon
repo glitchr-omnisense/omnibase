@@ -21901,18 +21901,6 @@ parameters:
 			path: src/Validator/Constraints/PasswordValidator.php
 
 		-
-			message: '#^Parameter \#2 \$value of method Symfony\\Component\\Validator\\Violation\\ConstraintViolationBuilderInterface\:\:setParameter\(\) expects string, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Validator/Constraints/PasswordValidator.php
-
-		-
-			message: '#^Parameter \#2 \$value of method Symfony\\Component\\Validator\\Violation\\ConstraintViolationBuilderInterface\:\:setParameter\(\) expects string, int\<0, max\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Validator/Constraints/PasswordValidator.php
-
-		-
 			message: '#^Method Base\\Validator\\Constraints\\StringCaseEntityValidator\:\:validate\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

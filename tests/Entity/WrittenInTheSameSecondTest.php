@@ -118,11 +118,17 @@ final class WrittenInTheSameSecondTest extends KernelTestCase
         self::assertTrue($this->entityManager()->getUnitOfWork()->isScheduledForUpdate($thread));
     }
 
+    /** An application's account may have a name of its own, which is asked for. */
+    private function named(object $user, string $name): void
+    {
+        method_exists($user, 'setUsername') && $user->setUsername($name);
+    }
+
     private function member(string $password): int
     {
         $user = new User();
         $name = 'second'.bin2hex(random_bytes(4));
-        method_exists($user, 'setUsername') && $user->setUsername($name);
+        $this->named($user, $name);
         $user->setEmail($name.'@example.org');
         $user->setPlainPassword($password);
         $user->setRoles(['ROLE_USER']);

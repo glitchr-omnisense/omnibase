@@ -46,11 +46,11 @@ final class ProfileOfAnotherHttpTest extends KernelTestCase
 
     public function testAnAdministratorEditsNoAccountAboveTheirs(): void
     {
-        $admin = $this->createUser(['ROLE_ADMIN']);
+        $admin = $this->person(['ROLE_ADMIN']);
         $above = [
-            'a super-administrator' => $this->createUser(['ROLE_ADMIN', 'ROLE_SUPERADMIN']),
-            'an editor' => $this->createUser(['ROLE_ADMIN', 'ROLE_SUPERADMIN', 'ROLE_EDITOR']),
-            'a member whose group is above' => $this->inAGroup($this->createUser(), ['ROLE_SUPERADMIN']),
+            'a super-administrator' => $this->person(['ROLE_ADMIN', 'ROLE_SUPERADMIN']),
+            'an editor' => $this->person(['ROLE_ADMIN', 'ROLE_SUPERADMIN', 'ROLE_EDITOR']),
+            'a member whose group is above' => $this->inAGroup($this->person(), ['ROLE_SUPERADMIN']),
         ];
         $this->signIn($admin);
 
@@ -72,9 +72,9 @@ final class ProfileOfAnotherHttpTest extends KernelTestCase
 
     public function testAnAdministratorEditsTheOthersAsBefore(): void
     {
-        $admin = $this->createUser(['ROLE_ADMIN']);
-        $member = $this->createUser();
-        $colleague = $this->createUser(['ROLE_ADMIN']);
+        $admin = $this->person(['ROLE_ADMIN']);
+        $member = $this->person();
+        $colleague = $this->person(['ROLE_ADMIN']);
         $this->signIn($admin);
 
         foreach (['a member' => $member, 'another administrator' => $colleague, 'their own' => $admin] as $who => $user) {
@@ -89,10 +89,19 @@ final class ProfileOfAnotherHttpTest extends KernelTestCase
     }
 
     /** @param list<string> $roles */
+    private function person(array $roles = ['ROLE_USER']): User
+    {
+        $user = $this->createUser($roles);
+        self::assertInstanceOf(User::class, $user);
+
+        return $user;
+    }
+
+    /** @param list<string> $roles */
     private function inAGroup(User $user, array $roles): User
     {
         $group = (new Group())->setRoles($roles);
-        method_exists($group, 'setName') && $group->setName('Above');
+        $group->setName('Above');
         $user->addGroup($group);
         $this->entityManager()->persist($group);
         $this->entityManager()->flush();

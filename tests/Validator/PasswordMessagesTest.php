@@ -8,7 +8,11 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 /** A password refused says what is asked, not what was typed: "at least 2 characters" was read for a password of 2, where 8 are needed. */
 final class PasswordMessagesTest extends KernelTestCase
 {
-    /** @dataProvider messages */
+    /**
+     * @param list<string> $messages
+     *
+     * @dataProvider messages
+     */
     public function testARefusedPasswordSaysWhatIsAsked(string $locale, array $messages): void
     {
         self::bootKernel();
