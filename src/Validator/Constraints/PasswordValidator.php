@@ -30,7 +30,7 @@ class PasswordValidator extends ConstraintValidator
         if (strlen($value) < $minLength) {
             $constraint->message = $constraint->messageMinLength;
             $this->buildViolation($constraint, $value)
-                ->setParameter('{0}', strlen($value))
+                ->setParameter('{0}', $minLength)
                 ->addViolation();
         }
 
@@ -57,7 +57,7 @@ class PasswordValidator extends ConstraintValidator
         if ($strength < $minStrength) {
             $constraint->message = $constraint->messageMinStrength;
             $this->buildViolation($constraint, $value)
-                ->setParameter('{0}', $strength)
+                ->setParameter('{0}', $minStrength)
                 ->addViolation();
         }
     }

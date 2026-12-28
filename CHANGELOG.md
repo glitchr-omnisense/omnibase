@@ -26,6 +26,9 @@
   super-administrator. The profile's page prints no link to an editor that refuses. `ProfileOfAnotherHttpTest`,
   `tests/Auth/Account/account-without-framework.php`.
 
+- A password refused says what is asked. The length and the strength of what was typed were in the sentence instead of
+  the ones needed: "at least 2 characters" for a password of 2 where 8 are. `PasswordMessagesTest`.
+
 ## 7.5.2
 
 - Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),
