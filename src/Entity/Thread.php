@@ -608,9 +608,15 @@ class Thread implements TranslatableInterface, IconizeInterface, GraphInterface,
         return $this->updatedAt;
     }
 
+    /** Has the thread written though none of its columns changed: the date is always later than the row's (see User::setPlainPassword()). */
     public function poke(): self
     {
-        $this->updatedAt = new DateTime("now");
+        $now = new DateTime("now");
+        if ($this->updatedAt && $this->updatedAt->getTimestamp() >= $now->getTimestamp()) {
+            $now->setTimestamp($this->updatedAt->getTimestamp() + 1);
+        }
+        $this->updatedAt = $now;
+
         return $this;
     }
 

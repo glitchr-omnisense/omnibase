@@ -514,10 +514,24 @@ class User implements SecurityUser, TwoFactorUser, IconizeInterface, Autocomplet
         return $this->plainPassword;
     }
 
+    /**
+     * The plain password is no column: the date is what makes the account written, and #[Hashify] seal the password.
+     * A date is stored to the second and compared as it is stored (Doctrine ORM 3.8): in the second the account was
+     * written - a sign-in writes it - "now" is no change and the password was lost. The date given is always later than
+     * the row's (#[Timestamp] writes the time of the update); none is given when there is no password.
+     */
     public function setPlainPassword(?string $password): void
     {
         $this->plainPassword = $password;
-        $this->updatedAt = new DateTime("now"); // Plain password is not an ORM variable..
+        if (!$password) {
+            return;
+        }
+
+        $now = new DateTime("now");
+        if ($this->updatedAt && $this->updatedAt->getTimestamp() >= $now->getTimestamp()) {
+            $now->setTimestamp($this->updatedAt->getTimestamp() + 1);
+        }
+        $this->updatedAt = $now;
     }
 
     public function __serialize(): array

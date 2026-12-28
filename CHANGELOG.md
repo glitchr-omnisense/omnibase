@@ -9,6 +9,15 @@
   in a line of text nothing changes: the button beside it, else the only one of the form. `form-defer` rebuilt;
   `tests/js/forms.test.mjs`.
 
+- The password a member chooses is kept. A plain password is no column: `User::setPlainPassword()` moves `updatedAt`, so
+  that the account is written and `#[Hashify]` runs. The date is stored to the second and Doctrine (ORM 3.8) compares it
+  as it is stored: given in the second the account's row was written - a sign-in writes it -, it was no change, nothing
+  was written, and the page said the password had changed. The date is now always later than the row's one, wherever the
+  password comes from (first sign-in, link, profile, back office, sign-up), under any persistence; `#[Timestamp]` still
+  writes the time of the update. And an account given no password (`null` or an empty one) is no longer written for it.
+  `Thread::poke()` had the same defect, and a scheduled thread could miss the run that publishes it.
+  `WrittenInTheSameSecondTest`, `ChosenPasswordHttpTest`.
+
 ## 7.5.2
 
 - Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),
