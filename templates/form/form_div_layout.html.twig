@@ -111,9 +111,14 @@
     {% if errors|length %}
         <div {% with {attr: row_attr} %}{{ block('attributes') }}{% endwith %}>
         {%- if errors|length > 0 -%}
+            {# Each sentence once: a password is checked by its field and by the account, both answers are said under it. #}
+            {%- set said = [] -%}
             <ul>
                 {%- for error in errors -%}
-                    <li><span>{{ error.message }}</span></li>
+                    {%- if error.message not in said -%}
+                        {%- set said = said|merge([error.message]) -%}
+                        <li><span>{{ error.message }}</span></li>
+                    {%- endif -%}
                 {%- endfor -%}
             </ul>
         {%- endif -%}

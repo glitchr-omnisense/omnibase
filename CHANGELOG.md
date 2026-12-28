@@ -33,6 +33,8 @@
 
 - A password refused says what is asked. The length and the strength of what was typed were in the sentence instead of
   the ones needed: "at least 2 characters" for a password of 2 where 8 are. `PasswordMessagesTest`.
+  Under a field each sentence is said once: a password is checked by its field and by the account, and both answers were
+  printed. `ErrorsRenderTest`.
 
 ## 7.5.2
 
