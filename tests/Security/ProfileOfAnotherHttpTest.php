@@ -80,11 +80,13 @@ final class ProfileOfAnotherHttpTest extends KernelTestCase
         foreach (['a member' => $member, 'another administrator' => $colleague, 'their own' => $admin] as $who => $user) {
             self::assertStringContainsString($this->editor($user), (string) $this->browse('/profile/'.$user->getId())->getContent(), $who.': the link to the editor');
             [$fields, $email] = $this->fields($this->browse($this->editor($user)), $user);
+            // As stored now: a sign-in hashes the password again where the host asks for another cost.
+            $password = $this->account($user)[1];
             $address = 'corrected'.bin2hex(random_bytes(3)).'@example.org';
             $this->takeTheTimeAPersonTakes();
             $answer = $this->browse($this->editor($user), [$email => $address] + $fields);
             self::assertTrue($answer->isRedirect(), $who.': '.$answer->getStatusCode());
-            self::assertSame([$address, $user->getPassword()], $this->account($user), $who.': corrected, the password kept');
+            self::assertSame([$address, $password], $this->account($user), $who.': corrected, the password kept');
         }
     }
 
