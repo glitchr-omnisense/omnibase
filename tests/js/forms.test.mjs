@@ -182,6 +182,45 @@ test('Enter in a line of text keeps to the button beside it, and to none when tw
     assert.deepEqual(pressed, ['search']);
 });
 
+test('Enter that ends the conversion of a word being typed (Japanese, Chinese, Korean) presses nothing', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input id="name" type="text"></div>
+            <div><button id="send" type="submit">Send</button></div>
+        </form>
+        <form>
+            <div><input id="word" type="search"><button id="clear" type="button">Clear</button></div>
+        </form>`, 'form-defer');
+    const pressed = presses(document);
+    const convert = (id, said) => document.getElementById(id).dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...said }));
+
+    for (const id of ['name', 'word']) {
+        assert.equal(convert(id, { keyCode: 229, isComposing: true }), true, 'the browser ends the conversion');
+        assert.equal(convert(id, { keyCode: 229 }), true, 'Safari says it once the conversion is over, by the key code alone');
+        assert.equal(convert(id, { isComposing: true }), true);
+    }
+    assert.deepEqual(pressed, []);
+
+    assert.equal(convert('name', { keyCode: 13 }), false, 'the next Enter is the one that sends');
+    assert.deepEqual(pressed, ['send']);
+});
+
+test('Enter on a field that opens a chooser opens it', () => {
+    const { window, document } = page(`
+        <form>
+            <div><input id="photo" type="file"><input id="colour" type="color"><input id="day" type="date"></div>
+            <div><button id="send" type="submit">Send</button></div>
+        </form>`, 'form-defer');
+    const pressed = presses(document);
+
+    assert.equal(enter(window, document.getElementById('photo')), true, 'the browser opens the files');
+    assert.equal(enter(window, document.getElementById('colour')), true, 'the browser opens the colours');
+    assert.deepEqual(pressed, []);
+
+    assert.equal(enter(window, document.getElementById('day')), false);
+    assert.deepEqual(pressed, ['send'], 'the other fields send, as before');
+});
+
 const price = (id, value) => `<div><input id="${id}" value="${value}" data-currency-field="${id}-currency" data-scale-field="2"></div>`;
 const list = (id) => `
     <div>

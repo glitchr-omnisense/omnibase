@@ -9,6 +9,11 @@
   in a line of text nothing changes: the button beside it, else the only one of the form. `form-defer` rebuilt;
   `tests/js/forms.test.mjs`.
 
+- Enter that ends the conversion of a word being typed (Japanese, Chinese, Korean) no longer sends the form. `form.js`
+  took it as any Enter and pressed the form's button with the word unconverted; the next Enter sends, as everywhere. And
+  Enter on a file or a colour field opens its chooser instead of sending the form. `form-defer` rebuilt;
+  `tests/js/forms.test.mjs`.
+
 - The password a member chooses is kept. A plain password is no column: `User::setPlainPassword()` moves `updatedAt`, so
   that the account is written and `#[Hashify]` runs. The date is stored to the second and Doctrine (ORM 3.8) compares it
   as it is stored: given in the second the account's row was written - a sign-in writes it -, it was no change, nothing

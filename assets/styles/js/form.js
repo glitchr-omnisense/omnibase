@@ -34,9 +34,13 @@ window.addEventListener('load', function(event) {
         // half a message, or its refusal moved the reader to another field).
         if($(event.target).is("textarea") || event.target.isContentEditable) return;
 
+        // While a word is being converted (Japanese, Chinese, Korean), Enter ends the conversion: the form left in the
+        // middle of a word. Safari says it by the key code alone.
+        if(event.keyCode === 229 || (event.originalEvent && event.originalEvent.isComposing)) return;
+
         // On a button, Enter is that button: the browser presses it. With one other button beside it, the other was
-        // pressed ("Refuse" for "Accept").
-        if($(event.target).is("button, input[type=submit], input[type=image], input[type=button], input[type=reset]")) return;
+        // pressed ("Refuse" for "Accept"). A file or a colour is chosen from a button too: it opens the chooser.
+        if($(event.target).is("button, input[type=submit], input[type=image], input[type=button], input[type=reset], input[type=file], input[type=color]")) return;
 
         if(event.key === 'Enter') {
 
