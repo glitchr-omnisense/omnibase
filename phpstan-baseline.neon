@@ -23677,6 +23677,18 @@ parameters:
 			path: tests/DependencyInjection/TwoFactorRequiredRolesConfigurationTest.php
 
 		-
+			message: '#^Call to static method persistence\(\) on an unknown class Omnibridge\\Eloquent\\Tests\\Support\\OmnibaseHarness\.$#'
+			identifier: class.notFound
+			count: 1
+			path: tests/Entity/WrittenInTheSameSecondTest.php
+
+		-
+			message: '#^Unable to resolve the template type T in call to method Doctrine\\ORM\\EntityManagerInterface\:\:find\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: tests/Entity/WrittenInTheSameSecondTest.php
+
+		-
 			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -24538,6 +24550,12 @@ parameters:
 			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
 			identifier: method.notFound
 			count: 1
+			path: tests/Security/ChosenPasswordHttpTest.php
+
+		-
+			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
+			identifier: method.notFound
+			count: 1
 			path: tests/Security/FieldFeedbackHttpTest.php
 
 		-
@@ -24617,6 +24635,12 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: tests/Security/PasskeyRepositoryTest.php
+
+		-
+			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: tests/Security/ProfileOfAnotherHttpTest.php
 
 		-
 			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
