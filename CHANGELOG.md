@@ -18,6 +18,14 @@
   `Thread::poke()` had the same defect, and a scheduled thread could miss the run that publishes it.
   `WrittenInTheSameSecondTest`, `ChosenPasswordHttpTest`.
 
+- Security: an administrator no longer edits the profile of an account above theirs. `/profile/{id}/edit/` gives an
+  account its e-mail and its password, and any `ROLE_ADMIN` could open it for anybody: they gave a super-administrator a
+  password and signed in as them. `ProfileAccess::edit()` now asks the administrator to hold every role of the account,
+  those of its groups and of the hierarchy included (omnisense/omnibridge's `Roles`, given by both hosts); one's own
+  profile stays one's own. A role a site keeps beside the hierarchy is above an administrator, not above a
+  super-administrator. The profile's page prints no link to an editor that refuses. `ProfileOfAnotherHttpTest`,
+  `tests/Auth/Account/account-without-framework.php`.
+
 ## 7.5.2
 
 - Who puts the site under maintenance can end it. The maintenance page let the editors through only (`ROLE_EDITOR`),

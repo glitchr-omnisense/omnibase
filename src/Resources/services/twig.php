@@ -388,8 +388,8 @@ return [
         'class' => 'Base\Bridge\Symfony\AccountScreens',
         'requires' => ['Twig\Environment'],
         'public' => true,
-        'arguments' => [0 => '@Base\Screen\Builder\Accounts', 2 => '@?Omnibridge\Contract\Access'],
+        'arguments' => [0 => '@Base\Screen\Builder\Accounts', 2 => '@?Omnibridge\Contract\Access', 3 => '@?Base\Auth\Account\ProfileAccess'],
         'tags' => ['twig.runtime'],
-        'symfony' => ['arguments' => ['@Base\Screen\Builder\Accounts', '@twig', '@?Omnibridge\Contract\Access']],
+        'symfony' => ['arguments' => ['@Base\Screen\Builder\Accounts', '@twig', '@?Omnibridge\Contract\Access', '@?Base\Auth\Account\ProfileAccess']],
     ],
 ];

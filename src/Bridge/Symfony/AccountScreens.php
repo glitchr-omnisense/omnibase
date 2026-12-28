@@ -2,6 +2,7 @@
 
 namespace Base\Bridge\Symfony;
 
+use Base\Auth\Account\ProfileAccess;
 use Base\Entity\User;
 use Base\Entity\User\Notification;
 use Base\Screen\Account\NotificationsPage;
@@ -37,6 +38,7 @@ class AccountScreens
         private readonly Accounts $accounts,
         private readonly Environment $twig,
         private readonly ?Access $access = null,
+        private readonly ?ProfileAccess $profiles = null,
     ) {
     }
 
@@ -46,7 +48,11 @@ class AccountScreens
         $viewer = $this->access?->getUser();
         $own = $viewer instanceof User && null !== $viewer->getId() && $viewer->getId() === $user->getId();
 
-        return $this->accounts->profile($user, $own, (bool) $this->access?->isGranted('ROLE_ADMIN'), $this->avatar($user));
+        $admin = (bool) $this->access?->isGranted('ROLE_ADMIN');
+        // The link to the editor, where the editor opens.
+        $edits = !$admin || null === $this->profiles || !$user->getId() || $this->profiles->edit((int) $user->getId()) instanceof User;
+
+        return $this->accounts->profile($user, $own, $admin, $this->avatar($user), $edits);
     }
 
     /** @param iterable<\Base\Entity\User\Connection> $sessions */

@@ -223,7 +223,7 @@ $result['waiting'] = [
 
 // Whose profile.
 $other = $account(['id' => 9, 'name' => 'other']);
-$profiles = static fn (?object $user, array $granted = []) => new ProfileAccess($access($user, $granted), $users([], [9 => $other, 7 => $member]));
+$profiles = static fn (?object $user, array $granted = [], ?object $roles = null) => new ProfileAccess($access($user, $granted), $users([], [9 => $other, 7 => $member]), $roles);
 $show = static fn ($r) => $r instanceof Outcome ? $r->toArray() : (string) $r;
 $result['profile'] = [
     'shown, by id' => $show($profiles(null)->show(9)),
@@ -234,6 +234,36 @@ $result['profile'] = [
     'edited, another\'s by an administrator' => $show($profiles($member, ['ROLE_ADMIN'])->edit(9)),
     'edited, one\'s own' => $show($profiles($member)->edit(7)),
 ];
+// By whom, the hierarchy taken into account: an account is never edited by one that does not hold every role of it.
+$below = ['ROLE_EDITOR' => 'ROLE_SUPERADMIN', 'ROLE_SUPERADMIN' => 'ROLE_ADMIN', 'ROLE_ADMIN' => 'ROLE_STAFF', 'ROLE_STAFF' => 'ROLE_USER'];
+$hierarchy = $stub(Omnibridge\Contract\Roles::class, ['reachable' => static function (array $roles) use ($below) {
+    for ($i = 0; $i < \count($roles); ++$i) {
+        isset($below[$roles[$i]]) && !\in_array($below[$roles[$i]], $roles, true) && $roles[] = $below[$roles[$i]];
+    }
+
+    return $roles;
+}]);
+$editor = $account(['id' => 8]);
+$holds = static fn (string ...$roles) => array_unique(array_merge([], ...array_map(static fn (string $role) => $hierarchy->reachable([$role]), $roles)));
+foreach ([
+    'ROLE_USER' => [['ROLE_STAFF'], ['ROLE_ADMIN']],
+    'ROLE_STAFF' => [['ROLE_ADMIN']],
+    'ROLE_ADMIN' => [['ROLE_ADMIN'], ['ROLE_SUPERADMIN']],
+    'ROLE_SUPERADMIN' => [['ROLE_ADMIN'], ['ROLE_SUPERADMIN'], ['ROLE_EDITOR']],
+    'ROLE_EDITOR' => [['ROLE_ADMIN'], ['ROLE_SUPERADMIN'], ['ROLE_EDITOR']],
+    // A role of the site's own, beside the hierarchy.
+    'ROLE_MERCHANT' => [['ROLE_ADMIN'], ['ROLE_ADMIN', 'ROLE_MERCHANT'], ['ROLE_SUPERADMIN']],
+] as $theirs => $theOthers) {
+    $other->setRoles([$theirs]);
+    foreach ($theOthers as $held) {
+        $editor->setRoles($held);
+        $result['profile']['edited, '.$theirs.' by '.implode(' and ', $held)] = $show($profiles($editor, $holds(...$held), $hierarchy)->edit(9));
+    }
+}
+$other->setRoles(['ROLE_SUPERADMIN']);
+$editor->setRoles(['ROLE_ADMIN']);
+$result['profile']['edited, a host without a hierarchy'] = [$show($profiles($editor, ['ROLE_ADMIN'])->edit(9)), $show($profiles($editor, ['ROLE_ADMIN'])->edit(7))];
+$other->setRoles(['ROLE_USER']);
 
 // The back office's sign-in page.
 $referrer = static fn (?string $url, bool $same = true) => $stub(Base\Service\ReferrerInterface::class, ['getUrl' => $url, 'sameSite' => $same]);

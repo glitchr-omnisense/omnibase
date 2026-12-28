@@ -82,8 +82,9 @@ final class Accounts
      *
      * @param bool $own   the viewer is that member
      * @param bool $admin the viewer is an administrator (sees the account's summary, edits the profile)
+     * @param bool $edits the administrator may edit that very account (Base\Auth\Account\ProfileAccess: not one above theirs)
      */
-    public function profile(User $user, bool $own = false, bool $admin = false, ?string $avatar = null): ProfilePage
+    public function profile(User $user, bool $own = false, bool $admin = false, ?string $avatar = null, bool $edits = true): ProfilePage
     {
         $account = $own || $admin;
 
@@ -92,7 +93,7 @@ final class Accounts
             own: $own,
             recent: $this->recent($user),
             account: $account ? $this->summary($user) : null,
-            editUrl: $account ? $this->urls()->path('user_profileEdit', ['id' => $user->getId()]) : null,
+            editUrl: $own || ($admin && $edits) ? $this->urls()->path('user_profileEdit', ['id' => $user->getId()]) : null,
             settingsUrl: $own ? $this->urls()->path('user_settings') : null,
             logoutUrl: $own ? SignOut::path($this->urls(), $this->tokens()) : null,
         );

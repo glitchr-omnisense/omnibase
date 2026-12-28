@@ -496,6 +496,36 @@ return [
         ],
         'edited, another\'s by an administrator' => 'other',
         'edited, one\'s own' => 'account',
+        'edited, ROLE_USER by ROLE_STAFF' => [
+            'kind' => 'denied',
+        ],
+        'edited, ROLE_USER by ROLE_ADMIN' => 'other',
+        'edited, ROLE_STAFF by ROLE_ADMIN' => 'other',
+        'edited, ROLE_ADMIN by ROLE_ADMIN' => 'other',
+        'edited, ROLE_ADMIN by ROLE_SUPERADMIN' => 'other',
+        'edited, ROLE_SUPERADMIN by ROLE_ADMIN' => [
+            'kind' => 'denied',
+        ],
+        'edited, ROLE_SUPERADMIN by ROLE_SUPERADMIN' => 'other',
+        'edited, ROLE_SUPERADMIN by ROLE_EDITOR' => 'other',
+        'edited, ROLE_EDITOR by ROLE_ADMIN' => [
+            'kind' => 'denied',
+        ],
+        'edited, ROLE_EDITOR by ROLE_SUPERADMIN' => [
+            'kind' => 'denied',
+        ],
+        'edited, ROLE_EDITOR by ROLE_EDITOR' => 'other',
+        'edited, ROLE_MERCHANT by ROLE_ADMIN' => [
+            'kind' => 'denied',
+        ],
+        'edited, ROLE_MERCHANT by ROLE_ADMIN and ROLE_MERCHANT' => 'other',
+        'edited, ROLE_MERCHANT by ROLE_SUPERADMIN' => 'other',
+        'edited, a host without a hierarchy' => [
+            [
+                'kind' => 'denied',
+            ],
+            'account',
+        ],
     ],
     'rescue' => [
         'signed in' => [
