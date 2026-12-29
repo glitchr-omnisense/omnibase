@@ -78,6 +78,62 @@ $policy->canSkipEnrolment($user);
 
 A passkey replaces the password; it is not counted as a second factor.
 
+## Passkeys
+
+With web-auth/webauthn-symfony-bundle (5.4 or later) registered, a member adds a passkey from the settings and signs in
+with it. On the core's own pages, a site writes nothing for it but its domain:
+
+```dotenv
+RELYING_PARTY_ID=example.org   # the domain the passkeys are made for; without it, the request's host
+```
+
+omnibridge/symfony serves the four addresses the buttons ask:
+
+| Address | |
+|---|---|
+| `POST /login/passkey/options`, `POST /login/passkey` | signing in, on the visitors' firewall (`Base\Security\PasskeyAuthenticator`) |
+| `POST /settings/passkeys/register/options`, `POST /settings/passkeys/register` | adding one to the account signed in |
+
+Signing in with a passkey is a sign-in as the form's: an account that is banned, locked or disabled is refused, the
+tries are limited (`login_throttling`), the site's "remember me" holds where it is always on, and the account is brought
+up to date. No code is asked after it: the device verifies the person (fingerprint, face, its own code), which the site
+requires at both steps. Nobody adds a passkey to another's account: not an administrator who took their place, not a
+visitor of a demonstration account. Turned off in the back office (`base.settings.security.passkeys`), the four
+addresses answer 404.
+
+A page of the site's own (its sign-in page, most often) shows the button and loads the script and its sentences:
+
+```twig
+{% if security_policy.arePasskeysAvailable %}
+    <button type="button" data-passkey-login="{{ target }}">…</button>
+{% endif %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% include '@Base/security/_passkey_messages.html.twig' %}
+    {{ encore_entry_script_tags('webauthn') }}
+{% endblock %}
+```
+
+(`data-passkey-register` for the button that adds one.) The script is the core's `webauthn` entry; an Encore entry of
+that name in the application takes its place. A browser without passkeys is shown no button. After a sign-in the page
+goes to `data-passkey-login` when it is an address of the site, to `/` otherwise.
+
+### A site that configured WebauthnBundle itself
+
+The bundle deprecates, and removes in its 6.0, what a site wrote until then: the `webauthn:` of a firewall, and the
+`creation_profiles`, `request_profiles` and `controllers` of `webauthn.yaml`. As long as a firewall has its `webauthn:`,
+the bundle's own endpoints answer and none of omnibridge/symfony's four is there; with `controllers` alone, the settings'
+two are left to the bundle. The bundle's endpoint for adding a passkey, under a firewall, refuses every account.
+To move to omnibridge/symfony's, at the same addresses and with the passkeys already kept, take out:
+
+- `webauthn:` from the firewall, in `config/packages/security.yaml`;
+- `config/packages/webauthn.yaml`, when it holds nothing but the profiles and the controllers;
+- `config/routes/webauthn_routes.yaml` (`type: webauthn`), which has no route left.
+
+A site that signs in through omniauth signs in with a passkey there (`omniauth.yaml`: `passkey`), and adds one in the
+settings by these pages once `webauthn.yaml` has no `controllers`.
+
 ## In the demo environment
 
 A declared demonstration account ([The demo environment](demo.md)) is shared

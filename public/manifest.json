@@ -14,6 +14,7 @@
   "./form-defer.array.js": "/bundles/base/form-defer.array.c23d1d54.js",
   "./form-defer.editor.css": "/bundles/base/form-defer.editor.f43c0d96.css",
   "./form-defer.editor.js": "/bundles/base/form-defer.editor.a217606a.js",
+  "./webauthn.js": "/bundles/base/webauthn.508c4e5b.js",
   "./form-defer.cropper.css": "/bundles/base/form-defer.cropper.31d6cfe0.css",
   "./form-defer.cropper.js": "/bundles/base/form-defer.cropper.4d5055bb.js",
   "./form-defer.color.css": "/bundles/base/form-defer.color.c9742277.css",

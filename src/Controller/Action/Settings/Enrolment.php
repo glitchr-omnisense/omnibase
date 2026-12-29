@@ -21,7 +21,8 @@ use Symfony\Component\Routing\Attribute\Route;
  * while the administrator or a role requires a second factor the account
  * does not have, or once after a sign-in from an unknown browser (the
  * optional offer: other words, a "no thanks" remembered for good). It offers
- * the methods the settings page does, plus a way out where the application
+ * the second factors the settings page does (and, beside the optional offer, a
+ * passkey, which is none), plus a way out where the application
  * allows a "later" (EnrolmentSkip). Nothing to ask: the settings, and the
  * offer's flag forgotten. The session is omniauth's State, the host's.
  * A visitor is sent to sign in (Symfony's firewall does it first: ^/settings is

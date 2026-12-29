@@ -1,5 +1,28 @@
 # Changelog
 
+## 7.6.0
+
+- Passkeys work with nothing to write in a site. The sign-in page and the settings showed their buttons and asked for a
+  `webauthn` script that only an application could bring: the core now ships it (`assets/webauthn.js`, the Encore entry
+  `webauthn`; an application's own entry of that name still takes its place). It says a failure in the page's language,
+  leads to an address of the site only after a sign-in, as the form does, and shows no button in a browser without
+  passkeys. `tests/js/webauthn.test.mjs`.
+  With omnibridge/symfony 3.6 and web-auth/webauthn-symfony-bundle 5.4, the pages behind the buttons are served without
+  the bundle's `webauthn:` firewall nor its profiles, which it deprecates: `docs/20-architecture/account-security.md` says
+  which lines a site takes out. A site that keeps them has the bundle's own pages as before; its buttons, which did
+  nothing, now ask them, and the bundle's refuses to add a passkey ("Unable to find the user entity") until its firewall's
+  `webauthn:` is taken out. `PasskeyHttpTest`.
+  A site with a sign-in page of its own puts the button under `security_policy.arePasskeysAvailable` and includes
+  `@Base/security/_passkey_messages.html.twig` before the entry, as the core's page does.
+
+- The settings say when a passkey was last used: the date was never written on a sign-in through WebauthnBundle.
+
+- The core's sign-in page shows no passkey button where the administrator offers none
+  (`base.settings.security.passkeys`), and prints the script's translated sentences, as the settings do.
+
+- The page that requires a second factor no longer proposes a passkey, which is none: it came back, asking still. The
+  offer made after a sign-in from an unknown browser keeps it. `TwoFactorRequiredRolesHttpTest`.
+
 ## 7.5.3
 
 - Enter on a button is that button. In a form of two buttons, `form.js` pressed the one beside it: "Refuse" with the

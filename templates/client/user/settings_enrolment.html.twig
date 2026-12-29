@@ -33,7 +33,9 @@
                     <button class="btn btn-sm btn-outline-primary" type="submit">{{'@forms.settings.enable'|trans}}</button>
                 </form>
             </li>
-            {% if policy.arePasskeysAvailable() %}
+            {# Beside the offer only: a passkey is no second factor (SecurityPolicy::hasSecondFactor()), and where one
+               is required this page would come back, asking still. #}
+            {% if _optional and policy.arePasskeysAvailable() %}
             <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span>
                     <strong>{{'@forms.settings.passkeys'|trans}}</strong>

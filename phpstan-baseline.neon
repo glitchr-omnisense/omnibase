@@ -24598,6 +24598,12 @@ parameters:
 			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
 			identifier: method.notFound
 			count: 1
+			path: tests/Security/PasskeyHttpTest.php
+
+		-
+			message: '#^Call to an undefined method Omnibridge\\Persistence\\UnitOfWork\:\:store\(\)\.$#'
+			identifier: method.notFound
+			count: 1
 			path: tests/Security/PasskeyRepositoryTest.php
 
 		-

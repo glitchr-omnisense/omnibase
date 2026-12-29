@@ -45,7 +45,10 @@ answered by the `ScreenResponder` (`kernel.view`, see [Events](events.md)).
 the core's (`Base\Controller\`, `Base\Bridge\`), the plugins' left out. `ANY`:
 no method restriction. The short links answer on the subdomain `s` only
 (`subdomain: "s"`, priority 1). `security_loginDemo` (`POST /login/demo`) exists in
-the `demo` environment only ([The demo environment](../20-architecture/demo.md)).
+the `demo` environment only ([The demo environment](../20-architecture/demo.md)). The passkeys' four are there
+with WebauthnBundle; none of them where a firewall has the bundle's own `webauthn:`, not the settings' two where
+`webauthn.yaml` has `controllers`, not the sign-in's two on a site that signs in through omniauth
+([Account security](../20-architecture/account-security.md)).
 
 ### The sign-in, the account and its security
 
@@ -57,6 +60,8 @@ the `demo` environment only ([The demo environment](../20-architecture/demo.md))
 | `security_logout` | `/logout` | ANY | `SecurityController::Logout` |
 | `security_logoutRequest` | `/logout-request` | ANY | `SecurityController::LogoutRequest` |
 | `security_loginWithToken` | `/login/token/{token}` | ANY | `SecurityController::LoginTokenRequest` |
+| `security_passkeyOptions` | `/login/passkey/options` | POST | `PasskeyController::Options` |
+| `security_passkey` | `/login/passkey` | POST | `PasskeyController::Login` (`Base\Security\PasskeyAuthenticator` answers) |
 | `security_register` | `/register` | ANY | `SecurityController::Register` |
 | `security_verifyEmail` | `/verify-email` | ANY | `SecurityController::VerifyEmailRequest` |
 | `security_verifyEmailWithToken` | `/verify-email/{token}` | ANY | `SecurityController::VerifyEmailResponse` |
@@ -86,6 +91,8 @@ the `demo` environment only ([The demo environment](../20-architecture/demo.md))
 | `user_profile` | `/profile/{id}` | ANY | `Client\UserProfileController::Show` |
 | `user_search` | `/search/user` | ANY | `Client\UserSearchController::Main` |
 | `user_settings` | `/settings` | ANY | `Client\UserSettingsController::Settings` |
+| `user_settings_passkey_options` | `/settings/passkeys/register/options` | POST | `Client\UserPasskeyController::Options` |
+| `user_settings_passkey_register` | `/settings/passkeys/register` | POST | `Client\UserPasskeyController::Register` |
 | `user_settings_passkey_rename` | `/settings/passkeys/{id}/rename` | POST | `Client\UserSettingsController::RenamePasskey` |
 | `user_settings_passkey_delete` | `/settings/passkeys/{id}/delete` | POST | `Client\UserSettingsController::DeletePasskey` |
 | `user_settings_session_logout` | `/settings/sessions/{id}/logout` | POST | `Client\UserSettingsController::LogoutSession` |

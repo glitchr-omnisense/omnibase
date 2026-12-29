@@ -73,5 +73,6 @@ class TwoFactorRequiredRolesHttpTest extends KernelTestCase
         $response = $this->request('/settings/security-required', $staff);
         $this->assertSame(200, $response->getStatusCode());
         $this->assertStringNotContainsString('/settings/security-required/skip', (string) $response->getContent());
+        $this->assertStringNotContainsString('data-passkey-register', (string) $response->getContent(), 'a passkey is no second factor: the page would ask again');
     }
 }

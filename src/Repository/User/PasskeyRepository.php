@@ -65,14 +65,14 @@ class PasskeyRepository extends ServiceEntityRepository implements PasskeyRecord
 
     /**
      * What the bundle hands back: after a sign-in, the record of a known passkey (its counter and
-     * flags moved), copied onto it; at a registration, a plain record made from the attestation,
-     * which becomes the passkey of the account its userHandle names (WebauthnUserEntityRepository
-     * gives the account's id as its handle).
+     * flags moved), copied onto it and dated (the settings say when it was last used); at a
+     * registration, a plain record made from the attestation, which becomes the passkey of the
+     * account its userHandle names (WebauthnUserEntityRepository gives the account's id as its handle).
      */
     public function saveCredentialRecord(CredentialRecord $credentialRecord): void
     {
         if ($passkey = $this->findOneByCredential($credentialRecord->publicKeyCredentialId)) {
-            self::fill($passkey, $credentialRecord);
+            self::fill($passkey, $credentialRecord)->touch();
             $this->flush();
             return;
         }
